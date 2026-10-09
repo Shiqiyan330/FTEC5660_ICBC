@@ -1,0 +1,27 @@
+[project]
+name = "provenance-search"
+version = "0.1.0"
+description = "Hybrid evidence search for traceable credit reports"
+requires-python = ">=3.11"
+dependencies = [
+  "langchain-core>=0.3,<2",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "openpyxl>=3.1",
+  "pypdf>=5.0",
+  "rank-bm25>=0.2.2",
+  "openai>=1.0",
+  "python-dotenv>=1.0",
+  "python-docx>=1.1",
+  "fonttools>=4.0",
+  "xlrd>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["provenance_search*"]
