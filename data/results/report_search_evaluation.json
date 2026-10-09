@@ -1,0 +1,675 @@
+{
+  "evidence_count": 329,
+  "report_paragraph_count": 26,
+  "results": [
+    {
+      "query_id": "revenue_fy2026",
+      "query": "VTech FY2026 revenue US$2,027.5 million",
+      "report_section": "4",
+      "expected_source": "0303_financials.xlsx",
+      "expected_terms": [
+        "Total Revenue",
+        "202750000"
+      ],
+      "status": "unsupported",
+      "supporting": [
+        {
+          "evidence_id": "03031-p44",
+          "content": "Revenue by Region (US$) Revenue in Last 5 Years\n830.8\nUS$ million\n0\n200\n400\n600\n1,200\n800\n1,000\n1,027.2\n925.1\n972.0\n937.7\n22 23 24 2625\nAs % of Group Revenue\nFY2026\n41.0%\n2.9%  (year-on-year)\nNorth America\n261.6 million\n17.7%  (year-on-year)\nEurope\n364.1 million\n3.9%  (year-on-year)\nAsia Pacific\n205.1 million\n* Represents revenue less than US$0.1 million\nOther Regions\n– *\nFY2025\n42.5%\n42 VTech Holdings Limited Annual Report 202642 VTech Holdings Limited Annual Report 2026\nProducts and Services Overview – Contract Manufacturing Services",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 44
+          },
+          "metadata": {},
+          "score": 0.897051,
+          "dense_score": 0.841617,
+          "sparse_score": 1.0,
+          "rank": 1
+        },
+        {
+          "evidence_id": "03031-p12",
+          "content": "Financial Overview\nFor the year ended 31 March 2026\n2026\nUS$ million\n2025\nUS$ million\nChange\nUS$ million\nRevenue 2,027.5 2,177.2 (149.7)\nGross profit 663.4 686.8 (23.4)\nGross profit margin 32.7% 31.5%\nOther net (expenses) / income (1.7) 2.5 (4.2)\nTotal operating expenses (490.7) (500.6) 9.9\nTotal operating expenses as a percentage of revenue 24.2% 23.0%\nOperating profit 171.0 188.7 (17.7)\nOperating profit margin 8.4% 8.7%\nNet finance expense (4.0) (3.2) (0.8)\nShare of results of an associate (0.2) (0.1) (0.1)\nProfit before taxation 166.8 185.4 (18.6)\nTaxation (32.7) (28.6) (4.1)\nEffective tax rate 19.6% 15.4%\nProfit for the year and attributable to shareholders of the Company 134.1 156.8 (22.7)\nNet profit margin 6.6% 7.2%\nRevenue\nGroup revenue for the year ended 31 March 2026 decreased by 6.9% to US$2,027.5 million compared with the previous \nfinancial year. The decrease in revenue was driven by the decrease in revenue in all regions.\n2026 2025 Increase / (decrease)\nUS$ million % US$ million % US$ million %\nNorth America 811.6 40.0% 893.1 41.0% (81.5) (9.1%)\nEurope 899.9 44.4% 960.7 44.1% (60.8) (6.3%)\nAsia Pacific 294.7 14.5% 300.9 13.8% (6.2) (2.1%)\nOther Regions 21.3 1.1% 22.5 1.1% (1.2) (5.3%)\n2,027.5 100.0% 2,177.2 100.0% (149.7) (6.9%)\nGross Profit / Margin\nGross profit for the financial year 2026 was US$663.4 million, a decrease of US$23.4 million or 3.4% compared to the US$686.8 \nmillion recorded in the previous financial year. Gross profit margin for the year, however, increased from 31.5% to 32.7%.\nThe increase in gross profit margin was mainly attributable to the lower cost of materials arising from the decline in material \nprices and change in product mix, increase in selling prices and stronger European currencies against US Dollar, as well as \nthe lower freight charges compared with the same period last year. These offset the additional tariffs imposed on the goods \nimported into the United States, and the increase in direct labour costs largely driven by the increase in minimum wages in \nChina and Malaysia during the year.\nOperating Profit / Margin\nOperating profit for the year ended 31 March 2026 was US$171.0 million, a decrease of US$17.7 million or 9.4% compared \nwith the previous financial year. Operating profit margin also decreased from 8.7% to 8.4%. These were mainly due to the \nlower gross profit, as well as the higher operating expenses as a percentage of Group revenue compared with the same \nperiod last year.\n10 VTech Holdings Limited Annual Report 2026\nManagement Discussion and Analysis – Financial Review",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 12
+          },
+          "metadata": {},
+          "score": 0.854174,
+          "dense_score": 0.822882,
+          "sparse_score": 0.912289,
+          "rank": 2
+        },
+        {
+          "evidence_id": "03031-p40",
+          "content": "Revenue by Region (US$) Revenue in Last 5 Years\nUS$ million\n0\n100\n200\n500\n300\n400\n22 23 24 2625\n307.9\n422.1 414.2\n378.3407.3\n(Licensed Brand)\nAs % of Group Revenue\nFY2026\n20.4%\n9.7%  (year-on-year)\nNorth America\n161.5 million\n6.0%  (year-on-year)\nEurope\n224.1 million\n7.0%  (year-on-year)\nAsia Pacific\n17.4 million\n15.2%  (year-on-year)\nOther Regions\n11.2 million\nFY2025\n19.4%\n38 VTech Holdings Limited Annual Report 202638 VTech Holdings Limited Annual Report 2026\nProducts and Services Overview – Telecommunication Products",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 40
+          },
+          "metadata": {},
+          "score": 0.816013,
+          "dense_score": 0.842781,
+          "sparse_score": 0.766301,
+          "rank": 3
+        },
+        {
+          "evidence_id": "03031-p5",
+          "content": "2,027.5\nGroup Revenue in Last 5 Years\nUS$ million\n2522 23 240\n1,000\n500\n1,500\n2,000\n2,500 2,370.5 2,241.7 2,145.7\n26\n2,177.2\n663.4\n32.7\nGross Profit and Gross Profit \nMargin in Last 5 Years\nUS$ million\nGross profit (US$ million)\n2522 23 24\n%\n0\n200\n400\n600\n800\n0\n20\n40\n60\n80\n669.1\n28.2\n633.7\n28.3\nGross profit margin (%)\n634.9\n29.6\n26\n686.8\n31.5\nProfit Attributable to Shareholders \nof the Company and Net Profit \nMargin in Last 5 Years\nUS$ million\nProfit attributable to shareholders \nof the Company (US$ million)\nNet profit margin (%)\n%\n2522 23 24\n7.3 6.7\n7.8\n26\n7.2 6.6\n0\n50\n100\n150\n200\n0\n4\n8\n12\n16\n172.7\n149.2\n166.6\n156.8\n134.1\nFor the year ended 31 March 2026 2025 Change\nOperating results (US$ million)\nRevenue 2,027.5 2,177.2 -6.9%\nGross profit 663.4 686.8 -3.4%\nOperating profit 171.0 188.7 -9.4%\nProfit before taxation 166.8 185.4 -10.0%\nProfit attributable to shareholders of the Company 134.1 156.8 -14.5%\nFinancial position (US$ million)\nCash generated from operations 152.9 255.5 -40.2%\nDeposits and cash 264.0 335.6 -21.3%\nShareholders’ funds 647.3 644.4 0.5%\nPer share data (US cents)\nEarnings per share – basic 52.9 62.0 -14.7%\nEarnings per share – diluted 52.9 61.9 -14.5%\nDividend per share – interim and final 53.0 61.0 -13.1%\nOther data (US$ million)\nCapital expenditure 31.3 52.2 -40.0%\nR&D expenditure 82.9 91.9 -9.8%\nKey ratios (%)\nGross profit margin 32.7 31.5 1.2% pts\nOperating profit margin 8.4 8.7 -0.3% pts\nNet profit margin* 6.6 7.2 -0.6% pts\nEBITDA/Revenue 11.1 11.2 -0.1% pts\nReturn on shareholders’ funds 20.7 24.3 -3.6% pts\n* Net profit margin is calculated as profit attributable to shareholders of the Company as a percentage of revenue\n3VTech Holdings Limited Annual Report 2026\nFinancial Highlights",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 5
+          },
+          "metadata": {},
+          "score": 0.811554,
+          "dense_score": 0.779863,
+          "sparse_score": 0.870411,
+          "rank": 4
+        },
+        {
+          "evidence_id": "03031-p164",
+          "content": "VTech in the Last Five Years\nConsolidated statement of financial position as at 31 March\n2022 2023 2024 2025 2026\nUS$ million US$ million US$ million US$ million US$ million\nNon-current assets\nTangible assets 87.3 74.9 68.9 90.3 94.4\nAdvance payment for acquisition of  \nnon-current assets – – 22.7 – –\nRight-of-use assets 180.8 162.8 140.9 123.6 108.0\nIntangible assets 16.0 15.3 14.7 14.0 13.3\nGoodwill 36.1 36.1 36.1 36.1 36.1\nNet assets on defined benefit retirement scheme 7.4 5.6 6.3 6.2 7.4\nOther non-current assets 16.9 14.9 13.7 17.0 16.9\n344.5 309.6 303.3 287.2 276.1\nCurrent assets\nStocks 553.3 475.5 348.0 360.8 402.9\nDebtors, deposits and prepayments 384.9 324.3 283.7 331.2 351.8\nDeposits and cash 195.8 198.5 322.1 335.6 264.0\nOther current assets 8.2 10.5 5.2 4.4 4.1\n1,142.2 1,008.8 959.0 1,032.0 1,022.8\nCurrent liabilities\nLease liabilities (20.6) (16.6) (18.4) (15.6) (21.3)\nOther current liabilities (607.4) (500.6) (454.8) (528.6) (520.9)\n(628.0) (517.2) (473.2) (544.2) (542.2)\nNet current assets 514.2 491.6 485.8 487.8 480.6\nTotal assets less current liabilities 858.7 801.2 789.1 775.0 756.7\nNon-current liabilities\nDeferred tax liabilities (3.4) (3.2) (3.2) (3.5) (3.1)\nLease liabilities (176.5) (163.3) (140.3) (126.5) (105.5)\nLong service payment liabilities – – (0.6) (0.6) (0.8)\n(179.9) (166.5) (144.1) (130.6) (109.4)\nNet assets / Total equity 678.8 634.7 645.0 644.4 647.3\nConsolidated statement of profit or loss for the years ended 31 March\n2022 2023 2024 2025 2026\nUS$ million US$ million US$ million US$ million US$ million\nRevenue 2,370.5 2,241.7 2,145.7 2,177.2 2,027.5\nProfit before taxation 194.6 168.5 191.3 185.4 166.8\nTaxation (21.9) (19.3) (24.7) (28.6) (32.7)\nProfit for the year and attributable to shareholders \nof the Company 172.7 149.2 166.6 156.8 134.1\nBasic earnings per share (US cents) 68.5 59.1 66.0 62.0 52.9\n162 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 164
+          },
+          "metadata": {},
+          "score": 0.808981,
+          "dense_score": 0.843675,
+          "sparse_score": 0.74455,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "query_id": "gross_margin_fy2026",
+      "query": "VTech FY2026 gross profit margin 32.7 percent",
+      "report_section": "4",
+      "expected_source": "0303_financials.xlsx",
+      "expected_terms": [
+        "Gross Profit",
+        "663400000"
+      ],
+      "status": "unsupported",
+      "supporting": [
+        {
+          "evidence_id": "03031-p12",
+          "content": "Financial Overview\nFor the year ended 31 March 2026\n2026\nUS$ million\n2025\nUS$ million\nChange\nUS$ million\nRevenue 2,027.5 2,177.2 (149.7)\nGross profit 663.4 686.8 (23.4)\nGross profit margin 32.7% 31.5%\nOther net (expenses) / income (1.7) 2.5 (4.2)\nTotal operating expenses (490.7) (500.6) 9.9\nTotal operating expenses as a percentage of revenue 24.2% 23.0%\nOperating profit 171.0 188.7 (17.7)\nOperating profit margin 8.4% 8.7%\nNet finance expense (4.0) (3.2) (0.8)\nShare of results of an associate (0.2) (0.1) (0.1)\nProfit before taxation 166.8 185.4 (18.6)\nTaxation (32.7) (28.6) (4.1)\nEffective tax rate 19.6% 15.4%\nProfit for the year and attributable to shareholders of the Company 134.1 156.8 (22.7)\nNet profit margin 6.6% 7.2%\nRevenue\nGroup revenue for the year ended 31 March 2026 decreased by 6.9% to US$2,027.5 million compared with the previous \nfinancial year. The decrease in revenue was driven by the decrease in revenue in all regions.\n2026 2025 Increase / (decrease)\nUS$ million % US$ million % US$ million %\nNorth America 811.6 40.0% 893.1 41.0% (81.5) (9.1%)\nEurope 899.9 44.4% 960.7 44.1% (60.8) (6.3%)\nAsia Pacific 294.7 14.5% 300.9 13.8% (6.2) (2.1%)\nOther Regions 21.3 1.1% 22.5 1.1% (1.2) (5.3%)\n2,027.5 100.0% 2,177.2 100.0% (149.7) (6.9%)\nGross Profit / Margin\nGross profit for the financial year 2026 was US$663.4 million, a decrease of US$23.4 million or 3.4% compared to the US$686.8 \nmillion recorded in the previous financial year. Gross profit margin for the year, however, increased from 31.5% to 32.7%.\nThe increase in gross profit margin was mainly attributable to the lower cost of materials arising from the decline in material \nprices and change in product mix, increase in selling prices and stronger European currencies against US Dollar, as well as \nthe lower freight charges compared with the same period last year. These offset the additional tariffs imposed on the goods \nimported into the United States, and the increase in direct labour costs largely driven by the increase in minimum wages in \nChina and Malaysia during the year.\nOperating Profit / Margin\nOperating profit for the year ended 31 March 2026 was US$171.0 million, a decrease of US$17.7 million or 9.4% compared \nwith the previous financial year. Operating profit margin also decreased from 8.7% to 8.4%. These were mainly due to the \nlower gross profit, as well as the higher operating expenses as a percentage of Group revenue compared with the same \nperiod last year.\n10 VTech Holdings Limited Annual Report 2026\nManagement Discussion and Analysis – Financial Review",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 12
+          },
+          "metadata": {},
+          "score": 0.898618,
+          "dense_score": 0.845008,
+          "sparse_score": 0.99818,
+          "rank": 1
+        },
+        {
+          "evidence_id": "03031-p5",
+          "content": "2,027.5\nGroup Revenue in Last 5 Years\nUS$ million\n2522 23 240\n1,000\n500\n1,500\n2,000\n2,500 2,370.5 2,241.7 2,145.7\n26\n2,177.2\n663.4\n32.7\nGross Profit and Gross Profit \nMargin in Last 5 Years\nUS$ million\nGross profit (US$ million)\n2522 23 24\n%\n0\n200\n400\n600\n800\n0\n20\n40\n60\n80\n669.1\n28.2\n633.7\n28.3\nGross profit margin (%)\n634.9\n29.6\n26\n686.8\n31.5\nProfit Attributable to Shareholders \nof the Company and Net Profit \nMargin in Last 5 Years\nUS$ million\nProfit attributable to shareholders \nof the Company (US$ million)\nNet profit margin (%)\n%\n2522 23 24\n7.3 6.7\n7.8\n26\n7.2 6.6\n0\n50\n100\n150\n200\n0\n4\n8\n12\n16\n172.7\n149.2\n166.6\n156.8\n134.1\nFor the year ended 31 March 2026 2025 Change\nOperating results (US$ million)\nRevenue 2,027.5 2,177.2 -6.9%\nGross profit 663.4 686.8 -3.4%\nOperating profit 171.0 188.7 -9.4%\nProfit before taxation 166.8 185.4 -10.0%\nProfit attributable to shareholders of the Company 134.1 156.8 -14.5%\nFinancial position (US$ million)\nCash generated from operations 152.9 255.5 -40.2%\nDeposits and cash 264.0 335.6 -21.3%\nShareholders’ funds 647.3 644.4 0.5%\nPer share data (US cents)\nEarnings per share – basic 52.9 62.0 -14.7%\nEarnings per share – diluted 52.9 61.9 -14.5%\nDividend per share – interim and final 53.0 61.0 -13.1%\nOther data (US$ million)\nCapital expenditure 31.3 52.2 -40.0%\nR&D expenditure 82.9 91.9 -9.8%\nKey ratios (%)\nGross profit margin 32.7 31.5 1.2% pts\nOperating profit margin 8.4 8.7 -0.3% pts\nNet profit margin* 6.6 7.2 -0.6% pts\nEBITDA/Revenue 11.1 11.2 -0.1% pts\nReturn on shareholders’ funds 20.7 24.3 -3.6% pts\n* Net profit margin is calculated as profit attributable to shareholders of the Company as a percentage of revenue\n3VTech Holdings Limited Annual Report 2026\nFinancial Highlights",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 5
+          },
+          "metadata": {},
+          "score": 0.878064,
+          "dense_score": 0.812406,
+          "sparse_score": 1.0,
+          "rank": 2
+        },
+        {
+          "evidence_id": "03031-p7",
+          "content": "Dear Shareholders,\nVTech reported a decrease in revenue in the financial year 2026. Changes in US tariff policies and \ndepressed consumer sentiment, driven by geopolitical uncertainty, resulted in lower revenue across \nelectronic learning products (ELPs), telecommunication (TEL) products and contract manufacturing \nservices (CMS). Consequently, despite continued improvements in the gross profit margin,  \nGroup profit declined. \nResults and Dividend \nGroup revenue for the year ended 31 March 2026 decreased by 6.9% to US$2,027.5 million, from \nUS$2,177.2 million in the previous financial year. Sales were lower in all regions.\nProfit attributable to shareholders of the Company decreased by 14.5% to US$134.1 million. The decline \nin profit was mainly due to the lower revenue, an increase in total operating expenses as a percentage of \nGroup revenue and a higher Group effective tax rate.\nBasic earnings per share decreased by 14.7% to US52.9 cents, compared to US62.0 cents in the \nfinancial year 2025.\nThe Board of Directors has proposed a final dividend of US36.0 cents per ordinary share, providing  \na full-year dividend of US53.0 cents per ordinary share, a 13.1% decrease from the US61.0 cents declared \nin the previous financial year. This represents a dividend payout ratio of 100%.\nCosts\nThe Group’s gross profit margin in the financial year 2026 rose to 32.7%, as compared with 31.5% in the \nfinancial year 2025. This was mainly attributable to lower cost of materials, as material prices decreased. \nA more favourable product mix, increases in product prices, the strength of European currencies against \nthe US dollar and lower freight charges also contributed to the improvement in margin. The gains were \npartially offset by additional tariffs imposed on the US-bound products and higher direct labour costs  \nas a percentage of Group revenue.\nOur Business\nThe Group’s businesses faced a number of challenges in the financial year 2026. The changes to US tariff \npolicy caused considerable disruption in the first half of the financial year as retailers and manufacturers \nadjusted to the cost impacts. Consumers in many markets remained price-sensitive while the Group’s \ncustomers were cautious when placing orders.\n5VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 7
+          },
+          "metadata": {},
+          "score": 0.809283,
+          "dense_score": 0.859207,
+          "sparse_score": 0.716566,
+          "rank": 3
+        },
+        {
+          "evidence_id": "03031-p118",
+          "content": "Consolidated Financial Statements\nConsolidated Statement of Profit or Loss\nFor the year ended 31 March 2026\nNote\n2026\nUS$ million\n2025\nUS$ million\nRevenue 1 2,027.5 2,177.2\nCost of sales (1,364.1) (1,490.4)\nGross profit 663.4 686.8\nOther net (expenses) / income 2 (1.7) 2.5\nSelling and distribution costs (319.6) (317.8)\nAdministrative and other operating expenses (88.2) (90.9)\nResearch and development expenses (82.9) (91.9)\nOperating profit 1(b) 171.0 188.7\nNet finance expense 2 (4.0) (3.2)\nShare of results of an associate 11 (0.2) (0.1)\nProfit before taxation 2 166.8 185.4\nTaxation 4 (32.7) (28.6)\nProfit for the year and attributable to shareholders of the Company 134.1 156.8\nEarnings per share (US cents) 6\n– Basic 52.9 62.0\n– Diluted 52.9 61.9\nConsolidated Statement of Profit or Loss and Other Comprehensive Income\nFor the year ended 31 March 2026\n2026\nUS$ million\n2025\nUS$ million\nProfit for the year 134.1 156.8\nOther comprehensive income for the year\nItem that will not be reclassified to profit or loss:\nEffect of remeasurement of net assets on defined benefit scheme, net of deferred tax 1.0 (0.4)\nEffect of remeasurement of provision for long service payments, net of deferred tax (0.1) –\n0.9 (0.4)\nItems that may be reclassified subsequently to profit or loss:\nFair value gains on hedging, net of deferred tax 1.3 –\nRealisation of hedging reserve, net of deferred tax – (2.0)\nExchange translation differences 17.3 7.5\n18.6 5.5\nOther comprehensive income for the year 19.5 5.1\nTotal comprehensive income for the year 153.6 161.9\nThe notes and material accounting policies on pages 121 to 161 form part of these financial statements. Details of dividends payable \nto shareholders of the Company attributable to the profit for the year are set out in note 5.\n116 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 118
+          },
+          "metadata": {},
+          "score": 0.700629,
+          "dense_score": 0.801918,
+          "sparse_score": 0.51252,
+          "rank": 4
+        },
+        {
+          "evidence_id": "03031-p164",
+          "content": "VTech in the Last Five Years\nConsolidated statement of financial position as at 31 March\n2022 2023 2024 2025 2026\nUS$ million US$ million US$ million US$ million US$ million\nNon-current assets\nTangible assets 87.3 74.9 68.9 90.3 94.4\nAdvance payment for acquisition of  \nnon-current assets – – 22.7 – –\nRight-of-use assets 180.8 162.8 140.9 123.6 108.0\nIntangible assets 16.0 15.3 14.7 14.0 13.3\nGoodwill 36.1 36.1 36.1 36.1 36.1\nNet assets on defined benefit retirement scheme 7.4 5.6 6.3 6.2 7.4\nOther non-current assets 16.9 14.9 13.7 17.0 16.9\n344.5 309.6 303.3 287.2 276.1\nCurrent assets\nStocks 553.3 475.5 348.0 360.8 402.9\nDebtors, deposits and prepayments 384.9 324.3 283.7 331.2 351.8\nDeposits and cash 195.8 198.5 322.1 335.6 264.0\nOther current assets 8.2 10.5 5.2 4.4 4.1\n1,142.2 1,008.8 959.0 1,032.0 1,022.8\nCurrent liabilities\nLease liabilities (20.6) (16.6) (18.4) (15.6) (21.3)\nOther current liabilities (607.4) (500.6) (454.8) (528.6) (520.9)\n(628.0) (517.2) (473.2) (544.2) (542.2)\nNet current assets 514.2 491.6 485.8 487.8 480.6\nTotal assets less current liabilities 858.7 801.2 789.1 775.0 756.7\nNon-current liabilities\nDeferred tax liabilities (3.4) (3.2) (3.2) (3.5) (3.1)\nLease liabilities (176.5) (163.3) (140.3) (126.5) (105.5)\nLong service payment liabilities – – (0.6) (0.6) (0.8)\n(179.9) (166.5) (144.1) (130.6) (109.4)\nNet assets / Total equity 678.8 634.7 645.0 644.4 647.3\nConsolidated statement of profit or loss for the years ended 31 March\n2022 2023 2024 2025 2026\nUS$ million US$ million US$ million US$ million US$ million\nRevenue 2,370.5 2,241.7 2,145.7 2,177.2 2,027.5\nProfit before taxation 194.6 168.5 191.3 185.4 166.8\nTaxation (21.9) (19.3) (24.7) (28.6) (32.7)\nProfit for the year and attributable to shareholders \nof the Company 172.7 149.2 166.6 156.8 134.1\nBasic earnings per share (US cents) 68.5 59.1 66.0 62.0 52.9\n162 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 164
+          },
+          "metadata": {},
+          "score": 0.679152,
+          "dense_score": 0.844425,
+          "sparse_score": 0.372216,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "query_id": "current_ratio_fy2026",
+      "query": "VTech FY2026 current ratio 1.89 times current assets 1,022.8 and current liabilities 542.2 million",
+      "report_section": "5",
+      "expected_source": "0303_financials.xlsx",
+      "expected_terms": [
+        "Current Assets",
+        "1022800000"
+      ],
+      "status": "unsupported",
+      "supporting": [
+        {
+          "evidence_id": "03031-p164",
+          "content": "VTech in the Last Five Years\nConsolidated statement of financial position as at 31 March\n2022 2023 2024 2025 2026\nUS$ million US$ million US$ million US$ million US$ million\nNon-current assets\nTangible assets 87.3 74.9 68.9 90.3 94.4\nAdvance payment for acquisition of  \nnon-current assets – – 22.7 – –\nRight-of-use assets 180.8 162.8 140.9 123.6 108.0\nIntangible assets 16.0 15.3 14.7 14.0 13.3\nGoodwill 36.1 36.1 36.1 36.1 36.1\nNet assets on defined benefit retirement scheme 7.4 5.6 6.3 6.2 7.4\nOther non-current assets 16.9 14.9 13.7 17.0 16.9\n344.5 309.6 303.3 287.2 276.1\nCurrent assets\nStocks 553.3 475.5 348.0 360.8 402.9\nDebtors, deposits and prepayments 384.9 324.3 283.7 331.2 351.8\nDeposits and cash 195.8 198.5 322.1 335.6 264.0\nOther current assets 8.2 10.5 5.2 4.4 4.1\n1,142.2 1,008.8 959.0 1,032.0 1,022.8\nCurrent liabilities\nLease liabilities (20.6) (16.6) (18.4) (15.6) (21.3)\nOther current liabilities (607.4) (500.6) (454.8) (528.6) (520.9)\n(628.0) (517.2) (473.2) (544.2) (542.2)\nNet current assets 514.2 491.6 485.8 487.8 480.6\nTotal assets less current liabilities 858.7 801.2 789.1 775.0 756.7\nNon-current liabilities\nDeferred tax liabilities (3.4) (3.2) (3.2) (3.5) (3.1)\nLease liabilities (176.5) (163.3) (140.3) (126.5) (105.5)\nLong service payment liabilities – – (0.6) (0.6) (0.8)\n(179.9) (166.5) (144.1) (130.6) (109.4)\nNet assets / Total equity 678.8 634.7 645.0 644.4 647.3\nConsolidated statement of profit or loss for the years ended 31 March\n2022 2023 2024 2025 2026\nUS$ million US$ million US$ million US$ million US$ million\nRevenue 2,370.5 2,241.7 2,145.7 2,177.2 2,027.5\nProfit before taxation 194.6 168.5 191.3 185.4 166.8\nTaxation (21.9) (19.3) (24.7) (28.6) (32.7)\nProfit for the year and attributable to shareholders \nof the Company 172.7 149.2 166.6 156.8 134.1\nBasic earnings per share (US cents) 68.5 59.1 66.0 62.0 52.9\n162 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 164
+          },
+          "metadata": {},
+          "score": 0.911845,
+          "dense_score": 0.864376,
+          "sparse_score": 1.0,
+          "rank": 1
+        },
+        {
+          "evidence_id": "03031-p119",
+          "content": "ᇞd\nʫᐵ (Ctrl+Alt+B)  \n> (Alt B) މ1.5mmf\nConsolidated Statement of Financial Position\nAs at 31 March 2026\nNote\n2026\nUS$ million\n2025\nUS$ million\nNon-current assets\nTangible assets 7 94.4 90.3\nRight-of-use assets 8 108.0 123.6\nIntangible assets 9 13.3 14.0\nGoodwill 10 36.1 36.1\nInterest in an associate 11 1.4 3.7\nInvestments 12 1.9 2.1\nNet assets on defined benefit retirement scheme 20(b) 7.4 6.2\nDeferred tax assets 13(b) 13.6 11.2\n276.1 287.2\nCurrent assets\nStocks 14 402.9 360.8\nDebtors, deposits and prepayments 15 351.8 331.2\nTaxation recoverable 13(a) 4.1 4.4\nDeposits and cash 16 264.0 335.6\n1,022.8 1,032.0\nCurrent liabilities\nCreditors and accruals 17 (466.8) (486.1)\nProvisions for defective goods returns and other liabilities 18 (28.3) (27.1)\nLease liabilities 19 (21.3) (15.6)\nTaxation payable 13(a) (25.8) (15.4)\n(542.2) (544.2)\nNet current assets 480.6 487.8\nTotal assets less current liabilities 756.7 775.0\nNon-current liabilities\nDeferred tax liabilities 13(b) (3.1) (3.5)\nLease liabilities 19 (105.5) (126.5)\nLong service payment liabilities 20(c) (0.8) (0.6)\n(109.4) (130.6)\nNet assets 647.3 644.4\nCapital and reserves\nShare capital 21(a) 12.7 12.7\nReserves 634.6 631.7\nTotal equity 647.3 644.4\nApproved and authorised for issue by the Board of Directors on 21 May 2026.\nAllan WONG Chi Yun PANG King Fai\nDirector Director\nThe notes and material accounting policies on pages 121 to 161 form part of these financial statements.\n117VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 119
+          },
+          "metadata": {},
+          "score": 0.869279,
+          "dense_score": 0.799489,
+          "sparse_score": 0.998889,
+          "rank": 2
+        },
+        {
+          "evidence_id": "03031-p159",
+          "content": "ᇞd\nʫᐵ (Ctrl+Alt+B)  \n> (Alt B) މ1.5mmf\n26 Company-level Statement of Financial \nPosition\n2026 2025\nNote US$ million US$ million\nNon-current asset\nInvestments in subsidiaries 26(a) 227.5 227.5\nCurrent assets\nAmounts due from \nsubsidiaries 312.3 319.2\nDeposits and cash 1.4 1.2\n313.7 320.4\nCurrent liabilities\nAmounts due to subsidiaries (209.4) (171.7)\nCreditors and accruals (1.9) (1.9)\n(211.3) (173.6)\nNet current assets 102.4 146.8\nNet assets 329.9 374.3\nCapital and reserves\nShare capital 21(a) 12.7 12.7\nReserves 22(b) 317.2 361.6\nTotal equity 329.9 374.3\nApproved and authorised for issue by the Board of Directors on \n21 May 2026.\nAllan WONG Chi Yun PANG King Fai\nDirector Director\n24 Commitments\n(a) Capital Commitments for Property,  \nPlant and Equipment\n2026 2025\nUS$ million US$ million\nAuthorised but not contracted for 43.0 35.9\nContracted but not provided for 3.7 6.1\n46.7 42.0\n(b) Other Commitments\nCertain wholly-owned subsidiaries of the Group (the “licensees”) \nentered into certain licensing agreements with various third \nparty licensors for the granting of certain rights to use the \nrelevant cartoon characters in the Group’s electronic learning \nproducts. Under these licensing agreements, the licensees are \nrequired to make royalty payments to the licensors, calculated \nas a percentage of net sales of the relevant character licensed \nproducts, subject to certain minimum aggregate royalty \npayments. The percentage of royalty payable varies over time \nand between licensed characters. There is no maximum royalty \npayment. The aggregate minimum royalty payments as at  \n31 March 2026 amounted to US$3.5 million (2025: US$2.0 \nmillion), of which US$2.7 million is payable in the financial year \nending 31 March 2027 and the remaining US$0.8 million is \npayable before the financial year ending 31 March 2031.\n25 Contingent Liabilities\n(a) Certain subsidiaries of the Group are involved in litigation \narising in the ordinary course of their respective businesses \nand are involved in certain accusations of infringements of \nintellectual property and complaints related to products \nliability. Having reviewed the outstanding claims and taking \ninto account legal advice received, the Directors are of the \nopinion that even if the claims are found to be valid, there \nwill be no material adverse effect on the financial position of \nthe Group.\n(b) As at 31 March 2026, there were contingent liabilities in \nrespect of guarantees given by the Company on behalf \nof subsidiaries relating to overdrafts, short term loans and \ncredit facilities of up to US$329.1 million (2025: US$329.1 \nmillion). The Company has not recognised any deferred \nincome for the guarantees given in respect of borrowings \nand banking facilities for subsidiaries as their fair value \ncannot be reliably measured and their transaction price \nwas nil.\nAs at 31 March 2026, the Directors do not consider it is \nprobable that a claim will be made against the Company \nunder any of the guarantees given by the Company.\n157VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 159
+          },
+          "metadata": {},
+          "score": 0.712592,
+          "dense_score": 0.764431,
+          "sparse_score": 0.616321,
+          "rank": 3
+        },
+        {
+          "evidence_id": "03031-p133",
+          "content": "ᇞd\nʫᐵ (Ctrl+Alt+B)  \n> (Alt B) މ\n1.5mmf\n1 Revenue and Segment Information (Continued)\n(b) Segment Information (Continued)\nSegment information regarding the Group’s revenue, results, assets and liabilities by geographical market is presented below:\nY ear ended 31 March 2026 North America\nUS$ million\nEurope\nUS$ million\nAsia Pacific\nUS$ million\nOther Regions\nUS$ million\nTotal\nUS$ million\nReportable segment revenue 811.6 899.9 294.7 21.3 2,027.5\nReportable segment profit 70.6 69.3 26.4 4.7 171.0\nDepreciation and amortisation 2.8 5.8 46.3 – 54.9\nReportable segment assets 138.1 244.1 846.3 – 1,228.5\nReportable segment liabilities (73.1) (61.7) (487.9) – (622.7)\nYear ended 31 March 2025 North America\nUS$ million\nEurope\nUS$ million\nAsia Pacific\nUS$ million\nOther Regions\nUS$ million\nTotal\nUS$ million\nReportable segment revenue 893.1 960.7 300.9 22.5 2,177.2\nReportable segment profit 72.3 77.1 34.7 4.6 188.7\nDepreciation and amortisation 3.2 5.9 46.1 – 55.2\nReportable segment assets 125.4 217.2 905.1 – 1,247.7\nReportable segment liabilities (84.3) (48.5) (523.1) – (655.9)\n(iii) Reconciliations of reportable segment assets and liabilities\nNote\n2026\nUS$ million\n2025\nUS$ million\nAssets\nReportable segment assets 1,228.5 1,247.7\nIntangible assets 9 13.3 14.0\nGoodwill 10 36.1 36.1\nInterest in an associate 11 1.4 3.7\nInvestments 12 1.9 2.1\nTaxation recoverable 13(a) 4.1 4.4\nDeferred tax assets 13(b) 13.6 11.2\nConsolidated total assets 1,298.9 1,319.2\nLiabilities\nReportable segment liabilities (622.7) (655.9)\nTaxation payable 13(a) (25.8) (15.4)\nDeferred tax liabilities 13(b) (3.1) (3.5)\nConsolidated total liabilities (651.6) (674.8)\n131VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 133
+          },
+          "metadata": {},
+          "score": 0.689445,
+          "dense_score": 0.762898,
+          "sparse_score": 0.553034,
+          "rank": 4
+        },
+        {
+          "evidence_id": "03031-p141",
+          "content": "ᇞd\nʫᐵ (Ctrl+Alt+B)  \n> (Alt B) މ\n1.5mmf\n13 Income Tax in the Consolidated Statement of Financial Position (Continued)\n(a) Current Taxation (Continued)\nDuring the year ended 31 March 2026, the Inland Revenue Department of Hong Kong (“IRD”) issued notices of additional assessment \namounted to US$14.6 million for the year of assessment 2019/20 in connection with the tax treatment relating to contract processing \narrangement in the PRC.\nHaving reviewed the merits of the additional tax assessments and taking into account legal advice received, the directors of the \nCompany have determined to strongly contest the additional assessments raised by the IRD. The Group has lodged objections against \nthese additional tax assessments and has applied to hold over the additional tax demanded. The IRD has agreed to the holdover of the \nadditional tax demanded of US$14.6 million subject to the purchase of tax reserve certificates (“TRCs”). In aggregate, the Group has \npurchased TRCs totalling US$32.3 million. The purchase of TRCs do not prejudice the Group’s tax position.\n(b) Deferred Tax Assets / (Liabilities)\nThe components of deferred tax assets / (liabilities) and the movements for the years ended 31 March 2026 and 31 March 2025 are \nas follows:\nUnutilised \ntax losses\nIntangible \nassets arising \nfrom business \ncombination\nDepreciation \nof right-of-use \nassets\nOther \ntemporary \ndifferences Total\nNote US$ million US$ million US$ million US$ million US$ million\nDeferred tax arising from:\nAt 1 April 2024 0.5 (1.8) 4.9 1.9 5.5\n(Charged) / credited to consolidated \nstatement of profit or loss 4 (0.1) – (0.1) 2.2 2.0\nCredited to other comprehensive \nincome – – – 0.2 0.2\nAt 31 March 2025 and 1 April 2025 0.4 (1.8) 4.8 4.3 7.7\nCredited to consolidated statement of \nprofit or loss 4 – – 0.1 2.9 3.0\nCharged to other comprehensive \nincome – – – (0.2) (0.2)\nAt 31 March 2026 0.4 (1.8) 4.9 7.0 10.5\nDeferred tax assets and liabilities are offset when they relate to income taxes levied by the same taxation authority on the same taxable \nentity. The following amounts are shown in the consolidated statement of financial position:\n2026 2025\nUS$ million US$ million\nDeferred tax assets 13.6 11.2\nDeferred tax liabilities (3.1) (3.5)\n10.5 7.7\nDeferred tax assets are recognised for tax losses carried forward to the extent that realisation of the related tax benefit through future \ntaxable profits is probable. Deferred tax assets of US$5.5 million (2025: US$7.5 million) arising from unused tax losses sustained in the \noperations of certain subsidiaries of US$28.3 million (2025: US$37.9 million) have not been recognised as the availability of future \ntaxable profits against which the assets can be utilised is not considered to be probable at 31 March 2026.\nThe tax losses arising from Hong Kong operations do not expire under current tax legislation. The tax losses arising from the operations \nin the PRC expire 5 years after the relevant accounting year end date in which they arose. The tax losses arising from the operations in \nthe United States in tax years ended prior to 1 January 2019 expire up to 20 years after the relevant accounting year end date in which \nthey arose, depending on the relevant jurisdictions. The tax losses arising from 1 January 2019 do not expire under the current tax \nlegislation.\n139VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 141
+          },
+          "metadata": {},
+          "score": 0.671836,
+          "dense_score": 0.691805,
+          "sparse_score": 0.634749,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "query_id": "liabilities_assets_fy2026",
+      "query": "VTech FY2026 liabilities to assets ratio 50.2 percent total liabilities 651.6 total assets 1,298.9 million",
+      "report_section": "5",
+      "expected_source": "0303_financials.xlsx",
+      "expected_terms": [
+        "Total Liabilities",
+        "651600000"
+      ],
+      "status": "unsupported",
+      "supporting": [
+        {
+          "evidence_id": "03031-p133",
+          "content": "ᇞd\nʫᐵ (Ctrl+Alt+B)  \n> (Alt B) މ\n1.5mmf\n1 Revenue and Segment Information (Continued)\n(b) Segment Information (Continued)\nSegment information regarding the Group’s revenue, results, assets and liabilities by geographical market is presented below:\nY ear ended 31 March 2026 North America\nUS$ million\nEurope\nUS$ million\nAsia Pacific\nUS$ million\nOther Regions\nUS$ million\nTotal\nUS$ million\nReportable segment revenue 811.6 899.9 294.7 21.3 2,027.5\nReportable segment profit 70.6 69.3 26.4 4.7 171.0\nDepreciation and amortisation 2.8 5.8 46.3 – 54.9\nReportable segment assets 138.1 244.1 846.3 – 1,228.5\nReportable segment liabilities (73.1) (61.7) (487.9) – (622.7)\nYear ended 31 March 2025 North America\nUS$ million\nEurope\nUS$ million\nAsia Pacific\nUS$ million\nOther Regions\nUS$ million\nTotal\nUS$ million\nReportable segment revenue 893.1 960.7 300.9 22.5 2,177.2\nReportable segment profit 72.3 77.1 34.7 4.6 188.7\nDepreciation and amortisation 3.2 5.9 46.1 – 55.2\nReportable segment assets 125.4 217.2 905.1 – 1,247.7\nReportable segment liabilities (84.3) (48.5) (523.1) – (655.9)\n(iii) Reconciliations of reportable segment assets and liabilities\nNote\n2026\nUS$ million\n2025\nUS$ million\nAssets\nReportable segment assets 1,228.5 1,247.7\nIntangible assets 9 13.3 14.0\nGoodwill 10 36.1 36.1\nInterest in an associate 11 1.4 3.7\nInvestments 12 1.9 2.1\nTaxation recoverable 13(a) 4.1 4.4\nDeferred tax assets 13(b) 13.6 11.2\nConsolidated total assets 1,298.9 1,319.2\nLiabilities\nReportable segment liabilities (622.7) (655.9)\nTaxation payable 13(a) (25.8) (15.4)\nDeferred tax liabilities 13(b) (3.1) (3.5)\nConsolidated total liabilities (651.6) (674.8)\n131VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 133
+          },
+          "metadata": {},
+          "score": 0.859889,
+          "dense_score": 0.784445,
+          "sparse_score": 1.0,
+          "rank": 1
+        },
+        {
+          "evidence_id": "03031-p164",
+          "content": "VTech in the Last Five Years\nConsolidated statement of financial position as at 31 March\n2022 2023 2024 2025 2026\nUS$ million US$ million US$ million US$ million US$ million\nNon-current assets\nTangible assets 87.3 74.9 68.9 90.3 94.4\nAdvance payment for acquisition of  \nnon-current assets – – 22.7 – –\nRight-of-use assets 180.8 162.8 140.9 123.6 108.0\nIntangible assets 16.0 15.3 14.7 14.0 13.3\nGoodwill 36.1 36.1 36.1 36.1 36.1\nNet assets on defined benefit retirement scheme 7.4 5.6 6.3 6.2 7.4\nOther non-current assets 16.9 14.9 13.7 17.0 16.9\n344.5 309.6 303.3 287.2 276.1\nCurrent assets\nStocks 553.3 475.5 348.0 360.8 402.9\nDebtors, deposits and prepayments 384.9 324.3 283.7 331.2 351.8\nDeposits and cash 195.8 198.5 322.1 335.6 264.0\nOther current assets 8.2 10.5 5.2 4.4 4.1\n1,142.2 1,008.8 959.0 1,032.0 1,022.8\nCurrent liabilities\nLease liabilities (20.6) (16.6) (18.4) (15.6) (21.3)\nOther current liabilities (607.4) (500.6) (454.8) (528.6) (520.9)\n(628.0) (517.2) (473.2) (544.2) (542.2)\nNet current assets 514.2 491.6 485.8 487.8 480.6\nTotal assets less current liabilities 858.7 801.2 789.1 775.0 756.7\nNon-current liabilities\nDeferred tax liabilities (3.4) (3.2) (3.2) (3.5) (3.1)\nLease liabilities (176.5) (163.3) (140.3) (126.5) (105.5)\nLong service payment liabilities – – (0.6) (0.6) (0.8)\n(179.9) (166.5) (144.1) (130.6) (109.4)\nNet assets / Total equity 678.8 634.7 645.0 644.4 647.3\nConsolidated statement of profit or loss for the years ended 31 March\n2022 2023 2024 2025 2026\nUS$ million US$ million US$ million US$ million US$ million\nRevenue 2,370.5 2,241.7 2,145.7 2,177.2 2,027.5\nProfit before taxation 194.6 168.5 191.3 185.4 166.8\nTaxation (21.9) (19.3) (24.7) (28.6) (32.7)\nProfit for the year and attributable to shareholders \nof the Company 172.7 149.2 166.6 156.8 134.1\nBasic earnings per share (US cents) 68.5 59.1 66.0 62.0 52.9\n162 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 164
+          },
+          "metadata": {},
+          "score": 0.825961,
+          "dense_score": 0.857276,
+          "sparse_score": 0.767806,
+          "rank": 2
+        },
+        {
+          "evidence_id": "03031-p119",
+          "content": "ᇞd\nʫᐵ (Ctrl+Alt+B)  \n> (Alt B) މ1.5mmf\nConsolidated Statement of Financial Position\nAs at 31 March 2026\nNote\n2026\nUS$ million\n2025\nUS$ million\nNon-current assets\nTangible assets 7 94.4 90.3\nRight-of-use assets 8 108.0 123.6\nIntangible assets 9 13.3 14.0\nGoodwill 10 36.1 36.1\nInterest in an associate 11 1.4 3.7\nInvestments 12 1.9 2.1\nNet assets on defined benefit retirement scheme 20(b) 7.4 6.2\nDeferred tax assets 13(b) 13.6 11.2\n276.1 287.2\nCurrent assets\nStocks 14 402.9 360.8\nDebtors, deposits and prepayments 15 351.8 331.2\nTaxation recoverable 13(a) 4.1 4.4\nDeposits and cash 16 264.0 335.6\n1,022.8 1,032.0\nCurrent liabilities\nCreditors and accruals 17 (466.8) (486.1)\nProvisions for defective goods returns and other liabilities 18 (28.3) (27.1)\nLease liabilities 19 (21.3) (15.6)\nTaxation payable 13(a) (25.8) (15.4)\n(542.2) (544.2)\nNet current assets 480.6 487.8\nTotal assets less current liabilities 756.7 775.0\nNon-current liabilities\nDeferred tax liabilities 13(b) (3.1) (3.5)\nLease liabilities 19 (105.5) (126.5)\nLong service payment liabilities 20(c) (0.8) (0.6)\n(109.4) (130.6)\nNet assets 647.3 644.4\nCapital and reserves\nShare capital 21(a) 12.7 12.7\nReserves 634.6 631.7\nTotal equity 647.3 644.4\nApproved and authorised for issue by the Board of Directors on 21 May 2026.\nAllan WONG Chi Yun PANG King Fai\nDirector Director\nThe notes and material accounting policies on pages 121 to 161 form part of these financial statements.\n117VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 119
+          },
+          "metadata": {},
+          "score": 0.772764,
+          "dense_score": 0.79786,
+          "sparse_score": 0.726156,
+          "rank": 3
+        },
+        {
+          "evidence_id": "03031-p159",
+          "content": "ᇞd\nʫᐵ (Ctrl+Alt+B)  \n> (Alt B) މ1.5mmf\n26 Company-level Statement of Financial \nPosition\n2026 2025\nNote US$ million US$ million\nNon-current asset\nInvestments in subsidiaries 26(a) 227.5 227.5\nCurrent assets\nAmounts due from \nsubsidiaries 312.3 319.2\nDeposits and cash 1.4 1.2\n313.7 320.4\nCurrent liabilities\nAmounts due to subsidiaries (209.4) (171.7)\nCreditors and accruals (1.9) (1.9)\n(211.3) (173.6)\nNet current assets 102.4 146.8\nNet assets 329.9 374.3\nCapital and reserves\nShare capital 21(a) 12.7 12.7\nReserves 22(b) 317.2 361.6\nTotal equity 329.9 374.3\nApproved and authorised for issue by the Board of Directors on \n21 May 2026.\nAllan WONG Chi Yun PANG King Fai\nDirector Director\n24 Commitments\n(a) Capital Commitments for Property,  \nPlant and Equipment\n2026 2025\nUS$ million US$ million\nAuthorised but not contracted for 43.0 35.9\nContracted but not provided for 3.7 6.1\n46.7 42.0\n(b) Other Commitments\nCertain wholly-owned subsidiaries of the Group (the “licensees”) \nentered into certain licensing agreements with various third \nparty licensors for the granting of certain rights to use the \nrelevant cartoon characters in the Group’s electronic learning \nproducts. Under these licensing agreements, the licensees are \nrequired to make royalty payments to the licensors, calculated \nas a percentage of net sales of the relevant character licensed \nproducts, subject to certain minimum aggregate royalty \npayments. The percentage of royalty payable varies over time \nand between licensed characters. There is no maximum royalty \npayment. The aggregate minimum royalty payments as at  \n31 March 2026 amounted to US$3.5 million (2025: US$2.0 \nmillion), of which US$2.7 million is payable in the financial year \nending 31 March 2027 and the remaining US$0.8 million is \npayable before the financial year ending 31 March 2031.\n25 Contingent Liabilities\n(a) Certain subsidiaries of the Group are involved in litigation \narising in the ordinary course of their respective businesses \nand are involved in certain accusations of infringements of \nintellectual property and complaints related to products \nliability. Having reviewed the outstanding claims and taking \ninto account legal advice received, the Directors are of the \nopinion that even if the claims are found to be valid, there \nwill be no material adverse effect on the financial position of \nthe Group.\n(b) As at 31 March 2026, there were contingent liabilities in \nrespect of guarantees given by the Company on behalf \nof subsidiaries relating to overdrafts, short term loans and \ncredit facilities of up to US$329.1 million (2025: US$329.1 \nmillion). The Company has not recognised any deferred \nincome for the guarantees given in respect of borrowings \nand banking facilities for subsidiaries as their fair value \ncannot be reliably measured and their transaction price \nwas nil.\nAs at 31 March 2026, the Directors do not consider it is \nprobable that a claim will be made against the Company \nunder any of the guarantees given by the Company.\n157VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 159
+          },
+          "metadata": {},
+          "score": 0.691667,
+          "dense_score": 0.774465,
+          "sparse_score": 0.537899,
+          "rank": 4
+        },
+        {
+          "evidence_id": "03031-p122",
+          "content": "Consolidated Financial Statements\nConsolidated Statement of Cash Flows\nFor the year ended 31 March 2026\nNote\n2026\nUS$ million\n2025\nUS$ million\nOperating activities\nOperating profit 171.0 188.7\nDepreciation of tangible assets 2 31.6 31.8\nDepreciation of right-of-use assets 2 22.6 22.7\nAmortisation of intangible assets 2 0.7 0.7\nFair value loss / (gain) on investments measured at fair value through  \nprofit or loss 2 0.2 (0.9)\nShare-based payment expenses : Share Award Scheme 2 3.8 3.7\nShare-based payment expenses : Share Option Scheme 2 0.3 0.4\nImpairment of interest in an associate 2 2.1 –\nIncrease in stocks (42.1) (12.8)\nIncrease in debtors, deposits and prepayments (19.3) (49.9)\n(Decrease) / increase in creditors and accruals (19.1) 67.5\nIncrease in provisions for defective goods returns and other liabilities 1.3 3.7\nIncrease in net assets on defined benefit scheme (0.2) (0.1)\nCash generated from operations 152.9 255.5\nInterest received 2.2 3.9\nInterest on lease liabilities (6.2) (7.1)\nTaxes paid (25.0) (27.0)\nNet cash generated from operating activities 123.9 225.3\nInvesting activities\nPurchase of tangible assets 7 (31.3) (29.5)\nProceeds from disposal of tangible assets – 0.4\nNet cash used in investing activities (31.3) (29.1)\nFinancing activities\nCapital element of lease rentals paid 19(b)&(c) (23.0) (21.7)\nPayment for shares acquired for Share Award Scheme 21(c) (3.4) (3.7)\nProceeds from shares issued upon exercise of share options 3.0 1.6\nDividends paid 5 (154.4) (164.5)\nNet cash used in financing activities (177.8) (188.3)\nEffect of exchange rate changes 13.6 5.6\n(Decrease) / increase in cash and cash equivalents (71.6) 13.5\nCash and cash equivalents at 1 April 335.6 322.1\nCash and cash equivalents at 31 March 16 264.0 335.6\nThe notes and material accounting policies on pages 121 to 161 form part of these financial statements.\n120 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 122
+          },
+          "metadata": {},
+          "score": 0.685071,
+          "dense_score": 0.753533,
+          "sparse_score": 0.557925,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "query_id": "inventory_fy2026",
+      "query": "VTech FY2026 inventory US$402.9 million and inventory turnover 128 days",
+      "report_section": "6",
+      "expected_source": "0303_financials.xlsx",
+      "expected_terms": [
+        "Inventory",
+        "402900000"
+      ],
+      "status": "unsupported",
+      "supporting": [
+        {
+          "evidence_id": "03031-p15",
+          "content": "Analysis of Cash Flow from Operations\n2026\nUS$ million\n2025\nUS$ million\nChange\nUS$ million\nOperating profit 171.0 188.7 (17.7)\nDepreciation and amortisation 54.9 55.2 (0.3)\nEBITDA 225.9 243.9 (18.0)\nFair value loss / (gain) on investment 0.2 (0.9) 1.1\nShare-based payment expenses: Share Award Scheme 3.8 3.7 0.1\nShare-based payment expenses: Share Option Scheme 0.3 0.4 (0.1)\nImpairment of interest in an associate 2.1 – 2.1\nWorking capital change (79.4) 8.4 (87.8)\nCash generated from operations 152.9 255.5 (102.6)\nThe Group’s cash generated from operations for the year ended 31 March 2026 was US$152.9 million, a decrease of US$102.6 \nmillion or 40.2% as compared to US$255.5 million in the previous financial year. The decrease was mainly attributable to the \nlower working capital inflow and reduction in EBITDA compared with the previous financial year.\nWorking Capital Change\nBalance \nas at \n31 March 2025\nUS$ million\nHedging\nand others\nUS$ million\nWorking capital\nchange per\ncash flow\nUS$ million\nBalance\nas at \n31 March 2026\nUS$ million\nStocks 360.8 – 42.1 402.9\nTrade debtors 267.8 – (10.1) 257.7\nOther debtors, deposits and prepayments 63.4 1.3 29.4 94.1\nTrade creditors (251.8) – 21.1 (230.7)\nOther creditors and accruals (234.3) 0.2 (2.0) (236.1)\nProvisions for defective goods returns and  \n other liabilities (27.1) – (1.2) (28.3)\nLong service payment liabilities (0.6) (0.1) (0.1) (0.8)\nNet assets on defined benefit scheme 6.2 1.0 0.2 7.4\nTotal working capital 184.4 2.4 79.4 266.2\nStocks as of 31 March 2026 were US$402.9 million, increased from US$360.8 million as of 31 March 2025. The turnover days \nalso increased from 106 days to 128 days. The higher stock level was mainly attributable to the early production of the Group’s \nproducts to cater for the increased demand in the first half of the financial year 2027, as well as the inclusion of the US tariffs in \nthe inventory of finished goods as at 31 March 2026.\nAs at 31 March\nAll figures are in US$ million unless stated otherwise 2026 2025\nStocks 402.9 360.8\nAverage stocks as a percentage of Group revenue 18.8% 16.3%\nTurnover days  128 days  106 days\n13VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 15
+          },
+          "metadata": {},
+          "score": 0.858807,
+          "dense_score": 0.78278,
+          "sparse_score": 1.0,
+          "rank": 1
+        },
+        {
+          "evidence_id": "03031-p16",
+          "content": "Trade debtors as of 31 March 2026 were US$257.7 million, decreased from US$267.8 million as of 31 March 2025. Debtor \nturnover days, however, increased from 56 days to 60 days. The lower trade debtor balance as at 31 March 2026 was mainly \ndue to the decrease in revenue in the fourth quarter of the financial year 2026 compared with the corresponding period of \nthe previous financial year. The overdue balances greater than 30 days accounted for 2.7% of the gross trade debtors as of \n31 March 2026.\nAs at 31 March\nAll figures are in US$ million unless stated otherwise 2026 2025\nTrade debtors 257.7 267.8\nAverage trade debtors as a percentage of Group revenue 13.0% 11.3%\nTurnover days 60 days 56 days\nOther debtors, deposits and prepayments as of 31 March 2026 were US$94.1 million, increased from US$63.4 million as of \n31 March 2025. It was mainly attributable to the purchase of tax reserve certificates amounts of US$14.6 million.\nTrade creditors as of 31 March 2026 were US$230.7 million, as compared to US$251.8 million as of 31 March 2025. Creditor \nturnover days decreased from 97 days to 90 days.\nAs at 31 March\nAll figures are in US$ million unless stated otherwise 2026 2025\nTrade creditors 230.7 251.8\nTurnover days 90 days 97 days\nOther creditors and accruals as of 31 March 2026 were \nUS$236.1 million, increased from US$234.3 million as of \n31 March 2025.\nProvisions for defective goods returns and other \nliabilities as of 31 March 2026 were US$28.3 million, as \ncompared to US$27.1 million as of 31 March 2025.\nNet assets on defined benefit retirement scheme as of \n31 March 2026 were US$7.4 million, as compared to US$6.2 \nmillion as of 31 March 2025.\nTreasury Policies\nThe Group’s treasury policies are designed to mitigate the \nimpact of fluctuations in foreign currency exchange rates \narising from the Group’s global operations. The Group \nprincipally uses forward foreign exchange contracts as \nappropriate to hedge the foreign exchange risks in the \nordinary course of business. It is the Group’s policy not to \nenter into derivative transactions for speculative purposes.\nCapital Expenditure\nFor the year ended 31 March 2026, the Group invested \nUS$31.3 million in the purchase of tangible assets including \nmachinery and equipment, leasehold improvements, office \nequipment, as well as the improvement of manufacturing \nworking environment.\nAll of these capital expenditures were financed from \ninternal resources.\nCapital Commitments and Contingencies\nCapital commitments in the financial year 2027 for ongoing \nbusiness operations are expected to be US$46.7 million.\nAll of these capital commitments will be financed from \ninternal resources.\nAs of the financial year end date, the Group had no material \ncontingencies.\n14 VTech Holdings Limited Annual Report 2026\nManagement Discussion and Analysis – Financial Review",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 16
+          },
+          "metadata": {},
+          "score": 0.679851,
+          "dense_score": 0.747851,
+          "sparse_score": 0.553565,
+          "rank": 2
+        },
+        {
+          "evidence_id": "03031-p164",
+          "content": "VTech in the Last Five Years\nConsolidated statement of financial position as at 31 March\n2022 2023 2024 2025 2026\nUS$ million US$ million US$ million US$ million US$ million\nNon-current assets\nTangible assets 87.3 74.9 68.9 90.3 94.4\nAdvance payment for acquisition of  \nnon-current assets – – 22.7 – –\nRight-of-use assets 180.8 162.8 140.9 123.6 108.0\nIntangible assets 16.0 15.3 14.7 14.0 13.3\nGoodwill 36.1 36.1 36.1 36.1 36.1\nNet assets on defined benefit retirement scheme 7.4 5.6 6.3 6.2 7.4\nOther non-current assets 16.9 14.9 13.7 17.0 16.9\n344.5 309.6 303.3 287.2 276.1\nCurrent assets\nStocks 553.3 475.5 348.0 360.8 402.9\nDebtors, deposits and prepayments 384.9 324.3 283.7 331.2 351.8\nDeposits and cash 195.8 198.5 322.1 335.6 264.0\nOther current assets 8.2 10.5 5.2 4.4 4.1\n1,142.2 1,008.8 959.0 1,032.0 1,022.8\nCurrent liabilities\nLease liabilities (20.6) (16.6) (18.4) (15.6) (21.3)\nOther current liabilities (607.4) (500.6) (454.8) (528.6) (520.9)\n(628.0) (517.2) (473.2) (544.2) (542.2)\nNet current assets 514.2 491.6 485.8 487.8 480.6\nTotal assets less current liabilities 858.7 801.2 789.1 775.0 756.7\nNon-current liabilities\nDeferred tax liabilities (3.4) (3.2) (3.2) (3.5) (3.1)\nLease liabilities (176.5) (163.3) (140.3) (126.5) (105.5)\nLong service payment liabilities – – (0.6) (0.6) (0.8)\n(179.9) (166.5) (144.1) (130.6) (109.4)\nNet assets / Total equity 678.8 634.7 645.0 644.4 647.3\nConsolidated statement of profit or loss for the years ended 31 March\n2022 2023 2024 2025 2026\nUS$ million US$ million US$ million US$ million US$ million\nRevenue 2,370.5 2,241.7 2,145.7 2,177.2 2,027.5\nProfit before taxation 194.6 168.5 191.3 185.4 166.8\nTaxation (21.9) (19.3) (24.7) (28.6) (32.7)\nProfit for the year and attributable to shareholders \nof the Company 172.7 149.2 166.6 156.8 134.1\nBasic earnings per share (US cents) 68.5 59.1 66.0 62.0 52.9\n162 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 164
+          },
+          "metadata": {},
+          "score": 0.667859,
+          "dense_score": 0.832981,
+          "sparse_score": 0.361204,
+          "rank": 3
+        },
+        {
+          "evidence_id": "03031-p142",
+          "content": "Notes to the Consolidated Financial Statements\n14 Stocks\n(a) Stocks in the consolidated statement of financial position \ncomprise:\n2026 2025\nUS$ million US$ million\nRaw materials 140.6 133.1\nWork in progress 53.2 50.7\nFinished goods 209.1 177.0\n402.9 360.8\nStocks carried at net realisable value at 31 March 2026 amounted \nto US$15.5 million (2025: US$8.4 million).\n(b) The analysis of the amount of stocks recognised as an \nexpense and included in the consolidated statement of \nprofit or loss is as follows:\n2026 2025\nUS$ million US$ million\nCarrying amount of stocks sold 1,365.8 1,487.3\nWrite-down of stocks 8.2 8.3\nReversal of write-down of stocks (9.9) (5.2)\n1,364.1 1,490.4\nThe reversal of write-down of stocks arose due to an increase in \nestimated net realisable value of certain products as a result of \nchange in consumer preferences.\n15 Debtors, Deposits and Prepayments\n2026 2025\nNote US$ million US$ million\nTrade debtors (Net of loss \nallowance of US$8.8 \nmillion (2025: US$8.4 \nmillion))\n15(a)&\n23(a) 257.7 267.8\nOther debtors, deposits \nand prepayments 92.6 63.2\nFinancial assets measured \nat amortised cost 350.3 331.0\nForward foreign exchange \ncontracts held as \ncash flow hedging \ninstruments\n23(b),\n(d)&(e) 1.5 0.2\n351.8 331.2\nAll of other debtors, deposits and prepayments apart from \nthe amounts of US$6.6 million (comprised largely of rental \ndeposits) (2025: US$6.1 million) are expected to be recovered or \nrecognised as an expense within one year.\n(a) Ageing Analysis\nAt the end of the reporting period, the ageing analysis of trade \ndebtors, based on the invoice date and net of loss allowance, is \nas follows:\n2026\nUS$ million\n2025\nUS$ million\n0-30 days 157.6 161.8\n31-60 days 66.1 78.7\n61-90 days 26.5 21.5\n>90 days 7.5 5.8\nTotal 257.7 267.8\nThe majority of the Group’s sales are on letters of credit and on \nopen credit with varying terms of 30 to 90 days. Certain open \ncredit sales are covered by credit insurance or bank guarantees. \nFurther details on the Group’s credit policy and credit risk arising \nfrom trade debtors are set out in note 23(a).\n16 Deposits and Cash\n2026\nUS$ million\n2025\nUS$ million\nShort term bank deposits 131.2 192.0\nCash at bank and in hand 132.8 143.6\n264.0 335.6\nDeposits and cash as at 31 March 2026 include US$18.2 million \n(2025: US$14.1 million) placed with banks in the PRC, the \nremittance of which is subject to relevant rules and regulations of \nforeign exchange control promulgated by the PRC government.\n17 Creditors and Accruals\nNote\n2026\nUS$ million\n2025\nUS$ million\nTrade creditors 17(a)&\n23(d) 230.7 251.8\nContract liabilities 17(b) 12.0 5.7\nOther creditors and \naccruals\n17(c)&\n23(d) 224.1 228.4\nForward foreign exchange \ncontracts held as \ncash flow hedging \ninstruments\n23(b),\n(d)&(e) – 0.2\n466.8 486.1\n(a) Ageing Analysis\nAt the end of the reporting period, an ageing analysis of trade \ncreditors by invoice date is as follows:\n2026\nUS$ million\n2025\nUS$ million\n0-30 days 108.4 95.1\n31-60 days 39.7 52.4\n61-90 days 45.1 43.1\n>90 days 37.5 61.2\nTotal 230.7 251.8\n140 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 142
+          },
+          "metadata": {},
+          "score": 0.663578,
+          "dense_score": 0.757793,
+          "sparse_score": 0.488608,
+          "rank": 4
+        },
+        {
+          "evidence_id": "03031-p91",
+          "content": "Risk Management and Sustainability Committee Report (Continued)\nHighlights of the Committee’s Work in FY2026 (Continued)\nMajor Risks Risk Description\nChange  \nin FY2026 Risk Mitigation Measures\nFinancial\nCredit Risk: This is mainly attributable \nto the ability of the Group’s customers \nto continue paying for the goods and \nservices provided by the Company and \nits subsidiaries\n• The majority of the Group’s sales are on open \ncredit with varying payment terms from 30 to \n90 days. Certain open credit sales are covered \nby credit insurance or bank guarantees in \norder to mitigate the credit risk;\n• The Group principally uses forward foreign \nexchange contracts to hedge the foreign \nexchange risks in the ordinary course of \nbusiness in order to mitigate its currency risks;\n• Details of the financial risks of the Group are \nset out in note 23 to the consolidated financial \nstatements.\nCurrency Risk: This is mainly arising \nfrom the sales and purchases that \nare denominated in currencies other \nthan the functional currency of the \noperations to which they relate. The \nforeign currencies of the Group are \nprimarily denominated in Renminbi, \nEuro, Pounds Sterling, Canadian Dollars \nand Australian Dollars\nInventory Risk: The Group’s production \nschedule is based on customer \norders and forecasts, taking into \naccount historical trends, results of \nmarket research and current market \ninformation.\nAs actual orders are affected by \nconsumers’ acceptance of products, \nstrength of competing products, \nchanges in buying patterns of \nconsumers as well as the overall \neconomic conditions, unexpected \nchanges in these factors may result in \nexcess inventory.\n• The Group actively monitors its inventory \nposition and assesses the net realisable \nvalue of slow moving and excess stocks with \nreference to latest sales forecasts, anticipated \nfuture selling prices and the stock ageing \nreport. Stocks are written down to their net \nrealisable value where this falls below their \ncost.\n89VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 91
+          },
+          "metadata": {},
+          "score": 0.652263,
+          "dense_score": 0.753269,
+          "sparse_score": 0.464681,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "query_id": "operating_cash_flow_fy2026",
+      "query": "VTech FY2026 operating cash flow US$123.9 million compared with FY2025 US$225.3 million",
+      "report_section": "6",
+      "expected_source": "0303_financials.xlsx",
+      "expected_terms": [
+        "Operating Cash Flow",
+        "123900000"
+      ],
+      "status": "unsupported",
+      "supporting": [
+        {
+          "evidence_id": "03031-p15",
+          "content": "Analysis of Cash Flow from Operations\n2026\nUS$ million\n2025\nUS$ million\nChange\nUS$ million\nOperating profit 171.0 188.7 (17.7)\nDepreciation and amortisation 54.9 55.2 (0.3)\nEBITDA 225.9 243.9 (18.0)\nFair value loss / (gain) on investment 0.2 (0.9) 1.1\nShare-based payment expenses: Share Award Scheme 3.8 3.7 0.1\nShare-based payment expenses: Share Option Scheme 0.3 0.4 (0.1)\nImpairment of interest in an associate 2.1 – 2.1\nWorking capital change (79.4) 8.4 (87.8)\nCash generated from operations 152.9 255.5 (102.6)\nThe Group’s cash generated from operations for the year ended 31 March 2026 was US$152.9 million, a decrease of US$102.6 \nmillion or 40.2% as compared to US$255.5 million in the previous financial year. The decrease was mainly attributable to the \nlower working capital inflow and reduction in EBITDA compared with the previous financial year.\nWorking Capital Change\nBalance \nas at \n31 March 2025\nUS$ million\nHedging\nand others\nUS$ million\nWorking capital\nchange per\ncash flow\nUS$ million\nBalance\nas at \n31 March 2026\nUS$ million\nStocks 360.8 – 42.1 402.9\nTrade debtors 267.8 – (10.1) 257.7\nOther debtors, deposits and prepayments 63.4 1.3 29.4 94.1\nTrade creditors (251.8) – 21.1 (230.7)\nOther creditors and accruals (234.3) 0.2 (2.0) (236.1)\nProvisions for defective goods returns and  \n other liabilities (27.1) – (1.2) (28.3)\nLong service payment liabilities (0.6) (0.1) (0.1) (0.8)\nNet assets on defined benefit scheme 6.2 1.0 0.2 7.4\nTotal working capital 184.4 2.4 79.4 266.2\nStocks as of 31 March 2026 were US$402.9 million, increased from US$360.8 million as of 31 March 2025. The turnover days \nalso increased from 106 days to 128 days. The higher stock level was mainly attributable to the early production of the Group’s \nproducts to cater for the increased demand in the first half of the financial year 2027, as well as the inclusion of the US tariffs in \nthe inventory of finished goods as at 31 March 2026.\nAs at 31 March\nAll figures are in US$ million unless stated otherwise 2026 2025\nStocks 402.9 360.8\nAverage stocks as a percentage of Group revenue 18.8% 16.3%\nTurnover days  128 days  106 days\n13VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 15
+          },
+          "metadata": {},
+          "score": 0.867065,
+          "dense_score": 0.795484,
+          "sparse_score": 1.0,
+          "rank": 1
+        },
+        {
+          "evidence_id": "03031-p122",
+          "content": "Consolidated Financial Statements\nConsolidated Statement of Cash Flows\nFor the year ended 31 March 2026\nNote\n2026\nUS$ million\n2025\nUS$ million\nOperating activities\nOperating profit 171.0 188.7\nDepreciation of tangible assets 2 31.6 31.8\nDepreciation of right-of-use assets 2 22.6 22.7\nAmortisation of intangible assets 2 0.7 0.7\nFair value loss / (gain) on investments measured at fair value through  \nprofit or loss 2 0.2 (0.9)\nShare-based payment expenses : Share Award Scheme 2 3.8 3.7\nShare-based payment expenses : Share Option Scheme 2 0.3 0.4\nImpairment of interest in an associate 2 2.1 –\nIncrease in stocks (42.1) (12.8)\nIncrease in debtors, deposits and prepayments (19.3) (49.9)\n(Decrease) / increase in creditors and accruals (19.1) 67.5\nIncrease in provisions for defective goods returns and other liabilities 1.3 3.7\nIncrease in net assets on defined benefit scheme (0.2) (0.1)\nCash generated from operations 152.9 255.5\nInterest received 2.2 3.9\nInterest on lease liabilities (6.2) (7.1)\nTaxes paid (25.0) (27.0)\nNet cash generated from operating activities 123.9 225.3\nInvesting activities\nPurchase of tangible assets 7 (31.3) (29.5)\nProceeds from disposal of tangible assets – 0.4\nNet cash used in investing activities (31.3) (29.1)\nFinancing activities\nCapital element of lease rentals paid 19(b)&(c) (23.0) (21.7)\nPayment for shares acquired for Share Award Scheme 21(c) (3.4) (3.7)\nProceeds from shares issued upon exercise of share options 3.0 1.6\nDividends paid 5 (154.4) (164.5)\nNet cash used in financing activities (177.8) (188.3)\nEffect of exchange rate changes 13.6 5.6\n(Decrease) / increase in cash and cash equivalents (71.6) 13.5\nCash and cash equivalents at 1 April 335.6 322.1\nCash and cash equivalents at 31 March 16 264.0 335.6\nThe notes and material accounting policies on pages 121 to 161 form part of these financial statements.\n120 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 122
+          },
+          "metadata": {},
+          "score": 0.816048,
+          "dense_score": 0.801232,
+          "sparse_score": 0.843565,
+          "rank": 2
+        },
+        {
+          "evidence_id": "03031-p12",
+          "content": "Financial Overview\nFor the year ended 31 March 2026\n2026\nUS$ million\n2025\nUS$ million\nChange\nUS$ million\nRevenue 2,027.5 2,177.2 (149.7)\nGross profit 663.4 686.8 (23.4)\nGross profit margin 32.7% 31.5%\nOther net (expenses) / income (1.7) 2.5 (4.2)\nTotal operating expenses (490.7) (500.6) 9.9\nTotal operating expenses as a percentage of revenue 24.2% 23.0%\nOperating profit 171.0 188.7 (17.7)\nOperating profit margin 8.4% 8.7%\nNet finance expense (4.0) (3.2) (0.8)\nShare of results of an associate (0.2) (0.1) (0.1)\nProfit before taxation 166.8 185.4 (18.6)\nTaxation (32.7) (28.6) (4.1)\nEffective tax rate 19.6% 15.4%\nProfit for the year and attributable to shareholders of the Company 134.1 156.8 (22.7)\nNet profit margin 6.6% 7.2%\nRevenue\nGroup revenue for the year ended 31 March 2026 decreased by 6.9% to US$2,027.5 million compared with the previous \nfinancial year. The decrease in revenue was driven by the decrease in revenue in all regions.\n2026 2025 Increase / (decrease)\nUS$ million % US$ million % US$ million %\nNorth America 811.6 40.0% 893.1 41.0% (81.5) (9.1%)\nEurope 899.9 44.4% 960.7 44.1% (60.8) (6.3%)\nAsia Pacific 294.7 14.5% 300.9 13.8% (6.2) (2.1%)\nOther Regions 21.3 1.1% 22.5 1.1% (1.2) (5.3%)\n2,027.5 100.0% 2,177.2 100.0% (149.7) (6.9%)\nGross Profit / Margin\nGross profit for the financial year 2026 was US$663.4 million, a decrease of US$23.4 million or 3.4% compared to the US$686.8 \nmillion recorded in the previous financial year. Gross profit margin for the year, however, increased from 31.5% to 32.7%.\nThe increase in gross profit margin was mainly attributable to the lower cost of materials arising from the decline in material \nprices and change in product mix, increase in selling prices and stronger European currencies against US Dollar, as well as \nthe lower freight charges compared with the same period last year. These offset the additional tariffs imposed on the goods \nimported into the United States, and the increase in direct labour costs largely driven by the increase in minimum wages in \nChina and Malaysia during the year.\nOperating Profit / Margin\nOperating profit for the year ended 31 March 2026 was US$171.0 million, a decrease of US$17.7 million or 9.4% compared \nwith the previous financial year. Operating profit margin also decreased from 8.7% to 8.4%. These were mainly due to the \nlower gross profit, as well as the higher operating expenses as a percentage of Group revenue compared with the same \nperiod last year.\n10 VTech Holdings Limited Annual Report 2026\nManagement Discussion and Analysis – Financial Review",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 12
+          },
+          "metadata": {},
+          "score": 0.802205,
+          "dense_score": 0.788368,
+          "sparse_score": 0.827904,
+          "rank": 3
+        },
+        {
+          "evidence_id": "03031-p14",
+          "content": "Basic Earnings Per Share \nin Last 5 Years\nUS cents\n24 2522 230\n40\n20\n60\n80\n59.1\n68.5 66.0\n26\n62.0\n52.9\nDeposits and Cash in Last 5 Years\n(As at 31 March)\nUS$ million\n2522 23 240\n100\n200\n300\n400\n195.8 198.5\n322.1\n26\n335.6\n264.0\nDividend Per Share in Last 5 Years\nUS cents\n0\n40\n20\n60\n80\n68.0\n59.0\n65.0\n24 2522 23\n61.0\n53.0\n26\nProfit Attributable to Shareholders and  \nEarnings Per Share\nProfit attributable to shareholders of the Company for the \nyear ended 31 March 2026 was US$134.1 million, a decrease \nof US$22.7 million or 14.5% as compared to the last financial \nyear. Net profit margin also decreased from 7.2% to 6.6%. The \nlower net profit and net profit margin was mainly attributable \nto the lower operating profit and operating profit margin, as \nwell as the higher Group effective tax rate arising from the \nimplementation of BEPS 2.0 with minimum level of tax rate at \n15% in each of the jurisdictions where the Group operates.\nBasic earnings per share for the year ended 31 March 2026 \nwere US52.9 cents as compared to US62.0 cents in the \nprevious financial year.\nDividends\nDuring the financial year 2026, the Group declared and \npaid an interim dividend of US17.0 cents per share, which \naggregated to US$43.0 million. The directors of the Company \n(the “Directors”) have proposed a final dividend of US36.0 \ncents per share, which is estimated to be US$91.3 million.\nLiquidity and Financial Resources\nShareholders’ funds as at 31 March 2026 were US$647.3 \nmillion, a increase of 0.5% from US$644.4 million in the last \nfinancial year. Shareholders’ funds per share as at 31 March \n2026 remained at US$2.55.\nThe Group had no borrowings as at 31 March 2026 and \n31 March 2025.\nThe Group’s financial position remained strong and was \ndebt-free. As at 31 March 2026, the Group had deposits and \ncash of US$264.0 million, a decrease of 21.3% as compared to \nUS$335.6 million as of 31 March 2025. The Group’s deposits \nand cash are predominately denominated in US dollars. The \ndecrease in net cash balance was mainly due to the decrease \nin net cash generated from operating activities compared \nwith the last financial year. These offset the higher opening \ncash balance and lower dividend payment compared with \nthe last financial year, as well as the favourable foreign \ncurrency exchange movements on the Group’s net assets \narising from the appreciation of foreign currencies against \nUnited States Dollar during the period. The Group has \nadequate liquidity to meet its current and future working \ncapital requirements.\n12 VTech Holdings Limited Annual Report 2026\nManagement Discussion and Analysis – Financial Review",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 14
+          },
+          "metadata": {},
+          "score": 0.792876,
+          "dense_score": 0.772918,
+          "sparse_score": 0.829941,
+          "rank": 4
+        },
+        {
+          "evidence_id": "03031-p164",
+          "content": "VTech in the Last Five Years\nConsolidated statement of financial position as at 31 March\n2022 2023 2024 2025 2026\nUS$ million US$ million US$ million US$ million US$ million\nNon-current assets\nTangible assets 87.3 74.9 68.9 90.3 94.4\nAdvance payment for acquisition of  \nnon-current assets – – 22.7 – –\nRight-of-use assets 180.8 162.8 140.9 123.6 108.0\nIntangible assets 16.0 15.3 14.7 14.0 13.3\nGoodwill 36.1 36.1 36.1 36.1 36.1\nNet assets on defined benefit retirement scheme 7.4 5.6 6.3 6.2 7.4\nOther non-current assets 16.9 14.9 13.7 17.0 16.9\n344.5 309.6 303.3 287.2 276.1\nCurrent assets\nStocks 553.3 475.5 348.0 360.8 402.9\nDebtors, deposits and prepayments 384.9 324.3 283.7 331.2 351.8\nDeposits and cash 195.8 198.5 322.1 335.6 264.0\nOther current assets 8.2 10.5 5.2 4.4 4.1\n1,142.2 1,008.8 959.0 1,032.0 1,022.8\nCurrent liabilities\nLease liabilities (20.6) (16.6) (18.4) (15.6) (21.3)\nOther current liabilities (607.4) (500.6) (454.8) (528.6) (520.9)\n(628.0) (517.2) (473.2) (544.2) (542.2)\nNet current assets 514.2 491.6 485.8 487.8 480.6\nTotal assets less current liabilities 858.7 801.2 789.1 775.0 756.7\nNon-current liabilities\nDeferred tax liabilities (3.4) (3.2) (3.2) (3.5) (3.1)\nLease liabilities (176.5) (163.3) (140.3) (126.5) (105.5)\nLong service payment liabilities – – (0.6) (0.6) (0.8)\n(179.9) (166.5) (144.1) (130.6) (109.4)\nNet assets / Total equity 678.8 634.7 645.0 644.4 647.3\nConsolidated statement of profit or loss for the years ended 31 March\n2022 2023 2024 2025 2026\nUS$ million US$ million US$ million US$ million US$ million\nRevenue 2,370.5 2,241.7 2,145.7 2,177.2 2,027.5\nProfit before taxation 194.6 168.5 191.3 185.4 166.8\nTaxation (21.9) (19.3) (24.7) (28.6) (32.7)\nProfit for the year and attributable to shareholders \nof the Company 172.7 149.2 166.6 156.8 134.1\nBasic earnings per share (US cents) 68.5 59.1 66.0 62.0 52.9\n162 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 164
+          },
+          "metadata": {},
+          "score": 0.778899,
+          "dense_score": 0.832724,
+          "sparse_score": 0.678937,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "query_id": "inventory_risk",
+      "query": "inventory rose and inventory turnover lengthened to 128 days",
+      "report_section": "6",
+      "expected_source": "03031.pdf",
+      "expected_terms": [
+        "Inventory",
+        "128"
+      ],
+      "status": "supported",
+      "supporting": [
+        {
+          "evidence_id": "03031-p15",
+          "content": "Analysis of Cash Flow from Operations\n2026\nUS$ million\n2025\nUS$ million\nChange\nUS$ million\nOperating profit 171.0 188.7 (17.7)\nDepreciation and amortisation 54.9 55.2 (0.3)\nEBITDA 225.9 243.9 (18.0)\nFair value loss / (gain) on investment 0.2 (0.9) 1.1\nShare-based payment expenses: Share Award Scheme 3.8 3.7 0.1\nShare-based payment expenses: Share Option Scheme 0.3 0.4 (0.1)\nImpairment of interest in an associate 2.1 – 2.1\nWorking capital change (79.4) 8.4 (87.8)\nCash generated from operations 152.9 255.5 (102.6)\nThe Group’s cash generated from operations for the year ended 31 March 2026 was US$152.9 million, a decrease of US$102.6 \nmillion or 40.2% as compared to US$255.5 million in the previous financial year. The decrease was mainly attributable to the \nlower working capital inflow and reduction in EBITDA compared with the previous financial year.\nWorking Capital Change\nBalance \nas at \n31 March 2025\nUS$ million\nHedging\nand others\nUS$ million\nWorking capital\nchange per\ncash flow\nUS$ million\nBalance\nas at \n31 March 2026\nUS$ million\nStocks 360.8 – 42.1 402.9\nTrade debtors 267.8 – (10.1) 257.7\nOther debtors, deposits and prepayments 63.4 1.3 29.4 94.1\nTrade creditors (251.8) – 21.1 (230.7)\nOther creditors and accruals (234.3) 0.2 (2.0) (236.1)\nProvisions for defective goods returns and  \n other liabilities (27.1) – (1.2) (28.3)\nLong service payment liabilities (0.6) (0.1) (0.1) (0.8)\nNet assets on defined benefit scheme 6.2 1.0 0.2 7.4\nTotal working capital 184.4 2.4 79.4 266.2\nStocks as of 31 March 2026 were US$402.9 million, increased from US$360.8 million as of 31 March 2025. The turnover days \nalso increased from 106 days to 128 days. The higher stock level was mainly attributable to the early production of the Group’s \nproducts to cater for the increased demand in the first half of the financial year 2027, as well as the inclusion of the US tariffs in \nthe inventory of finished goods as at 31 March 2026.\nAs at 31 March\nAll figures are in US$ million unless stated otherwise 2026 2025\nStocks 402.9 360.8\nAverage stocks as a percentage of Group revenue 18.8% 16.3%\nTurnover days  128 days  106 days\n13VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 15
+          },
+          "metadata": {},
+          "score": 0.81748,
+          "dense_score": 0.7192,
+          "sparse_score": 1.0,
+          "rank": 1
+        },
+        {
+          "evidence_id": "03031-p91",
+          "content": "Risk Management and Sustainability Committee Report (Continued)\nHighlights of the Committee’s Work in FY2026 (Continued)\nMajor Risks Risk Description\nChange  \nin FY2026 Risk Mitigation Measures\nFinancial\nCredit Risk: This is mainly attributable \nto the ability of the Group’s customers \nto continue paying for the goods and \nservices provided by the Company and \nits subsidiaries\n• The majority of the Group’s sales are on open \ncredit with varying payment terms from 30 to \n90 days. Certain open credit sales are covered \nby credit insurance or bank guarantees in \norder to mitigate the credit risk;\n• The Group principally uses forward foreign \nexchange contracts to hedge the foreign \nexchange risks in the ordinary course of \nbusiness in order to mitigate its currency risks;\n• Details of the financial risks of the Group are \nset out in note 23 to the consolidated financial \nstatements.\nCurrency Risk: This is mainly arising \nfrom the sales and purchases that \nare denominated in currencies other \nthan the functional currency of the \noperations to which they relate. The \nforeign currencies of the Group are \nprimarily denominated in Renminbi, \nEuro, Pounds Sterling, Canadian Dollars \nand Australian Dollars\nInventory Risk: The Group’s production \nschedule is based on customer \norders and forecasts, taking into \naccount historical trends, results of \nmarket research and current market \ninformation.\nAs actual orders are affected by \nconsumers’ acceptance of products, \nstrength of competing products, \nchanges in buying patterns of \nconsumers as well as the overall \neconomic conditions, unexpected \nchanges in these factors may result in \nexcess inventory.\n• The Group actively monitors its inventory \nposition and assesses the net realisable \nvalue of slow moving and excess stocks with \nreference to latest sales forecasts, anticipated \nfuture selling prices and the stock ageing \nreport. Stocks are written down to their net \nrealisable value where this falls below their \ncost.\n89VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 91
+          },
+          "metadata": {},
+          "score": 0.680538,
+          "dense_score": 0.672058,
+          "sparse_score": 0.696287,
+          "rank": 2
+        },
+        {
+          "evidence_id": "03031-p16",
+          "content": "Trade debtors as of 31 March 2026 were US$257.7 million, decreased from US$267.8 million as of 31 March 2025. Debtor \nturnover days, however, increased from 56 days to 60 days. The lower trade debtor balance as at 31 March 2026 was mainly \ndue to the decrease in revenue in the fourth quarter of the financial year 2026 compared with the corresponding period of \nthe previous financial year. The overdue balances greater than 30 days accounted for 2.7% of the gross trade debtors as of \n31 March 2026.\nAs at 31 March\nAll figures are in US$ million unless stated otherwise 2026 2025\nTrade debtors 257.7 267.8\nAverage trade debtors as a percentage of Group revenue 13.0% 11.3%\nTurnover days 60 days 56 days\nOther debtors, deposits and prepayments as of 31 March 2026 were US$94.1 million, increased from US$63.4 million as of \n31 March 2025. It was mainly attributable to the purchase of tax reserve certificates amounts of US$14.6 million.\nTrade creditors as of 31 March 2026 were US$230.7 million, as compared to US$251.8 million as of 31 March 2025. Creditor \nturnover days decreased from 97 days to 90 days.\nAs at 31 March\nAll figures are in US$ million unless stated otherwise 2026 2025\nTrade creditors 230.7 251.8\nTurnover days 90 days 97 days\nOther creditors and accruals as of 31 March 2026 were \nUS$236.1 million, increased from US$234.3 million as of \n31 March 2025.\nProvisions for defective goods returns and other \nliabilities as of 31 March 2026 were US$28.3 million, as \ncompared to US$27.1 million as of 31 March 2025.\nNet assets on defined benefit retirement scheme as of \n31 March 2026 were US$7.4 million, as compared to US$6.2 \nmillion as of 31 March 2025.\nTreasury Policies\nThe Group’s treasury policies are designed to mitigate the \nimpact of fluctuations in foreign currency exchange rates \narising from the Group’s global operations. The Group \nprincipally uses forward foreign exchange contracts as \nappropriate to hedge the foreign exchange risks in the \nordinary course of business. It is the Group’s policy not to \nenter into derivative transactions for speculative purposes.\nCapital Expenditure\nFor the year ended 31 March 2026, the Group invested \nUS$31.3 million in the purchase of tangible assets including \nmachinery and equipment, leasehold improvements, office \nequipment, as well as the improvement of manufacturing \nworking environment.\nAll of these capital expenditures were financed from \ninternal resources.\nCapital Commitments and Contingencies\nCapital commitments in the financial year 2027 for ongoing \nbusiness operations are expected to be US$46.7 million.\nAll of these capital commitments will be financed from \ninternal resources.\nAs of the financial year end date, the Group had no material \ncontingencies.\n14 VTech Holdings Limited Annual Report 2026\nManagement Discussion and Analysis – Financial Review",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 16
+          },
+          "metadata": {},
+          "score": 0.677462,
+          "dense_score": 0.689188,
+          "sparse_score": 0.655686,
+          "rank": 3
+        },
+        {
+          "evidence_id": "0303_financials-Cash Flow-r33",
+          "content": "Unnamed: 0: Change In Inventory; FY2026 (2025.04.01-2026.03.31): -42100000.0; FY2025 (2024.04.01-2025.03.31): -12800000.0; FY2024 (2023.04.01-2024.03.31): 127500000.0; FY2023 (2022.04.01-2023.03.31): 77800000.0",
+          "source_file": "0303_financials.xlsx",
+          "source_type": "table",
+          "location": {
+            "sheet": "Cash Flow",
+            "row": 33
+          },
+          "metadata": {},
+          "score": 0.654431,
+          "dense_score": 0.757249,
+          "sparse_score": 0.463483,
+          "rank": 4
+        },
+        {
+          "evidence_id": "0303_financials-Balance Sheet-r61",
+          "content": "Unnamed: 0: Inventory; FY2026 (2025.04.01-2026.03.31): 402900000.0; FY2025 (2024.04.01-2025.03.31): 360800000.0; FY2024 (2023.04.01-2024.03.31): 348000000.0; FY2023 (2022.04.01-2023.03.31): 475500000.0",
+          "source_file": "0303_financials.xlsx",
+          "source_type": "table",
+          "location": {
+            "sheet": "Balance Sheet",
+            "row": 61
+          },
+          "metadata": {},
+          "score": 0.638331,
+          "dense_score": 0.731035,
+          "sparse_score": 0.466166,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "query_id": "cash_flow_risk",
+      "query": "FY2026 operating cash generation weakened substantially from FY2025",
+      "report_section": "6",
+      "expected_source": "03031.pdf",
+      "expected_terms": [
+        "Operating cash flow",
+        "123.9"
+      ],
+      "status": "needs_review",
+      "supporting": [
+        {
+          "evidence_id": "0303_financials-Cash Flow-r27",
+          "content": "Unnamed: 0: Operating Cash Flow; FY2026 (2025.04.01-2026.03.31): 123900000.0; FY2025 (2024.04.01-2025.03.31): 225300000.0; FY2024 (2023.04.01-2024.03.31): 355200000.0; FY2023 (2022.04.01-2023.03.31): 238800000.0",
+          "source_file": "0303_financials.xlsx",
+          "source_type": "table",
+          "location": {
+            "sheet": "Cash Flow",
+            "row": 27
+          },
+          "metadata": {},
+          "score": 0.889559,
+          "dense_score": 0.830091,
+          "sparse_score": 1.0,
+          "rank": 1
+        },
+        {
+          "evidence_id": "03031-p122",
+          "content": "Consolidated Financial Statements\nConsolidated Statement of Cash Flows\nFor the year ended 31 March 2026\nNote\n2026\nUS$ million\n2025\nUS$ million\nOperating activities\nOperating profit 171.0 188.7\nDepreciation of tangible assets 2 31.6 31.8\nDepreciation of right-of-use assets 2 22.6 22.7\nAmortisation of intangible assets 2 0.7 0.7\nFair value loss / (gain) on investments measured at fair value through  \nprofit or loss 2 0.2 (0.9)\nShare-based payment expenses : Share Award Scheme 2 3.8 3.7\nShare-based payment expenses : Share Option Scheme 2 0.3 0.4\nImpairment of interest in an associate 2 2.1 –\nIncrease in stocks (42.1) (12.8)\nIncrease in debtors, deposits and prepayments (19.3) (49.9)\n(Decrease) / increase in creditors and accruals (19.1) 67.5\nIncrease in provisions for defective goods returns and other liabilities 1.3 3.7\nIncrease in net assets on defined benefit scheme (0.2) (0.1)\nCash generated from operations 152.9 255.5\nInterest received 2.2 3.9\nInterest on lease liabilities (6.2) (7.1)\nTaxes paid (25.0) (27.0)\nNet cash generated from operating activities 123.9 225.3\nInvesting activities\nPurchase of tangible assets 7 (31.3) (29.5)\nProceeds from disposal of tangible assets – 0.4\nNet cash used in investing activities (31.3) (29.1)\nFinancing activities\nCapital element of lease rentals paid 19(b)&(c) (23.0) (21.7)\nPayment for shares acquired for Share Award Scheme 21(c) (3.4) (3.7)\nProceeds from shares issued upon exercise of share options 3.0 1.6\nDividends paid 5 (154.4) (164.5)\nNet cash used in financing activities (177.8) (188.3)\nEffect of exchange rate changes 13.6 5.6\n(Decrease) / increase in cash and cash equivalents (71.6) 13.5\nCash and cash equivalents at 1 April 335.6 322.1\nCash and cash equivalents at 31 March 16 264.0 335.6\nThe notes and material accounting policies on pages 121 to 161 form part of these financial statements.\n120 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 122
+          },
+          "metadata": {},
+          "score": 0.820256,
+          "dense_score": 0.726253,
+          "sparse_score": 0.994832,
+          "rank": 2
+        },
+        {
+          "evidence_id": "03031-p14",
+          "content": "Basic Earnings Per Share \nin Last 5 Years\nUS cents\n24 2522 230\n40\n20\n60\n80\n59.1\n68.5 66.0\n26\n62.0\n52.9\nDeposits and Cash in Last 5 Years\n(As at 31 March)\nUS$ million\n2522 23 240\n100\n200\n300\n400\n195.8 198.5\n322.1\n26\n335.6\n264.0\nDividend Per Share in Last 5 Years\nUS cents\n0\n40\n20\n60\n80\n68.0\n59.0\n65.0\n24 2522 23\n61.0\n53.0\n26\nProfit Attributable to Shareholders and  \nEarnings Per Share\nProfit attributable to shareholders of the Company for the \nyear ended 31 March 2026 was US$134.1 million, a decrease \nof US$22.7 million or 14.5% as compared to the last financial \nyear. Net profit margin also decreased from 7.2% to 6.6%. The \nlower net profit and net profit margin was mainly attributable \nto the lower operating profit and operating profit margin, as \nwell as the higher Group effective tax rate arising from the \nimplementation of BEPS 2.0 with minimum level of tax rate at \n15% in each of the jurisdictions where the Group operates.\nBasic earnings per share for the year ended 31 March 2026 \nwere US52.9 cents as compared to US62.0 cents in the \nprevious financial year.\nDividends\nDuring the financial year 2026, the Group declared and \npaid an interim dividend of US17.0 cents per share, which \naggregated to US$43.0 million. The directors of the Company \n(the “Directors”) have proposed a final dividend of US36.0 \ncents per share, which is estimated to be US$91.3 million.\nLiquidity and Financial Resources\nShareholders’ funds as at 31 March 2026 were US$647.3 \nmillion, a increase of 0.5% from US$644.4 million in the last \nfinancial year. Shareholders’ funds per share as at 31 March \n2026 remained at US$2.55.\nThe Group had no borrowings as at 31 March 2026 and \n31 March 2025.\nThe Group’s financial position remained strong and was \ndebt-free. As at 31 March 2026, the Group had deposits and \ncash of US$264.0 million, a decrease of 21.3% as compared to \nUS$335.6 million as of 31 March 2025. The Group’s deposits \nand cash are predominately denominated in US dollars. The \ndecrease in net cash balance was mainly due to the decrease \nin net cash generated from operating activities compared \nwith the last financial year. These offset the higher opening \ncash balance and lower dividend payment compared with \nthe last financial year, as well as the favourable foreign \ncurrency exchange movements on the Group’s net assets \narising from the appreciation of foreign currencies against \nUnited States Dollar during the period. The Group has \nadequate liquidity to meet its current and future working \ncapital requirements.\n12 VTech Holdings Limited Annual Report 2026\nManagement Discussion and Analysis – Financial Review",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 14
+          },
+          "metadata": {},
+          "score": 0.778046,
+          "dense_score": 0.727703,
+          "sparse_score": 0.871542,
+          "rank": 3
+        },
+        {
+          "evidence_id": "0303_financials-Income Statement-r35",
+          "content": "Unnamed: 0: Operating Income; FY2026 (2025.04.01-2026.03.31): 172700000.0; FY2025 (2024.04.01-2025.03.31): 186200000.0; FY2024 (2023.04.01-2024.03.31): 196900000.0; FY2023 (2022.04.01-2023.03.31): 180800000.0",
+          "source_file": "0303_financials.xlsx",
+          "source_type": "table",
+          "location": {
+            "sheet": "Income Statement",
+            "row": 35
+          },
+          "metadata": {},
+          "score": 0.750125,
+          "dense_score": 0.803462,
+          "sparse_score": 0.651071,
+          "rank": 4
+        },
+        {
+          "evidence_id": "0303_financials-Income Statement-r45",
+          "content": "Unnamed: 0: Operating Revenue; FY2026 (2025.04.01-2026.03.31): 2027500000.0; FY2025 (2024.04.01-2025.03.31): 2177200000.0; FY2024 (2023.04.01-2024.03.31): 2145700000.0; FY2023 (2022.04.01-2023.03.31): 2241700000.0",
+          "source_file": "0303_financials.xlsx",
+          "source_type": "table",
+          "location": {
+            "sheet": "Income Statement",
+            "row": 45
+          },
+          "metadata": {},
+          "score": 0.747759,
+          "dense_score": 0.799821,
+          "sparse_score": 0.651071,
+          "rank": 5
+        }
+      ]
+    }
+  ]
+}

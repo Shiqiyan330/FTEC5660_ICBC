@@ -1,0 +1,86 @@
+{
+  "report": "Simulation3031_Credit_Assessment.docx",
+  "paragraph_count": 26,
+  "queries": [
+    {
+      "query_id": "revenue_fy2026",
+      "query": "VTech FY2026 revenue US$2,027.5 million",
+      "report_section": "4",
+      "expected_source": "0303_financials.xlsx",
+      "expected_terms": [
+        "Total Revenue",
+        "202750000"
+      ]
+    },
+    {
+      "query_id": "gross_margin_fy2026",
+      "query": "VTech FY2026 gross profit margin 32.7 percent",
+      "report_section": "4",
+      "expected_source": "0303_financials.xlsx",
+      "expected_terms": [
+        "Gross Profit",
+        "663400000"
+      ]
+    },
+    {
+      "query_id": "current_ratio_fy2026",
+      "query": "VTech FY2026 current ratio 1.89 times current assets 1,022.8 and current liabilities 542.2 million",
+      "report_section": "5",
+      "expected_source": "0303_financials.xlsx",
+      "expected_terms": [
+        "Current Assets",
+        "1022800000"
+      ]
+    },
+    {
+      "query_id": "liabilities_assets_fy2026",
+      "query": "VTech FY2026 liabilities to assets ratio 50.2 percent total liabilities 651.6 total assets 1,298.9 million",
+      "report_section": "5",
+      "expected_source": "0303_financials.xlsx",
+      "expected_terms": [
+        "Total Liabilities",
+        "651600000"
+      ]
+    },
+    {
+      "query_id": "inventory_fy2026",
+      "query": "VTech FY2026 inventory US$402.9 million and inventory turnover 128 days",
+      "report_section": "6",
+      "expected_source": "0303_financials.xlsx",
+      "expected_terms": [
+        "Inventory",
+        "402900000"
+      ]
+    },
+    {
+      "query_id": "operating_cash_flow_fy2026",
+      "query": "VTech FY2026 operating cash flow US$123.9 million compared with FY2025 US$225.3 million",
+      "report_section": "6",
+      "expected_source": "0303_financials.xlsx",
+      "expected_terms": [
+        "Operating Cash Flow",
+        "123900000"
+      ]
+    },
+    {
+      "query_id": "inventory_risk",
+      "query": "inventory rose and inventory turnover lengthened to 128 days",
+      "report_section": "6",
+      "expected_source": "03031.pdf",
+      "expected_terms": [
+        "Inventory",
+        "128"
+      ]
+    },
+    {
+      "query_id": "cash_flow_risk",
+      "query": "FY2026 operating cash generation weakened substantially from FY2025",
+      "report_section": "6",
+      "expected_source": "03031.pdf",
+      "expected_terms": [
+        "Operating cash flow",
+        "123.9"
+      ]
+    }
+  ]
+}
