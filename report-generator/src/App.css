@@ -1,0 +1,485 @@
+/* ===== 溯信 · PDF 报告阅读器 布局与样式 ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+  background: #eef2f7;
+  color: #1f2937;
+  -webkit-font-smoothing: antialiased;
+}
+
+.viewer-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ---------- 顶部工具栏 ---------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5eaf1;
+  box-shadow: 0 1px 4px rgba(15, 40, 80, 0.06);
+  z-index: 20;
+  flex-wrap: wrap;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+}
+
+.brand-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #0f172a;
+}
+
+.doc-name {
+  font-size: 11.5px;
+  color: #64748b;
+  margin-top: 1px;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.color-group {
+  display: flex;
+  gap: 6px;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.swatch:hover {
+  transform: scale(1.12);
+}
+
+.swatch.active {
+  border-color: #0f172a;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #0f172a;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: #e2e8f0;
+}
+
+.tool-btn {
+  appearance: none;
+  border: 1px solid #dbe2ea;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  white-space: nowrap;
+}
+
+.tool-btn:hover {
+  background: #eef4ff;
+  border-color: #b7c9e8;
+}
+
+.tool-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.tool-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tool-btn.primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.tool-btn.primary:hover {
+  background: #1d4ed8;
+}
+
+.zoom-group,
+.page-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zoom-label {
+  font-size: 12.5px;
+  min-width: 58px;
+  text-align: center;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 页面滚动区 ---------- */
+.pages-scroll {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  padding: 26px 18px 96px;
+}
+
+.pages-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.pages-wrap .react-pdf__Document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.pages-wrap .react-pdf__Page {
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(15, 40, 80, 0.12), 0 1px 3px rgba(15, 40, 80, 0.08);
+  overflow: hidden;
+}
+
+/* 高亮可点击：悬停显示指针（cursor）样式 */
+.pages-wrap mark {
+  cursor: pointer;
+  transition: filter 0.12s ease;
+}
+
+.pages-wrap mark:hover {
+  filter: brightness(0.96) saturate(1.12);
+}
+
+/* 区域高亮（库渲染为带内联背景色的 div）：覆盖其 inline cursor: default */
+.pdf-highlighter-container div[style*="background-color"] {
+  cursor: pointer !important;
+}
+
+.page-caption {
+  font-size: 12px;
+  color: #94a3b8;
+  text-align: center;
+  padding: 6px 0 2px;
+}
+
+.loading {
+  padding: 60px 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* ---------- 证据气泡 ---------- */
+.evidence-bubble {
+  position: absolute;
+  width: 340px;
+  max-width: calc(100vw - 40px);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(15, 40, 80, 0.22), 0 2px 8px rgba(15, 40, 80, 0.1);
+  padding: 12px 14px 12px;
+  z-index: 40;
+  font-size: 13px;
+}
+
+.bubble-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.bubble-pin {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 3px #fee2e2;
+}
+
+.bubble-close {
+  margin-left: 4px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.bubble-close:hover {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.bubble-quote {
+  background: #fffbeb;
+  border-left: 3px solid #f59e0b;
+  padding: 6px 10px;
+  border-radius: 0 8px 8px 0;
+  font-size: 12.5px;
+  color: #92400e;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.bubble-text {
+  color: #334155;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+}
+
+.bubble-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-top: 1px solid #eef2f7;
+  padding-top: 9px;
+}
+
+.bubble-links a {
+  font-size: 12px;
+  text-decoration: none;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 999px;
+  padding: 3px 10px;
+  transition: background 0.12s ease;
+}
+
+.bubble-links a:hover {
+  background: #dbeafe;
+}
+
+/* ---------- 气泡编辑（批注文字 + 链接） ---------- */
+.bubble-edit {
+  font-size: 13px;
+}
+
+.edit-text {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  color: #1f2937;
+  resize: vertical;
+  outline: none;
+}
+
+.edit-text:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.edit-links-title {
+  margin: 10px 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.edit-link-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.edit-link-row input {
+  border: 1px solid #dbe2ea;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  outline: none;
+  min-width: 0;
+}
+
+.edit-link-row input:focus {
+  border-color: #2563eb;
+}
+
+.edit-link-label {
+  flex: 0 0 92px;
+}
+
+.edit-link-url {
+  flex: 1;
+}
+
+.edit-link-del {
+  border: none;
+  background: #f1f5f9;
+  color: #94a3b8;
+  border-radius: 6px;
+  width: 26px;
+  cursor: pointer;
+  flex: none;
+}
+
+.edit-link-del:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.edit-link-add {
+  border: 1px dashed #b7c9e8;
+  background: #f8fafc;
+  color: #2563eb;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.edit-link-add:hover {
+  background: #eff6ff;
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.bubble-edit-btn {
+  margin-left: auto;
+  border: 1px solid #dbe2ea;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.bubble-edit-btn:hover {
+  background: #eef4ff;
+  border-color: #b7c9e8;
+  color: #2563eb;
+}
+
+.bubble-links-empty {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* ---------- 底部链接栏 ---------- */
+.links-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-top: 1px solid #1e293b;
+  z-index: 20;
+  flex-wrap: wrap;
+}
+
+.links-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.links-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.links-list a {
+  font-size: 12.5px;
+  color: #93c5fd;
+  text-decoration: none;
+  border: 1px solid #334155;
+  background: #1e293b;
+  border-radius: 999px;
+  padding: 4px 12px;
+  transition: all 0.12s ease;
+}
+
+.links-list a:hover {
+  color: #ffffff;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.links-hint {
+  margin-left: auto;
+  font-size: 12px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 40vw;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .toolbar-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .links-hint {
+    display: none;
+  }
+}
+.load-error { color:#dc2626; font-size:13px; padding:8px 14px; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; max-width:640px; word-break:break-all; }

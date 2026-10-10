@@ -4,14 +4,15 @@
   "queries": [
     {
       "query_id": "revenue_fy2026",
+      "expected_source": "0303_financials.xlsx",
       "query": "VTech FY2026 revenue US$2,027.5 million",
       "report_section": "4",
-      "expected_source": "0303_financials.xlsx",
+      "report_desc": "高亮部分解释的关键性描述？",
       "expected_terms": [
         "Total Revenue",
         "202750000"
       ]
-    },
+   },
     {
       "query_id": "gross_margin_fy2026",
       "query": "VTech FY2026 gross profit margin 32.7 percent",
