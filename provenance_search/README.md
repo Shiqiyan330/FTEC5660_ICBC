@@ -67,7 +67,6 @@ result = searcher.search("企业资产负债率为42%", top_k=3)
 | `content` | 数据行或原文片段 |
 | `source_file` / `source_type` | 来源文件名及类型 |
 | `location` | PDF 页码、TXT 段落序号，或表格工作表与行号 |
-| `metadata` | 证据附加信息 |
 | `score` | 融合分数 |
 | `dense_score` / `sparse_score` | 向量与 BM25 分数 |
 | `rank` | 从 1 开始的排序位置 |

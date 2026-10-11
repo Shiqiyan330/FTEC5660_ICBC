@@ -11,7 +11,6 @@ class Evidence:
     source_file: str
     source_type: str
     location: dict[str, Any] = field(default_factory=dict)
-    metadata: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
