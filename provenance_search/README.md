@@ -44,10 +44,8 @@ from provenance_search.loaders import load_directory
 from provenance_search.searcher import QwenEmbedder
 
 load_dotenv()
-evidence = [
-    item for item in load_directory("data/demo")
-    if item.source_file != "credit_report.txt"
-]
+evidence = load_directory("data")
+evidence = [item for item in evidence if item.source_file != "Simulation3031_Credit_Assessment.docx"]
 searcher = EvidenceSearcher(
     QwenEmbedder(
         api_key=os.environ["QWEN_API_KEY"],
@@ -81,10 +79,13 @@ CSV、Excel 数据行号从 2 开始，PDF 页码与 TXT 段落序号从 1 开�
 ```powershell
 conda run --no-capture-output -n FTEC5660_ICBC python -m pytest -q -p no:cacheprovider
 $env:PYTHONIOENCODING = "utf-8"
-conda run --no-capture-output -n FTEC5660_ICBC python scripts/verify_live_search.py
 conda run --no-capture-output -n FTEC5660_ICBC python scripts/verify_remote_search.py
 ```
 
-离线测试覆盖混合排序、来源位置、参数边界和材料加载。API 测试使用 `data/demo` 中的示例材料，检查四个查询的首位来源、位置与分数，并将结果写入 `data/results/live_search.json`。
+离线测试使用仓库中的真实 `data/0303_financials.xlsx` 与 `data/Simulation3031_Credit_Assessment.docx`，覆盖跨工作表证据 ID 唯一性、来源位置及报告段落加载。
 
-`verify_remote_search.py` 使用协作者提供的 `data/03031.pdf` 与 `data/0303_financials.xlsx` 建立证据库，检查四个财务指标能否进入前五条结果，并使用模拟信贷报告的实际段落执行查询。结果写入 `data/results/remote_search.json`。
+```powershell
+conda run --no-capture-output -n FTEC5660_ICBC python scripts/verify_remote_search.py
+```
+
+`verify_remote_search.py` 使用 `data/03031.pdf` 与 `data/0303_financials.xlsx` 建立证据库，调用 Qwen embedding API 检查四个财务指标能否进入前五条结果，并使用模拟信贷报告的实际段落执行查询。运行前需要在 `.env` 设置 Qwen API 配置；结果写入 `data/results/remote_search.json`。

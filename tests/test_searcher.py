@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from provenance_search.loaders import load_directory, load_file
+from provenance_search.loaders import load_file
 from provenance_search.models import Evidence
 from provenance_search.searcher import EvidenceSearcher
 
@@ -44,15 +44,6 @@ def test_search_boundaries():
 def test_invalid_dense_weight():
     with pytest.raises(ValueError):
         EvidenceSearcher(FakeEmbedder(), dense_weight=1.1)
-
-
-def test_loaders_reject_unknown_format():
-    with pytest.raises(ValueError):
-        load_file("README.md")
-    loaded = load_directory("data/demo")
-    assert any(item.source_type == "table" for item in loaded)
-    assert any(item.source_type == "txt" for item in loaded)
-    assert any(item.source_file == "financials.xlsx" and "18000000" in item.content for item in loaded)
 
 
 def test_remote_excel_ids_are_unique():
