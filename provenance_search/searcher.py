@@ -48,6 +48,7 @@ class EvidenceSearcher:
             query_vector = np.asarray(self.embedder.embed_query(planned), dtype=float)
             query_vector /= max(np.linalg.norm(query_vector), 1e-12)
             dense = np.maximum(dense, (self._vectors @ query_vector + 1) / 2)
+            assert self._bm25 is not None
             raw_sparse = np.asarray(self._bm25.get_scores(_tokens(planned)), dtype=float)
             max_sparse = float(raw_sparse.max()) if raw_sparse.size else 0.0
             if max_sparse > 0:
