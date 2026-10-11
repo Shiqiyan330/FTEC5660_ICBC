@@ -32,3 +32,5 @@
 - 存货变化和周转天数：`03031.pdf` 第 15–16 页。
 
 本次结果中的 `unsupported` 主要表示来源约束或字符串格式没有匹配，不表示年报中不存在相关证据。授信建议中的 `US$20.0 million` 是模拟分析判断，原始材料没有对应的审批事实。
+
+- `report_queries-fe.json`：PDF 阅读器测试数据，沿用 `report_queries.json` 的顶层结构和查询字段。`query` 为 PDF 中的原文，`report_desc` 为批注，`page_number` 为 PDF 页码（独立于 `report_section`），`color` 和 `links` 为前端展示字段。启动或构建 report-generator 时自动同步到 public。

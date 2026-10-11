@@ -15,88 +15,17 @@ const DOC_NAME = 'VTech Holdings Limited Annual Report 2026（股票代码 00303
 // 高亮配色盘
 const PALETTE = ['#ffeb3b', '#a7f3d0', '#bfdbfe', '#fecaca', '#fbcfe8'];
 
-// 预置高亮（内容与 03031-1-10.pdf 文本层逐字对应，id 用于编辑/关联链接）
-const SEED_HIGHLIGHTS = [
-  {
-    id: 'hl-01',
-    pageNumber: 4,
-    content: 'global leader in electronic learning products',
-    color: '#ffeb3b',
-    comment:
-      '公司定位：VTech 是全球电子学习产品领导者（覆盖婴幼儿至学龄前），也是全球最大的家用电话供应商。',
-    links: [
-      { label: 'VTech 投资者关系', url: 'https://www.vtech.com/en/investor-relations' },
-      { label: '港交所披露易', url: 'https://www.hkexnews.hk/index.htm' },
-    ],
-  },
-  {
-    id: 'hl-02',
-    pageNumber: 7,
-    content: 'decreased by 6.9% to US$2,027.5 million',
-    color: '#a7f3d0',
-    comment: '2026 财年集团营收 20.275 亿美元，同比下降 6.9%，主因美国关税政策变化与消费者信心低迷。',
-    links: [
-      { label: '2026 年报 PDF', url: 'https://www.vtech.com/en/investor-relations/financial-information/annual-report' },
-      { label: '00303 股价页', url: 'https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=303&sc_lang=en' },
-      { label: '港交所披露易', url: 'https://www.hkexnews.hk/index.htm' },
-    ],
-  },
-  {
-    id: 'hl-03',
-    pageNumber: 7,
-    content: 'decreased by 14.5% to US$134.1 million',
-    color: '#bfdbfe',
-    comment: '归母净利润 1.341 亿美元，同比下降 14.5%，主因营收下滑、费用率上升及有效税率提高。',
-    links: [
-      { label: '2026 年报 PDF', url: 'https://www.vtech.com/en/investor-relations/financial-information/annual-report' },
-      { label: '港交所披露易', url: 'https://www.hkexnews.hk/index.htm' },
-    ],
-  },
-  {
-    id: 'hl-04',
-    pageNumber: 7,
-    content: 'decreased by 14.7% to US52.9 cents',
-    color: '#fecaca',
-    comment: '基本每股收益 52.9 美分，同比下降 14.7%；末期股息每股 36.0 美分，全年派息率 100%。',
-    links: [
-      { label: '00303 股价页', url: 'https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=303&sc_lang=en' },
-      { label: '2026 年报 PDF', url: 'https://www.vtech.com/en/investor-relations/financial-information/annual-report' },
-    ],
-  },
-  {
-    id: 'hl-05',
-    pageNumber: 8,
-    content: 'maintained its global leadership in electronic learning',
-    color: '#fbcfe8',
-    comment: 'ELP 业务保持全球电子学习玩具领导地位，LeapMove™ 运动学习系统等新品带动销售。',
-    links: [
-      { label: 'VTech 投资者关系', url: 'https://www.vtech.com/en/investor-relations' },
-      { label: '2026 年报 PDF', url: 'https://www.vtech.com/en/investor-relations/financial-information/annual-report' },
-    ],
-  },
-  {
-    id: 'hl-06',
-    pageNumber: 9,
-    content: 'VTech remained the number one EMS/ODM provider in Hong Kong',
-    color: '#a7f3d0',
-    comment: '合约制造服务（CMS）：VTech 仍是香港第一大 EMS/ODM 供应商，并跻身全球前 50（2025 年）。',
-    links: [
-      { label: 'VTech 投资者关系', url: 'https://www.vtech.com/en/investor-relations' },
-      { label: '2026 年报 PDF', url: 'https://www.vtech.com/en/investor-relations/financial-information/annual-report' },
-    ],
-  },
-  {
-    id: 'hl-07',
-    pageNumber: 10,
-    content: 'This year marks a major milestone: VTech’s 50th anniversary',
-    color: '#ffeb3b',
-    comment: '50 周年里程碑：VTech 1976 年创立于香港，如今产品销往全球 100 多个国家和地区。',
-    links: [
-      { label: 'VTech 50 周年', url: 'https://www.vtech.com/en/50-years-of-learning' },
-      { label: '港交所披露易', url: 'https://www.hkexnews.hk/index.htm' },
-    ],
-  },
-];
+// 前端测试数据沿用 report_queries.json 的 report / paragraph_count / queries 结构。
+// report_section 是报告章节；PDF 定位使用独立的 page_number，避免将章节误当页码。
+const REPORT_QUERIES_URL = `${process.env.PUBLIC_URL || ''}/report_queries-fe.json`;
+const highlightsFromQueries = (queries) => queries.map((query, index) => ({
+  id: query.query_id,
+  pageNumber: query.page_number,
+  content: query.query,
+  comment: query.report_desc || '',
+  color: query.color || PALETTE[index % PALETTE.length],
+  links: query.links || [],
+}));
 
 const DEFAULT_LINKS = [
   { label: 'VTech 投资者关系', url: 'https://www.vtech.com/en/investor-relations' },
@@ -111,7 +40,7 @@ export default function PdfViewer() {
   const [numPages, setNumPages] = useState(0);
   const [pageNumber, setPageNumber] = useState(1);
   const [scale, setScale] = useState(1.0);
-  const [highlights, setHighlights] = useState(SEED_HIGHLIGHTS);
+  const [highlights, setHighlights] = useState([]);
   const [color, setColor] = useState(PALETTE[0]);
   const [areaMode, setAreaMode] = useState(false);
   const [active, setActive] = useState(null); // { id, content, comment, links, rect }
@@ -125,6 +54,23 @@ export default function PdfViewer() {
   useEffect(() => {
     highlightsRef.current = highlights;
   }, [highlights]);
+
+  // prestart / prebuild 将 data/results 中的前端 JSON 同步到 public。
+  useEffect(() => {
+    const controller = new AbortController();
+    (async () => {
+      try {
+        const response = await fetch(REPORT_QUERIES_URL, { signal: controller.signal });
+        if (!response.ok) throw new Error(`高亮数据加载失败 (${response.status})`);
+        const data = await response.json();
+        if (!Array.isArray(data.queries)) throw new Error('高亮数据缺少 queries 数组');
+        setHighlights(highlightsFromQueries(data.queries));
+      } catch (err) {
+        if (err.name !== 'AbortError') setLoadError(String(err.message || err));
+      }
+    })();
+    return () => controller.abort();
+  }, []);
 
   // 单独解析一次文档获取总页数。
   // 注意：不要向 PdfHighlighter 传 onLoadSuccess —— 库会用透传的 DocumentProps 覆盖其内部

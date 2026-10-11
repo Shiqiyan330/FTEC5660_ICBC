@@ -19,7 +19,9 @@
     "start": "BROWSER=none PORT=3002 react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "prestart": "node scripts/sync-report-queries.cjs",
+    "prebuild": "node scripts/sync-report-queries.cjs"
   },
   "eslintConfig": {
     "extends": [
