@@ -6,6 +6,6 @@
 conda run --no-capture-output -n FTEC5660_ICBC python scripts/extract_report_queries.py data/Simulation3031_Credit_Assessment.docx
 ```
 
-输入文件由 loader 负责读取和定位；LangChain 模型只负责判断片段是 `structured` 或 `unstructured`、提取可读的 `claim`，并生成第四步使用的 query。程序会在本地补充 `part_id`、`query_id` 和文件定位，使用 Pydantic 校验后写出 JSON。
+输入文件由 loader 负责读取和定位。模型读取当前段落及相邻上下文，只从当前段落抽取原文片段、`claim` 和查询；普通标题跳过。程序精确核对片段是否属于目标段落，再补充 `part_id`、`query_id` 与 `location`。无法定位时会报错，供协作者检查原文或提示词。
 
 需要在 `.env` 设置 `DEEPSEEK_API_KEY`、`DEEPSEEK_CHAT_BASE_URL` 和 `DEEPSEEK_CHAT_MODEL`。输出文件默认写入 `data/results/query_manifest.json`，可通过 `--output` 指定路径。

@@ -59,4 +59,4 @@ class ExtractedPart(BaseModel):
 
 
 class ExtractedParts(BaseModel):
-    parts: list[ExtractedPart] = Field(min_length=1)
+    parts: list[ExtractedPart] = Field(default_factory=list)

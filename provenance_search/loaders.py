@@ -63,20 +63,46 @@ def _table_evidence(path: Path, rows: Iterable[dict[str, object]], sheet: str | 
 
 
 def _excel_evidence(path: Path) -> list[Evidence]:
-    import pandas as pd
+    from openpyxl import load_workbook
 
     result = []
-    for sheet, frame in pd.read_excel(path, sheet_name=None).items():
-        result.extend(_table_evidence(path, frame.fillna("").to_dict("records"), sheet))
+    workbook = load_workbook(path, read_only=True, data_only=True)
+    for sheet in workbook:
+        rows = sheet.iter_rows()
+        headers = next(rows, ())
+        for row in rows:
+            metric = row[0].value if row else None
+            if metric in (None, ""):
+                continue
+            for header, cell in zip(headers[1:], row[1:]):
+                if header.value in (None, "") or cell.value in (None, ""):
+                    continue
+                result.append(Evidence(
+                    f"{path.stem}-{sheet.title}-{cell.coordinate}",
+                    f"{metric}; {header.value}: {cell.value}",
+                    path.name, "table",
+                    {"sheet": sheet.title, "cell": cell.coordinate, "row": cell.row},
+                ))
+    workbook.close()
     return result
 
 
 def _pdf_evidence(path: Path) -> list[Evidence]:
+    import re
     from pypdf import PdfReader
 
     result = []
     for page_number, page in enumerate(PdfReader(str(path)).pages, 1):
         text = (page.extract_text() or "").strip()
-        if text:
-            result.append(Evidence(f"{path.stem}-p{page_number}", text, path.name, "pdf", {"page": page_number}))
+        if not text:
+            continue
+        blocks = [block.strip() for block in re.split(r"\n\s*\n", text) if block.strip()]
+        if len(blocks) == 1:
+            lines = text.splitlines()
+            blocks = ["\n".join(lines[start:start + 12]).strip() for start in range(0, len(lines), 12)]
+        for block_number, block in enumerate(blocks, 1):
+            result.append(Evidence(
+                f"{path.stem}-p{page_number}-b{block_number}", block, path.name,
+                "pdf", {"page": page_number, "block": block_number},
+            ))
     return result

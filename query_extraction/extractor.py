@@ -12,30 +12,30 @@ class ReportQueryExtractor:
         if hasattr(llm, "bind"):
             self.llm = llm.bind(response_format={"type": "json_object"})
             self._parse_response = self._parse_json_response
-            self._batch_size = 1
         else:
             self.llm = llm.with_structured_output(ExtractedParts)
             self._parse_response = lambda response: response
-            self._batch_size = 10_000
 
     def extract(self, path: str | Path) -> QueryManifest:
         path = Path(path)
         chunks = load_report(path)
         parts = []
-        for start in range(0, len(chunks), self._batch_size):
-            batch = chunks[start : start + self._batch_size]
-            report_text = "\n\n".join(
-                f"[{chunk.location['type']} {chunk.location.get('paragraph', chunk.location.get('page', ''))}] {chunk.content}"
-                for chunk in batch
-            )
+        heading = ""
+        for index, chunk in enumerate(chunks):
+            if _is_heading(chunk.content):
+                heading = chunk.content
+                continue
             response = (REPORT_QUERY_PROMPT | self.llm).invoke(
                 {
-                    "report_text": report_text,
+                    "heading": heading,
+                    "previous": chunks[index - 1].content if index else "",
+                    "report_text": chunk.content,
+                    "following": chunks[index + 1].content if index + 1 < len(chunks) else "",
                     "json_schema": json.dumps(ExtractedParts.model_json_schema(), ensure_ascii=False),
                 }
             )
             extracted = self._parse_response(response)
-            parts.extend(self._attach_locations(extracted, batch, offset=len(parts)))
+            parts.extend(self._attach_locations(extracted, chunk, offset=len(parts)))
         return QueryManifest(
             report={
                 "report_id": re.sub(r"[^a-z0-9]+", "_", path.stem.lower()).strip("_") or "report",
@@ -53,18 +53,17 @@ class ReportQueryExtractor:
             content = "".join(item.get("text", "") if isinstance(item, dict) else str(item) for item in content)
         return ExtractedParts.model_validate(json.loads(content))
 
-    def _attach_locations(self, extracted: ExtractedParts, chunks, *, offset: int = 0) -> list[ReportPart]:
+    def _attach_locations(self, extracted: ExtractedParts, chunk, *, offset: int = 0) -> list[ReportPart]:
         parts = []
         for index, item in enumerate(extracted.parts, offset + 1):
-            match = next((chunk for chunk in chunks if chunk.content == item.content), None)
-            if match is None:
-                match = min(chunks, key=lambda chunk: _text_distance(item.content, chunk.content))
+            if item.content not in chunk.content:
+                raise ValueError(f"Extracted content is not in source {chunk.location}: {item.content!r}")
             parts.append(
                 ReportPart(
                     part_id=f"part_{index:03d}",
                     type=item.type,
                     content=item.content,
-                    location=match.location,
+                    location=chunk.location,
                     claim=item.claim,
                     queries=[
                         query.model_copy(update={"query_id": f"query_{index:03d}_{query.query_id}"})
@@ -75,8 +74,8 @@ class ReportQueryExtractor:
         return parts
 
 
-def _text_distance(left: str, right: str) -> int:
-    return abs(len(left) - len(right)) + (0 if left[:30] in right else 1000)
+def _is_heading(text: str) -> bool:
+    return len(text) < 100 and (bool(re.match(r"^\d+(?:\.\d+)*\.?\s+[A-Z]", text)) or text.isupper())
 
 
 def extract_queries(path: str | Path, llm, output_path: str | Path | None = None) -> QueryManifest:

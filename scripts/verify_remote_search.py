@@ -33,7 +33,7 @@ def main():
     for query, metric in cases:
         result = searcher.search(query, top_k=5)
         hit = any(item["source_file"] == "0303_financials.xlsx"
-                  and f"Unnamed: 0: {metric};" in item["content"]
+                  and item["content"].startswith(f"{metric};")
                   for item in result["supporting"])
         result["expected_metric_found"] = hit
         results.append(result)

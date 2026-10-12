@@ -50,6 +50,82 @@ def test_remote_excel_ids_are_unique():
     loaded = load_file("data/0303_financials.xlsx")
     assert len({item.evidence_id for item in loaded}) == len(loaded)
     assert {item.location["sheet"] for item in loaded} == {"Income Statement", "Balance Sheet", "Cash Flow"}
+    assert all(item.location["cell"] for item in loaded)
+    assert any("Total Revenue" in item.content and "FY2026" in item.content for item in loaded)
+
+
+def test_rrf_and_terms_keep_evidence_locations():
+    searcher = EvidenceSearcher(FakeEmbedder(), fusion="rrf")
+    searcher.add([
+        Evidence("a", "financial revenue 2026", "x.xlsx", "table", {"cell": "B2"}),
+        Evidence("b", "rating stable", "y.txt", "txt", {"paragraph": 1}),
+    ])
+    result = searcher.search("financial", terms=["revenue", "2026"], top_k=1)
+    assert result["supporting"][0]["evidence_id"] == "a"
+    assert result["supporting"][0]["location"] == {"cell": "B2"}
+
+
+def test_verifier_does_not_promote_unverified_candidates():
+    from provenance_search.verifier import EvidenceVerifier
+
+    class FakeLLM:
+        def bind(self, **_kwargs):
+            return self
+
+        def invoke(self, _prompt):
+            return '{"status":"needs_review","evidence_ids":["a"],"reason":"period differs"}'
+
+    result = EvidenceVerifier(FakeLLM()).verify(
+        {"content": "Revenue FY2026"}, [{"evidence_id": "a", "content": "Revenue FY2025"}],
+    )
+    assert result["status"] == "needs_review"
+    assert result["supporting"] == []
+
+
+def test_reranker_uses_provider_indices(monkeypatch):
+    from provenance_search.reranker import QwenReranker
+
+    class Response:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"results": [{"index": 1}, {"index": 0}]}
+
+    def post(_url, *, headers, json, timeout):
+        assert json["documents"] == ["first", "second"]
+        assert "Bearer " in headers["Authorization"]
+        return Response()
+
+    monkeypatch.setattr("provenance_search.reranker.httpx.post", post)
+    assert QwenReranker(api_key="test", url="https://example.test/reranks").rerank(
+        "revenue", ["first", "second"]
+    ) == [1, 0]
+
+
+def test_numeric_verification_requires_value_or_reproducible_calculation():
+    from provenance_search.verifier import EvidenceVerifier
+
+    class FakeLLM:
+        def __init__(self, payload):
+            self.payload = payload
+
+        def bind(self, **_kwargs):
+            return self
+
+        def invoke(self, _messages):
+            return self.payload
+
+    candidate = [{"evidence_id": "a", "content": "Current assets 189; current liabilities 100"}]
+    claim = {"content": "Current ratio 1.89", "claim": {"value": 1.89}}
+    valid = '{"status":"supported","evidence_ids":["a"],"reason":"ratio","calculation":{"left":189,"operator":"/","right":100}}'
+    invalid = '{"status":"supported","evidence_ids":["a"],"reason":"ratio","calculation":{"left":190,"operator":"/","right":100}}'
+    assert EvidenceVerifier(FakeLLM(valid)).verify(claim, candidate)["status"] == "supported"
+    assert EvidenceVerifier(FakeLLM(invalid)).verify(claim, candidate)["status"] == "needs_review"
+    million = {"content": "Inventory US$402.9 million", "claim": {"value": 402.9, "unit": "US$ million"}}
+    inventory = [{"evidence_id": "a", "content": "Inventory FY2026: 402900000"}]
+    direct = '{"status":"supported","evidence_ids":["a"],"reason":"same amount"}'
+    assert EvidenceVerifier(FakeLLM(direct)).verify(million, inventory)["status"] == "supported"
 
 
 def test_remote_report_paragraphs():
