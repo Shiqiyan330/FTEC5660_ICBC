@@ -95,7 +95,7 @@ conda run --no-capture-output -n FTEC5660_ICBC python scripts/verify_remote_sear
 conda run --no-capture-output -n FTEC5660_ICBC python scripts/run_verification_pipeline.py data/results/reviewed_query_manifest.json --output data/results/verification_pipeline_llm.json
 ```
 
-该运行器位于 `claim_verification`，依次完成支持/反驳/缺口检索、证据筛选、确定性检查、`status` 判断和独立复核。默认每个问题检索 20 条候选，调用方可通过 `top_k` 调整；结果保留中间数据，前端仍只展示 Top5。
+该运行器位于 `claim_verification`，依次完成支持/反驳/缺口检索、证据筛选、确定性检查、`status` 判断和独立复核。默认每个问题检索 20 条候选，调用方可通过 `top_k` 调整；默认结果只保留最终结果和筛选证据，前端仍只展示 Top5；需要排错时使用 `--trace` 保存完整中间数据。
 
 ## LLM 核验 Pipeline 设计
 

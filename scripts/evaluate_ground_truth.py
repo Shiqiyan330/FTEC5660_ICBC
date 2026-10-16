@@ -1,10 +1,4 @@
-"""Evaluate verification output against the reviewed ground-truth draft.
-
-The current verification artifact returns one final status per part and does
-not populate question_results. Therefore this evaluator reports part-level
-status metrics plus evidence-ID coverage; it does not fabricate query-level
-accuracy.
-"""
+"""Evaluate verification output against the reviewed ground-truth draft."""
 
 from __future__ import annotations
 
@@ -102,15 +96,16 @@ def main() -> None:
             "recall": len(hits) / len(set(expected_ids)),
         })
 
+    question_results_available = any(
+        item.get("question_results") for item in prediction_payload["results"]
+    )
     result = {
         "ground_truth": str(args.ground_truth),
         "prediction": str(args.prediction),
         "prediction_llm_enabled": prediction_payload.get("llm_enabled"),
         "query_count": len(gt_entries),
         "part_count": len(expected_by_part),
-        "question_results_available": any(
-            item.get("question_results") for item in prediction_payload["results"]
-        ),
+        "question_results_available": question_results_available,
         "part_status_accuracy_proxy": exact / len(expected_by_part) if expected_by_part else 0,
         "part_status_exact": {"correct": exact, "total": len(expected_by_part)},
         "confusion_matrix": [
@@ -128,6 +123,8 @@ def main() -> None:
         "part_rows": rows,
         "evidence_rows": evidence_rows,
         "interpretation": (
+            "Question-level results are present; part-level status remains an aggregate metric."
+            if question_results_available else
             "Part-level proxy only: prediction artifacts contain empty question_results, "
             "so query-level status accuracy is unavailable."
         ),
