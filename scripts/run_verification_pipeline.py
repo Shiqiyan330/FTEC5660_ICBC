@@ -65,6 +65,7 @@ def main() -> None:
     parser.add_argument("--no-llm", action="store_true", help="run deterministic fallbacks without judgement models")
     parser.add_argument("--limit", type=int, default=None, help="only process the first N parts for a smoke run")
     parser.add_argument("--retrieval-json", type=Path, default=None, help="reuse a prior retrieval JSON and skip embedding calls")
+    parser.add_argument("--trace", action="store_true", help="include full intermediate pipeline artifacts in each result")
     args = parser.parse_args()
     root = ROOT
     load_dotenv(root / ".env")
@@ -98,6 +99,7 @@ def main() -> None:
         EvidenceSelectionPipeline(judge_llm),
         JudgementPipeline(judge_llm),
         ReviewPipeline(review_llm),
+        include_trace=args.trace,
     )
     results = []
     parts = manifest.model_dump()["parts"]
@@ -111,6 +113,7 @@ def main() -> None:
         "part_count": len(results), "results": results,
         "llm_enabled": judge_llm is not None,
         "candidate_policy": {"internal_top_k_per_question": 20, "selected_min": 5, "selected_max": 10, "display_top_k": 5},
+        "trace_enabled": args.trace,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")

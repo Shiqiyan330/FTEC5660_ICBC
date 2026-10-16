@@ -26,4 +26,4 @@ conda run --no-capture-output -n FTEC5660_ICBC python scripts/run_verification_p
   --output data/results/verification_pipeline_fallback.json --no-llm
 ```
 
-输出的每个 result 都保留 `review.intermediate`，包括检索候选、筛选证据、代码检查和原始判断，便于复核与定位错误。
+默认 result 只保留最终判断、筛选证据和复核信息，避免重复嵌套。需要排查单条结果时，加上 `--trace`，完整的检索候选、筛选、代码检查和原始判断会写入顶层 `trace` 字段。

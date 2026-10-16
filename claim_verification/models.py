@@ -52,6 +52,7 @@ class VerificationResult(BaseModel):
     missing_information: list[str] = Field(default_factory=list)
     conflicts: list[dict[str, Any]] = Field(default_factory=list)
     review: dict[str, Any] = Field(default_factory=dict)
+    trace: dict[str, Any] | None = None
 
 
 class EvidenceDecision(BaseModel):

@@ -15,12 +15,13 @@ class VerificationPipeline:
                  selector: EvidenceSelectionPipeline,
                  judge: JudgementPipeline,
                  reviewer: ReviewPipeline,
-                 *, max_candidates: int = 20):
+                 *, max_candidates: int = 20, include_trace: bool = False):
         self.search_pipeline = search_pipeline
         self.selector = selector
         self.judge = judge
         self.reviewer = reviewer
         self.max_candidates = max_candidates
+        self.include_trace = include_trace
 
     def invoke(self, request: VerificationRequest) -> VerificationResult:
         search = self.search_pipeline.invoke(request)
@@ -32,7 +33,8 @@ class VerificationPipeline:
         reviewed = self.reviewer.invoke({"claim": request.claim, "search": search, "selected": selected, "checks": checks, "judgement": judgement["judgement"]})
         final = reviewed["review"]
         errors = [stage.get("llm_error") for stage in (selected, judgement, reviewed) if stage.get("llm_error")]
-        review_payload = {**final, "intermediate": {"search": search, "selection": selected, "checks": checks, "judgement": judgement["judgement"]}}
+        trace = {"search": search, "selection": selected, "checks": checks, "judgement": judgement["judgement"]}
+        review_payload = {**final}
         if errors:
             review_payload["llm_errors"] = errors
         return VerificationResult(
@@ -40,7 +42,7 @@ class VerificationPipeline:
             question_results=judgement["judgement"].get("question_results", []),
             evidence=selected["evidence"], missing_information=judgement["judgement"].get("missing_information", []),
             conflicts=judgement["judgement"].get("conflicts", []),
-            review=review_payload,
+            review=review_payload, trace=trace if self.include_trace else None,
         )
 
     @staticmethod
