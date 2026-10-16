@@ -107,7 +107,7 @@ def main() -> None:
         "manifest": str(args.manifest), "evidence_count": len(evidence),
         "part_count": len(results), "results": results,
         "llm_enabled": judge_llm is not None,
-        "candidate_policy": {"internal_top_k": 20, "selected_min": 5, "selected_max": 10, "display_top_k": 5},
+        "candidate_policy": {"internal_top_k_per_question": 20, "selected_min": 5, "selected_max": 10, "display_top_k": 5},
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")

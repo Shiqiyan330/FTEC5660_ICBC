@@ -47,10 +47,15 @@ class VerificationPipeline:
     def _flatten(question_results: list[dict[str, Any]], *, max_candidates: int | None = None) -> list[dict[str, Any]]:
         by_id = {}
         for question in question_results:
-            for item in question["candidates"]:
-                by_id.setdefault(item["evidence_id"], item)
+            question_id = question["question_id"]
+            items = question["candidates"] if max_candidates is None else question["candidates"][:max_candidates]
+            for item in items:
+                evidence_id = item["evidence_id"]
+                existing = by_id.setdefault(evidence_id, {**item, "question_ids": []})
+                if question_id not in existing["question_ids"]:
+                    existing["question_ids"].append(question_id)
         flattened = sorted(by_id.values(), key=lambda item: item.get("score", 0), reverse=True)
-        return flattened if max_candidates is None else flattened[:max_candidates]
+        return flattened
 
     @staticmethod
     def _checks(request: VerificationRequest, evidence: list[dict[str, Any]]) -> dict[str, Any]:
