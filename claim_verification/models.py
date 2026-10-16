@@ -14,24 +14,35 @@ Status = Literal[
 
 
 class ReviewQuestion(BaseModel):
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     question_id: str = Field(min_length=1)
     text: str = Field(min_length=1)
     type: str | None = None
 
 
+class ClaimFacts(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    metric: str | None = None
+    value: float | None = None
+    unit: str | None = None
+    period: str | None = None
+    comparison_period: str | None = None
+
+
 class VerificationRequest(BaseModel):
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     claim_id: str = Field(min_length=1)
     claim: str = Field(min_length=1)
     review_questions: list[ReviewQuestion] = Field(min_length=1)
+    claim_facts: ClaimFacts = Field(default_factory=ClaimFacts)
     source_scope: dict[str, Any] = Field(default_factory=dict)
 
 
 class VerificationResult(BaseModel):
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="forbid")
 
     claim_id: str
     status: Status

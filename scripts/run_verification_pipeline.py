@@ -22,6 +22,7 @@ from claim_verification import (
     VerificationPipeline,
     VerificationRequest,
 )
+from claim_verification.models import ClaimFacts
 from provenance_search import EvidenceSearcher
 from provenance_search.loaders import load_file
 from provenance_search.searcher import QwenEmbedder
@@ -51,7 +52,9 @@ def _request(part: dict[str, Any]) -> VerificationRequest:
     ]
     return VerificationRequest(
         claim_id=part["part_id"], claim=claim_text,
-        review_questions=questions, source_scope=part.get("source_scope", {}),
+        review_questions=questions,
+        claim_facts=ClaimFacts.model_validate(claim if isinstance(claim, dict) else {}),
+        source_scope=part.get("source_scope", {}),
     )
 
 

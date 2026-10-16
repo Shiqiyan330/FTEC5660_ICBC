@@ -1,6 +1,6 @@
 from typing import Any
 
-from .checks import check_entity_consistency, check_period_consistency
+from .checks import check_entity_consistency, check_period_consistency, check_value_consistency
 from .models import VerificationRequest, VerificationResult
 from .review_pipeline import ReviewPipeline
 from .search_pipeline import QuestionSearchPipeline
@@ -60,10 +60,14 @@ class VerificationPipeline:
     @staticmethod
     def _checks(request: VerificationRequest, evidence: list[dict[str, Any]]) -> dict[str, Any]:
         text = "\n".join(item.get("content", "") for item in evidence)
-        scope = request.source_scope
+        scope = {**request.claim_facts.model_dump(exclude_none=True), **request.source_scope}
         checks = {}
         if scope.get("entity"):
             checks["entity"] = check_entity_consistency(scope["entity"], text)
         if scope.get("period"):
             checks["period"] = check_period_consistency(scope["period"], text)
+        if scope.get("value") is not None:
+            checks["value"] = check_value_consistency(scope["value"], scope.get("unit"), text)
+        if scope.get("unit") and "value" not in checks:
+            checks["unit"] = {"status": "not_applicable", "reason": "no_expected_value"}
         return checks
