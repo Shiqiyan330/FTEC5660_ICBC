@@ -72,7 +72,13 @@ def main() -> None:
         by_query = {item["query"]: item.get("candidates", item.get("top5", [])) for item in cached["results"]}
         class CachedSearcher:
             def search(self, query: str, top_k: int = 20):
-                return {"supporting": by_query.get(query, [])[:top_k], "planned_queries": []}
+                items = by_query.get(query, [])[:top_k]
+                return {
+                    "supporting": items,
+                    "refuting": items,
+                    "gap": items,
+                    "planned_queries": [],
+                }
         adapter = RetrieverAdapter(CachedSearcher())
     else:
         searcher = EvidenceSearcher(QwenEmbedder(

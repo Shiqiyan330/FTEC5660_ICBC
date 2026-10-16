@@ -9,9 +9,12 @@ class RetrieverAdapter:
 
     def search(self, query: str, *, query_type: str, top_k: int = 20) -> list[dict[str, Any]]:
         result = self.searcher.search(query, top_k=top_k)
+        items = result.get(query_type)
+        if items is None:
+            items = result.get("supporting", [])
         return [
             {**item, "query_type": query_type}
-            for item in result.get("supporting", [])
+            for item in items
         ]
 
     def search_bundle(self, query: str, *, top_k: int = 20) -> dict[str, list[dict[str, Any]]]:
