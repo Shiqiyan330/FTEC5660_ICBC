@@ -112,7 +112,7 @@ class Judgement(BaseModel):
     confidence: float = Field(default=0.0, ge=0, le=1)
     question_results: list[QuestionJudgement] = Field(default_factory=list)
     missing_information: list[str] = Field(default_factory=list)
-    conflicts: list[dict[str, Any]] = Field(default_factory=list)
+    conflicts: list[ConflictRecord] = Field(default_factory=list)
     reason: str = ""
 
 
