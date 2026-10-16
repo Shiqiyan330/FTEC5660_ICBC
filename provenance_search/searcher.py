@@ -33,7 +33,7 @@ class EvidenceSearcher:
             norms = np.linalg.norm(vectors, axis=1, keepdims=True)
             self._vectors = vectors / np.maximum(norms, 1e-12)
 
-    def search(self, query: str, top_k: int = 5) -> dict:
+    def search(self, query: str, top_k: int = 5, *, query_type: str = "supporting") -> dict:
         if not query.strip():
             raise ValueError("query must not be empty")
         if top_k < 1:
@@ -41,7 +41,7 @@ class EvidenceSearcher:
         if not self.evidence:
             return {"query": query, "supporting": []}
 
-        planned_queries = self.planner.plan(query)
+        planned_queries = self.planner.plan(query, query_type=query_type)
         dense = np.zeros(len(self.evidence))
         sparse = np.zeros(len(self.evidence))
         for planned in planned_queries:
@@ -59,7 +59,8 @@ class EvidenceSearcher:
             SearchResult(self.evidence[index], float(scores[index]), float(dense[index]), float(sparse[index]), rank + 1)
             for rank, index in enumerate(order)
         ]
-        return {"query": query, "planned_queries": planned_queries, "supporting": [item.to_dict() for item in results]}
+        return {"query": query, "query_type": query_type, "planned_queries": planned_queries,
+                "supporting": [item.to_dict() for item in results]}
 
 
 class QwenEmbedder:

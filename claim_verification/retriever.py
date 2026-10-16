@@ -8,7 +8,12 @@ class RetrieverAdapter:
         self.searcher = searcher
 
     def search(self, query: str, *, query_type: str, top_k: int = 20) -> list[dict[str, Any]]:
-        result = self.searcher.search(query, top_k=top_k)
+        try:
+            result = self.searcher.search(query, top_k=top_k, query_type=query_type)
+        except TypeError as exc:
+            if "query_type" not in str(exc):
+                raise
+            result = self.searcher.search(query, top_k=top_k)
         items = result.get(query_type)
         if items is None:
             items = result.get("supporting", [])
