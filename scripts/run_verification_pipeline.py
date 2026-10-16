@@ -23,10 +23,6 @@ from claim_verification import (
     VerificationRequest,
 )
 from claim_verification.models import ClaimFacts
-from provenance_search import EvidenceSearcher
-from provenance_search.loaders import load_file
-from provenance_search.searcher import QwenEmbedder
-from query_extraction.models import QueryManifest
 
 
 def _chat_model(env_prefix: str, *, temperature: float = 0):
@@ -50,10 +46,15 @@ def _request(part: dict[str, Any]) -> VerificationRequest:
         {"question_id": query["query_id"], "type": "query", "text": query["text"]}
         for query in part["queries"]
     ]
+    claim_facts = {
+        key: claim.get(key)
+        for key in ("metric", "value", "unit", "period", "comparison_period")
+        if isinstance(claim, dict) and claim.get(key) is not None
+    }
     return VerificationRequest(
         claim_id=part["part_id"], claim=claim_text,
         review_questions=questions,
-        claim_facts=ClaimFacts.model_validate(claim if isinstance(claim, dict) else {}),
+        claim_facts=ClaimFacts.model_validate(claim_facts),
         source_scope=part.get("source_scope", {}),
     )
 
@@ -69,6 +70,11 @@ def main() -> None:
     args = parser.parse_args()
     root = ROOT
     load_dotenv(root / ".env")
+    from provenance_search import EvidenceSearcher
+    from provenance_search.loaders import load_file
+    from provenance_search.searcher import QwenEmbedder
+    from query_extraction.models import QueryManifest
+
     manifest = QueryManifest.model_validate_json(args.manifest.read_text(encoding="utf-8"))
     evidence = load_file(root / "data/0303_financials.xlsx") + load_file(root / "data/03031.pdf")
     if args.retrieval_json:
