@@ -62,7 +62,10 @@ class VerificationPipeline:
     @staticmethod
     def _checks(request: VerificationRequest, evidence: list[dict[str, Any]]) -> dict[str, Any]:
         text = "\n".join(item.get("content", "") for item in evidence)
-        scope = {**request.claim_facts.model_dump(exclude_none=True), **request.source_scope}
+        scope = {
+            **request.claim_facts.model_dump(exclude_none=True),
+            **request.source_scope.model_dump(exclude_none=True),
+        }
         checks = {}
         if scope.get("entity"):
             checks["entity"] = check_entity_consistency(scope["entity"], text)

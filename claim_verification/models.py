@@ -31,6 +31,14 @@ class ClaimFacts(BaseModel):
     comparison_period: str | None = None
 
 
+class SourceScope(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    files: list[str] = Field(default_factory=list)
+    entity: str | None = None
+    period: str | None = None
+
+
 class VerificationRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -38,7 +46,7 @@ class VerificationRequest(BaseModel):
     claim: str = Field(min_length=1)
     review_questions: list[ReviewQuestion] = Field(min_length=1)
     claim_facts: ClaimFacts = Field(default_factory=ClaimFacts)
-    source_scope: dict[str, Any] = Field(default_factory=dict)
+    source_scope: SourceScope = Field(default_factory=SourceScope)
 
 
 class EvidenceRecord(BaseModel):
