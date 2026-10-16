@@ -41,17 +41,57 @@ class VerificationRequest(BaseModel):
     source_scope: dict[str, Any] = Field(default_factory=dict)
 
 
+class EvidenceRecord(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    evidence_id: str
+    content: str = ""
+    source_file: str | None = None
+    source_type: str | None = None
+    location: dict[str, Any] = Field(default_factory=dict)
+    score: float | None = None
+    dense_score: float | None = None
+    sparse_score: float | None = None
+    rank: int | None = None
+    query_type: str | None = None
+    query_types: list[str] = Field(default_factory=list)
+    question_ids: list[str] = Field(default_factory=list)
+    support_relation: str | None = None
+
+
+class QuestionJudgement(BaseModel):
+    question_id: str
+    status: Status
+    evidence_ids: list[str] = Field(default_factory=list)
+    reason: str = ""
+
+
+class ConflictRecord(BaseModel):
+    status: str
+    supporting_ids: list[str] = Field(default_factory=list)
+    refuting_ids: list[str] = Field(default_factory=list)
+
+
+class ReviewRecord(BaseModel):
+    status: Status = "needs_review"
+    confidence: float = Field(default=0.0, ge=0, le=1)
+    required: bool = False
+    reason: str = ""
+    disagreements: list[str] = Field(default_factory=list)
+    llm_errors: list[str] = Field(default_factory=list)
+
+
 class VerificationResult(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     claim_id: str
     status: Status
     confidence: float | None = Field(default=None, ge=0, le=1)
-    question_results: list[dict[str, Any]] = Field(default_factory=list)
-    evidence: list[dict[str, Any]] = Field(default_factory=list)
+    question_results: list[QuestionJudgement] = Field(default_factory=list)
+    evidence: list[EvidenceRecord] = Field(default_factory=list)
     missing_information: list[str] = Field(default_factory=list)
-    conflicts: list[dict[str, Any]] = Field(default_factory=list)
-    review: dict[str, Any] = Field(default_factory=dict)
+    conflicts: list[ConflictRecord] = Field(default_factory=list)
+    review: ReviewRecord = Field(default_factory=ReviewRecord)
     trace: dict[str, Any] | None = None
 
 
@@ -65,13 +105,6 @@ class EvidenceSelection(BaseModel):
     decisions: list[EvidenceDecision] = Field(default_factory=list)
     selected_evidence_ids: list[str] = Field(default_factory=list)
     missing_information: list[str] = Field(default_factory=list)
-
-
-class QuestionJudgement(BaseModel):
-    question_id: str
-    status: Status
-    evidence_ids: list[str] = Field(default_factory=list)
-    reason: str = ""
 
 
 class Judgement(BaseModel):
