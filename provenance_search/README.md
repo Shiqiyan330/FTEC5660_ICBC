@@ -88,3 +88,15 @@ conda run --no-capture-output -n FTEC5660_ICBC python scripts/verify_remote_sear
 ```
 
 `verify_remote_search.py` 使用 `data/03031.pdf` 与 `data/0303_financials.xlsx` 建立证据库，调用 Qwen embedding API 检查四个财务指标能否进入前五条结果，并使用模拟信贷报告的实际段落执行查询。运行前需要在 `.env` 设置 Qwen API 配置；结果写入 `data/results/remote_search.json`。
+
+第四步完整核验可运行：
+
+```powershell
+conda run --no-capture-output -n FTEC5660_ICBC python scripts/run_verification_pipeline.py data/results/reviewed_query_manifest.json --output data/results/verification_pipeline_llm.json
+```
+
+该运行器位于 `claim_verification`，依次完成支持/反驳/缺口检索、证据筛选、确定性检查、`status` 判断和独立复核。默认每个问题检索 20 条候选，调用方可通过 `top_k` 调整；结果保留中间数据，前端仍只展示 Top5。
+
+## LLM 核验 Pipeline 设计
+
+第四步的 LangChain 编排方案见 [LLM核验Pipeline方案.md](LLM核验Pipeline方案.md)。该方案保留第二步生成 `claim` 和 `review_questions` 的职责，新增 `claim_verification` 模块，依次执行问题级检索、证据筛选、确定性规则检查、大模型判断和独立模型复核。默认检索 20 条候选证据，再筛选 5–10 条；Top5 仅用于前端展示。

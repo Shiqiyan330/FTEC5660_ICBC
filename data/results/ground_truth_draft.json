@@ -1,0 +1,1390 @@
+{
+  "schema_version": "gt-draft-0.1",
+  "status": "draft_for_user_review",
+  "source_scope": "data/0303_financials.xlsx + data/03031.pdf; 不含模拟报告本身",
+  "label_policy": {
+    "supported": "直接或经代码计算/明确来源边界后可确认",
+    "partially_supported": "事实组件支持但解释或建议组件缺证据",
+    "insufficient_evidence": "当前来源范围无法验证，不表示命题为假",
+    "refuted": "需要明确相反证据，本草案不凭空标注",
+    "conflicting_evidence": "同一期间/主体/口径下支持与反驳同时成立",
+    "needs_review": "仅在证据冲突、模型异常或语义无法稳定判断时使用"
+  },
+  "entries": [
+    {
+      "query_id": "query_002_q1",
+      "part_id": "part_002",
+      "query": "VTech Holdings Limited Proposed Revolving Working-Capital Facility",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "VTech Holdings Limited  |  Proposed Revolving Working-Capital Facility"
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "financial_sources_only",
+      "expected_evidence_ids": [],
+      "rationale": "原始财务材料未披露拟议循环营运资金融资。",
+      "acceptable_evidence_ids": [
+        "03031-p15",
+        "03031-p26",
+        "03031-p161",
+        "0303_financials-Balance Sheet-r8",
+        "03031-p14"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_004_q1",
+      "part_id": "part_004",
+      "query": "FY2026 revenue US$2,027.5 million",
+      "claim": {
+        "metric": "revenue",
+        "value": 2027.5,
+        "unit": "US$ million",
+        "period": "FY2026",
+        "comparison_period": null,
+        "statement": null
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "direct",
+      "expected_evidence_ids": [
+        "03031-p12"
+      ],
+      "rationale": "年报财务摘要明确列示FY2026收入US$2,027.5m。",
+      "acceptable_evidence_ids": [
+        "03031-p44",
+        "03031-p12",
+        "03031-p5",
+        "03031-p133",
+        "03031-p40"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_005_q2",
+      "part_id": "part_005",
+      "query": "FY2026 profit attributable to shareholders US$134.1 million",
+      "claim": {
+        "metric": "profit attributable to shareholders",
+        "value": 134.1,
+        "unit": "US$ million",
+        "period": "FY2026",
+        "comparison_period": null,
+        "statement": null
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "direct",
+      "expected_evidence_ids": [
+        "03031-p12"
+      ],
+      "rationale": "年报财务摘要明确列示股东应占溢利US$134.1m。",
+      "acceptable_evidence_ids": [
+        "03031-p5",
+        "03031-p14",
+        "03031-p118",
+        "03031-p12",
+        "03031-p121"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_006_q3",
+      "part_id": "part_006",
+      "query": "FY2026 revenue and profit below FY2025 levels",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": "FY2026",
+        "comparison_period": "FY2025",
+        "statement": "Revenue and profit attributable to shareholders for FY2026 were both below FY2025 levels."
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "numeric_comparison",
+      "expected_evidence_ids": [
+        "03031-p12"
+      ],
+      "rationale": "FY2026收入和股东应占溢利均低于FY2025，可由同一表格比较。",
+      "acceptable_evidence_ids": [
+        "03031-p12",
+        "03031-p7",
+        "03031-p133",
+        "03031-p5",
+        "03031-p13"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_007_q4",
+      "part_id": "part_007",
+      "query": "higher gross profit margin reduced operating cash generation increased inventory cautious approach additional borrowing",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Despite a higher gross profit margin, reduced operating cash generation and increased inventory warrant a cautious approach to additional borrowing."
+      },
+      "ground_truth_status": "partially_supported",
+      "support_mode": "mixed_fact_and_recommendation",
+      "expected_evidence_ids": [
+        "03031-p12",
+        "03031-p15",
+        "03031-p142"
+      ],
+      "rationale": "毛利率、经营现金流和存货变化有财务证据；“因此应谨慎借款”属于分析建议。",
+      "acceptable_evidence_ids": [
+        "03031-p12",
+        "03031-p7",
+        "03031-p5",
+        "03031-p14",
+        "03031-p15"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_008_q1",
+      "part_id": "part_008",
+      "query": "US$30.0 million revolving working-capital facility 12 months",
+      "claim": {
+        "metric": "revolving working-capital facility",
+        "value": 30.0,
+        "unit": "US$ million",
+        "period": "12 months",
+        "comparison_period": null,
+        "statement": null
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "financial_sources_only",
+      "expected_evidence_ids": [],
+      "rationale": "原始财务材料未披露US$30m、12个月融资申请。",
+      "acceptable_evidence_ids": [
+        "03031-p15",
+        "03031-p16",
+        "03031-p153",
+        "0303_financials-Balance Sheet-r8",
+        "03031-p120"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_009_q2",
+      "part_id": "part_009",
+      "query": "preliminary US$20.0 million limit recommended",
+      "claim": {
+        "metric": "preliminary limit",
+        "value": 20.0,
+        "unit": "US$ million",
+        "period": null,
+        "comparison_period": null,
+        "statement": null
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "financial_sources_only",
+      "expected_evidence_ids": [],
+      "rationale": "原始财务材料未披露US$20m初步额度建议。",
+      "acceptable_evidence_ids": [
+        "03031-p40",
+        "03031-p14",
+        "03031-p144",
+        "03031-p5",
+        "03031-p143"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_010_q3",
+      "part_id": "part_010",
+      "query": "satisfactory verification funding needs legal borrowing entity cash-flow forecasts credit approval",
+      "claim": null,
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "financial_sources_only",
+      "expected_evidence_ids": [],
+      "rationale": "这些审批前置条件不是年报财务事实。",
+      "acceptable_evidence_ids": [
+        "03031-p91",
+        "03031-p142",
+        "03031-p131",
+        "03031-p154",
+        "0303_financials-Cash Flow-r11"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_012_q1",
+      "part_id": "part_012",
+      "query": "VTech Holdings Limited founded in 1976",
+      "claim": {
+        "metric": "founding year",
+        "value": 1976.0,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "VTech was founded in 1976."
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "direct",
+      "expected_evidence_ids": [
+        "03031-p23",
+        "03031-p24",
+        "03031-p4"
+      ],
+      "rationale": "年报多处明确公司始于/成立于1976年。",
+      "acceptable_evidence_ids": [
+        "03031-p23",
+        "03031-p24",
+        "03031-p4",
+        "03031-p38",
+        "03031-p42"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_013_q2",
+      "part_id": "part_013",
+      "query": "VTech electronic learning products brands VTech LeapFrog telecommunications contract manufacturing",
+      "claim": null,
+      "ground_truth_status": "supported",
+      "support_mode": "direct",
+      "expected_evidence_ids": [
+        "03031-p8",
+        "03031-p17",
+        "03031-p4"
+      ],
+      "rationale": "年报业务概览覆盖电子学习、VTech/LeapFrog、电讯和合约制造。",
+      "acceptable_evidence_ids": [
+        "03031-p8",
+        "03031-p17",
+        "03031-p161",
+        "03031-p4",
+        "03031-p37"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_014_q3",
+      "part_id": "part_014",
+      "query": "Group operates internationally Americas Europe Asia manufacturing distribution footprint",
+      "claim": null,
+      "ground_truth_status": "supported",
+      "support_mode": "direct",
+      "expected_evidence_ids": [
+        "03031-p132",
+        "03031-p4",
+        "03031-p27"
+      ],
+      "rationale": "年报披露跨区域经营及制造、分销布局。",
+      "acceptable_evidence_ids": [
+        "03031-p132",
+        "03031-p4",
+        "03031-p44",
+        "03031-p27",
+        "03031-p26"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_015_q4",
+      "part_id": "part_015",
+      "query": "product innovation retailer demand manufacturing costs cross-border trade conditions performance",
+      "claim": null,
+      "ground_truth_status": "supported",
+      "support_mode": "direct_or_qualitative",
+      "expected_evidence_ids": [
+        "03031-p10",
+        "03031-p11",
+        "03031-p28"
+      ],
+      "rationale": "年报风险和经营讨论涉及产品、需求、制造成本及贸易环境。",
+      "acceptable_evidence_ids": [
+        "03031-p10",
+        "03031-p28",
+        "03031-p11",
+        "03031-p51",
+        "03031-p50"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_018_q1",
+      "part_id": "part_018",
+      "query": "Revenue contracted by 6.9% in FY2026",
+      "claim": {
+        "metric": "Revenue growth",
+        "value": -6.9,
+        "unit": "%",
+        "period": "FY2026",
+        "comparison_period": null,
+        "statement": "Revenue contracted by 6.9% in FY2026"
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "numeric_comparison",
+      "expected_evidence_ids": [
+        "03031-p12"
+      ],
+      "rationale": "收入由FY2025 US$2,177.2m降至FY2026 US$2,027.5m，约下降6.9%。",
+      "acceptable_evidence_ids": [
+        "03031-p44",
+        "03031-p36",
+        "03031-p40",
+        "03031-p159",
+        "03031-p12"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_019_q2",
+      "part_id": "part_019",
+      "query": "Gross margin improved to 32.7%",
+      "claim": {
+        "metric": "Gross margin",
+        "value": 32.7,
+        "unit": "%",
+        "period": null,
+        "comparison_period": null,
+        "statement": "Gross margin improved to 32.7%"
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "direct",
+      "expected_evidence_ids": [
+        "03031-p12",
+        "03031-p5"
+      ],
+      "rationale": "毛利率数值及改善方向由财务摘要支持。",
+      "acceptable_evidence_ids": [
+        "03031-p12",
+        "03031-p5",
+        "03031-p7",
+        "03031-p140",
+        "03031-p118"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_020_q3",
+      "part_id": "part_020",
+      "query": "operating profit and profit attributable to shareholders declined",
+      "claim": null,
+      "ground_truth_status": "supported",
+      "support_mode": "numeric_comparison",
+      "expected_evidence_ids": [
+        "03031-p5",
+        "03031-p12"
+      ],
+      "rationale": "经营溢利和股东应占溢利均有同比下降数据。",
+      "acceptable_evidence_ids": [
+        "03031-p5",
+        "03031-p14",
+        "03031-p7",
+        "03031-p12",
+        "03031-p118"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_021_q4",
+      "part_id": "part_021",
+      "query": "operating and net profit margins narrowed gross margin gains did not fully offset lower sales and other cost pressures",
+      "claim": null,
+      "ground_truth_status": "partially_supported",
+      "support_mode": "mixed_fact_and_interpretation",
+      "expected_evidence_ids": [
+        "03031-p12",
+        "03031-p7",
+        "03031-p5"
+      ],
+      "rationale": "利润率变化可由财务数据核验；“毛利率增益未抵销成本压力”是解释性归因。",
+      "acceptable_evidence_ids": [
+        "03031-p12",
+        "03031-p7",
+        "03031-p5",
+        "03031-p118",
+        "03031-p14"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_022_q5",
+      "part_id": "part_022",
+      "query": "Returns on assets and equity moderated profitability remained positive",
+      "claim": null,
+      "ground_truth_status": "supported",
+      "support_mode": "numeric_or_derived",
+      "expected_evidence_ids": [
+        "03031-p119",
+        "03031-p123",
+        "03031-p14"
+      ],
+      "rationale": "ROA/ROE变化及盈利为正可由比率和利润数据核验。",
+      "acceptable_evidence_ids": [
+        "03031-p119",
+        "03031-p156",
+        "03031-p123",
+        "03031-p14",
+        "03031-p134"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_024_q1",
+      "part_id": "part_024",
+      "query": "VTech FY2026 current ratio 1.89x current assets current liabilities",
+      "claim": {
+        "metric": "current ratio",
+        "value": 1.89,
+        "unit": "x",
+        "period": null,
+        "comparison_period": null,
+        "statement": null
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "code_calculated",
+      "expected_evidence_ids": [
+        "03031-p164",
+        "03031-p119",
+        "0303_financials-Balance Sheet-r26",
+        "0303_financials-Balance Sheet-r58"
+      ],
+      "rationale": "流动比率可由流动资产/流动负债代码计算，约为1.89x。",
+      "acceptable_evidence_ids": [
+        "03031-p164",
+        "03031-p119",
+        "03031-p159",
+        "0303_financials-Balance Sheet-r26",
+        "0303_financials-Balance Sheet-r58"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_025_q2",
+      "part_id": "part_025",
+      "query": "VTech FY2026 cash and cash equivalents US$264.0 million",
+      "claim": {
+        "metric": "cash balances",
+        "value": 264.0,
+        "unit": "US$ million",
+        "period": null,
+        "comparison_period": null,
+        "statement": null
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "numeric_comparison",
+      "expected_evidence_ids": [
+        "03031-p122",
+        "0303_financials-Balance Sheet-r71",
+        "0303_financials-Balance Sheet-r70"
+      ],
+      "rationale": "现金及现金等价物余额为US$264.0m，下降方向可比较两期。",
+      "acceptable_evidence_ids": [
+        "03031-p122",
+        "0303_financials-Balance Sheet-r71",
+        "03031-p14",
+        "0303_financials-Balance Sheet-r70",
+        "03031-p164"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_026_q3",
+      "part_id": "part_026",
+      "query": "VTech borrowings 31 March 2026 31 March 2025 nil",
+      "claim": {
+        "metric": "borrowings",
+        "value": 0.0,
+        "unit": null,
+        "period": "31 March 2026",
+        "comparison_period": "31 March 2025",
+        "statement": null
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "direct",
+      "expected_evidence_ids": [
+        "03031-p159",
+        "03031-p152",
+        "03031-p14"
+      ],
+      "rationale": "年报列示2026和2025年无借款。",
+      "acceptable_evidence_ids": [
+        "03031-p159",
+        "03031-p152",
+        "03031-p14",
+        "03031-p16",
+        "03031-p138"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_027_q4",
+      "part_id": "part_027",
+      "query": "short-term liquidity remained positive current ratio",
+      "claim": null,
+      "ground_truth_status": "supported",
+      "support_mode": "code_calculated",
+      "expected_evidence_ids": [
+        "03031-p164",
+        "03031-p119"
+      ],
+      "rationale": "流动资产高于流动负债，current ratio约1.89x，支持短期流动性为正。",
+      "acceptable_evidence_ids": [
+        "03031-p104",
+        "03031-p156",
+        "03031-p14",
+        "0303_financials-Cash Flow-r20",
+        "0303_financials-Cash Flow-r19"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_028_q5",
+      "part_id": "part_028",
+      "query": "VTech FY2026 quick ratio inventory current assets",
+      "claim": null,
+      "ground_truth_status": "supported",
+      "support_mode": "code_calculated",
+      "expected_evidence_ids": [
+        "03031-p104",
+        "03031-p164",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "rationale": "速动比率和存货占流动资产比例可由报表数值计算比较。",
+      "acceptable_evidence_ids": [
+        "03031-p104",
+        "03031-p91",
+        "03031-p164",
+        "0303_financials-Balance Sheet-r61",
+        "0303_financials-Balance Sheet-r58"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_029_q6",
+      "part_id": "part_029",
+      "query": "VTech FY2026 total liabilities 2025 leverage ratios",
+      "claim": null,
+      "ground_truth_status": "supported",
+      "support_mode": "numeric_or_derived",
+      "expected_evidence_ids": [
+        "0303_financials-Balance Sheet-r19",
+        "0303_financials-Balance Sheet-r20",
+        "03031-p119"
+      ],
+      "rationale": "负债总额和杠杆比率可用两期资产负债表及比率计算核验。",
+      "acceptable_evidence_ids": [
+        "0303_financials-Balance Sheet-r19",
+        "03031-p164",
+        "0303_financials-Balance Sheet-r20",
+        "03031-p133",
+        "03031-p119"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_030_q7",
+      "part_id": "part_030",
+      "query": "VTech FY2026 interest coverage scheduled debt-service obligations",
+      "claim": null,
+      "ground_truth_status": "partially_supported",
+      "support_mode": "mixed_fact_and_method_boundary",
+      "expected_evidence_ids": [
+        "03031-p144",
+        "0303_financials-Balance Sheet-r28",
+        "0303_financials-Balance Sheet-r24"
+      ],
+      "rationale": "利息覆盖相关数据可核验；“不能替代完整债务偿付评估”是方法边界判断。",
+      "acceptable_evidence_ids": [
+        "03031-p144",
+        "0303_financials-Balance Sheet-r28",
+        "0303_financials-Balance Sheet-r24",
+        "0303_financials-Balance Sheet-r10",
+        "0303_financials-Balance Sheet-r5"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_031_q8",
+      "part_id": "part_031",
+      "query": "VTech no borrowings 2026 operating and other liabilities",
+      "claim": null,
+      "ground_truth_status": "supported",
+      "support_mode": "direct",
+      "expected_evidence_ids": [
+        "03031-p159",
+        "03031-p14",
+        "03031-p122"
+      ],
+      "rationale": "无借款有直接披露，经营及其他负债可在负债附注中核验。",
+      "acceptable_evidence_ids": [
+        "03031-p159",
+        "03031-p14",
+        "03031-p122",
+        "03031-p164",
+        "03031-p143"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_033_q1",
+      "part_id": "part_033",
+      "query": "Inventory US$402.9 million",
+      "claim": {
+        "metric": "Inventory",
+        "value": 402.9,
+        "unit": "US$ million",
+        "period": null,
+        "comparison_period": null,
+        "statement": null
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "direct",
+      "expected_evidence_ids": [
+        "03031-p142",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "rationale": "存货为US$402.9m。",
+      "acceptable_evidence_ids": [
+        "03031-p15",
+        "03031-p164",
+        "03031-p142",
+        "03031-p137",
+        "03031-p119"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_034_q2",
+      "part_id": "part_034",
+      "query": "VTech FY2026 inventory turnover 128 days",
+      "claim": {
+        "metric": "Inventory turnover",
+        "value": 128.0,
+        "unit": "days",
+        "period": null,
+        "comparison_period": null,
+        "statement": null
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "numeric_comparison",
+      "expected_evidence_ids": [
+        "03031-p15",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "rationale": "存货周转天数由106天增加至128天。",
+      "acceptable_evidence_ids": [
+        "03031-p15",
+        "03031-p16",
+        "03031-p91",
+        "0303_financials-Balance Sheet-r61",
+        "0303_financials-Cash Flow-r33"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_035_q3",
+      "part_id": "part_035",
+      "query": "VTech FY2026 trade receivables debtor turnover days",
+      "claim": null,
+      "ground_truth_status": "supported",
+      "support_mode": "numeric_comparison",
+      "expected_evidence_ids": [
+        "03031-p16",
+        "03031-p142",
+        "0303_financials-Balance Sheet-r65",
+        "0303_financials-Cash Flow-r34"
+      ],
+      "rationale": "应收账款金额和债务人周转天数可分别从报表及比率数据核验。",
+      "acceptable_evidence_ids": [
+        "03031-p16",
+        "03031-p15",
+        "03031-p142",
+        "0303_financials-Balance Sheet-r65",
+        "0303_financials-Cash Flow-r34"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_036_q4",
+      "part_id": "part_036",
+      "query": "trade payables declined",
+      "claim": null,
+      "ground_truth_status": "supported",
+      "support_mode": "numeric_comparison",
+      "expected_evidence_ids": [
+        "0303_financials-Balance Sheet-r32",
+        "03031-p16"
+      ],
+      "rationale": "贸易应付款两期金额下降。",
+      "acceptable_evidence_ids": [
+        "0303_financials-Balance Sheet-r32",
+        "03031-p16",
+        "03031-p154",
+        "03031-p142",
+        "03031-p20"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_037_q5",
+      "part_id": "part_037",
+      "query": "VTech operating cash flow FY2026 FY2025 free cash flow",
+      "claim": null,
+      "ground_truth_status": "supported",
+      "support_mode": "numeric_comparison",
+      "expected_evidence_ids": [
+        "0303_financials-Cash Flow-r2",
+        "0303_financials-Cash Flow-r27"
+      ],
+      "rationale": "经营现金流仍为正但同比下降，自由现金流较低。",
+      "acceptable_evidence_ids": [
+        "0303_financials-Cash Flow-r2",
+        "0303_financials-Cash Flow-r27",
+        "0303_financials-Cash Flow-r21",
+        "0303_financials-Cash Flow-r11",
+        "0303_financials-Cash Flow-r37"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_038_q6",
+      "part_id": "part_038",
+      "query": "seasonal funding needs inventory realizability short-term cash conversion committed facility",
+      "claim": null,
+      "ground_truth_status": "partially_supported",
+      "support_mode": "mixed_fact_and_recommendation",
+      "expected_evidence_ids": [
+        "03031-p156",
+        "0303_financials-Cash Flow-r20",
+        "03031-p128"
+      ],
+      "rationale": "季节性、存货变现和现金转换风险有披露；“建立承诺融资前应审慎评估”是建议。",
+      "acceptable_evidence_ids": [
+        "0303_financials-Balance Sheet-r70",
+        "03031-p156",
+        "0303_financials-Cash Flow-r20",
+        "0303_financials-Cash Flow-r19",
+        "03031-p128"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_040_q1",
+      "part_id": "part_040",
+      "query": "Demand and product-cycle risk consumer sentiment retailer ordering product launch cycles revenue volatility",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Consumer sentiment, retailer ordering and product launch cycles can cause revenue volatility; established brands and product diversity provide partial mitigation."
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "direct_or_qualitative",
+      "expected_evidence_ids": [
+        "03031-p11",
+        "03031-p9",
+        "03031-p10"
+      ],
+      "rationale": "年报风险章节直接支持需求、零售商订货和产品周期造成收入波动。",
+      "acceptable_evidence_ids": [
+        "03031-p11",
+        "03031-p9",
+        "03031-p7",
+        "03031-p10",
+        "03031-p89"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_040_q2",
+      "part_id": "part_040",
+      "query": "established brands and product diversity provide partial mitigation",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Consumer sentiment, retailer ordering and product launch cycles can cause revenue volatility; established brands and product diversity provide partial mitigation."
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "direct_or_qualitative",
+      "expected_evidence_ids": [
+        "03031-p89",
+        "03031-p80",
+        "03031-p86",
+        "03031-p87"
+      ],
+      "rationale": "品牌和产品多元化作为缓解因素有业务披露支持。",
+      "acceptable_evidence_ids": [
+        "03031-p89",
+        "03031-p80",
+        "03031-p86",
+        "03031-p87",
+        "03031-p17"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_041_q1",
+      "part_id": "part_041",
+      "query": "Trade and supply-chain risk tariffs cross-border manufacturing foreign-exchange costs order patterns working-capital requirements",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Tariffs, cross-border manufacturing arrangements and foreign-exchange movements may affect costs, order patterns and working-capital requirements."
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "direct_or_qualitative",
+      "expected_evidence_ids": [
+        "03031-p90",
+        "03031-p91",
+        "03031-p16",
+        "03031-p15"
+      ],
+      "rationale": "关税、跨境制造和汇率风险及其对成本、订单、营运资金的影响有风险披露。",
+      "acceptable_evidence_ids": [
+        "03031-p90",
+        "03031-p91",
+        "03031-p16",
+        "03031-p15",
+        "03031-p89"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_042_q1",
+      "part_id": "part_042",
+      "query": "Inventory and liquidity risk higher inventory balances slower stock turnover obsolescence cash conversion delays",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Higher inventory balances and slower stock turnover increase exposure to obsolescence and cash conversion delays."
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "mixed_fact_and_qualitative",
+      "expected_evidence_ids": [
+        "03031-p91",
+        "03031-p15",
+        "03031-p156",
+        "03031-p16"
+      ],
+      "rationale": "存货上升、周转放慢、过时风险和现金转换延迟可由数据与风险披露共同支持。",
+      "acceptable_evidence_ids": [
+        "03031-p91",
+        "03031-p15",
+        "03031-p156",
+        "03031-p89",
+        "03031-p16"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_043_q1",
+      "part_id": "part_043",
+      "query": "FY2026 cash generation materially weaker than FY2025 cash-flow risk",
+      "claim": {
+        "metric": "cash generation",
+        "value": null,
+        "unit": null,
+        "period": "FY2026",
+        "comparison_period": "FY2025",
+        "statement": "FY2026 cash generation was materially weaker than FY2025, requiring review of forecast monthly liquidity and downside scenarios."
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "numeric_comparison",
+      "expected_evidence_ids": [
+        "0303_financials-Cash Flow-r2",
+        "0303_financials-Cash Flow-r27",
+        "03031-p156"
+      ],
+      "rationale": "FY2026现金生成较FY2025弱，可由现金流表比较；“materially”按预设阈值解释。",
+      "acceptable_evidence_ids": [
+        "0303_financials-Cash Flow-r21",
+        "0303_financials-Cash Flow-r11",
+        "03031-p156",
+        "0303_financials-Cash Flow-r2",
+        "0303_financials-Cash Flow-r27"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_043_q2",
+      "part_id": "part_043",
+      "query": "review of forecast monthly liquidity and downside scenarios",
+      "claim": {
+        "metric": "cash generation",
+        "value": null,
+        "unit": null,
+        "period": "FY2026",
+        "comparison_period": "FY2025",
+        "statement": "FY2026 cash generation was materially weaker than FY2025, requiring review of forecast monthly liquidity and downside scenarios."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "information_gap",
+      "expected_evidence_ids": [],
+      "rationale": "原始材料没有月度流动性预测或下行情景；这是待补充的审查要求。",
+      "acceptable_evidence_ids": [
+        "03031-p156",
+        "03031-p155",
+        "03031-p14",
+        "03031-p131",
+        "03031-p157"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_044_q1",
+      "part_id": "part_044",
+      "query": "Borrower-level information gap consolidated public financial statements legal borrower collateral banking commitments facility utilization",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Consolidated public financial statements do not by themselves establish the exact legal borrower, collateral, existing banking commitments or facility utilization requirements."
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "source_boundary_absence",
+      "expected_evidence_ids": [],
+      "rationale": "这是关于公开合并报表信息边界的事实性信息缺口判断，应由来源范围审计支持。",
+      "acceptable_evidence_ids": [
+        "03031-p60",
+        "03031-p117",
+        "03031-p115",
+        "03031-p159",
+        "03031-p156"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_044_q2",
+      "part_id": "part_044",
+      "query": "exact legal borrower collateral existing banking commitments facility utilization requirements",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Consolidated public financial statements do not by themselves establish the exact legal borrower, collateral, existing banking commitments or facility utilization requirements."
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "source_boundary_absence",
+      "expected_evidence_ids": [],
+      "rationale": "同上：报表本身不能确立法律借款人、抵押物、银行承诺和额度使用需求。",
+      "acceptable_evidence_ids": [
+        "03031-p159",
+        "03031-p59",
+        "03031-p60",
+        "03031-p86",
+        "03031-p98"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_046_q1",
+      "part_id": "part_046",
+      "query": "provisional revolving working-capital limit US$20.0 million",
+      "claim": {
+        "metric": "provisional revolving working-capital limit",
+        "value": 20.0,
+        "unit": "US$ million",
+        "period": null,
+        "comparison_period": null,
+        "statement": "Recommend a provisional revolving working-capital limit of US$20.0 million against the illustrative US$30.0 million application, subject to independent approval."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "financial_sources_only",
+      "expected_evidence_ids": [],
+      "rationale": "US$20m额度建议属于模拟信贷分析内容，不是原始财务材料事实。",
+      "acceptable_evidence_ids": [
+        "03031-p15",
+        "03031-p14",
+        "0303_financials-Balance Sheet-r8",
+        "03031-p119",
+        "0303_financials-Cash Flow-r31"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_046_q2",
+      "part_id": "part_046",
+      "query": "illustrative US$30.0 million application",
+      "claim": {
+        "metric": "provisional revolving working-capital limit",
+        "value": 20.0,
+        "unit": "US$ million",
+        "period": null,
+        "comparison_period": null,
+        "statement": "Recommend a provisional revolving working-capital limit of US$20.0 million against the illustrative US$30.0 million application, subject to independent approval."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "financial_sources_only",
+      "expected_evidence_ids": [],
+      "rationale": "US$30m申请金额在原始财务材料中没有来源。",
+      "acceptable_evidence_ids": [
+        "03031-p142",
+        "03031-p137",
+        "03031-p154",
+        "03031-p144",
+        "03031-p135"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_047_q3",
+      "part_id": "part_047",
+      "query": "lower initial exposure weaker operating cash generation increased inventory uncertainty peak funding requirement",
+      "claim": null,
+      "ground_truth_status": "partially_supported",
+      "support_mode": "mixed_fact_and_credit_judgement",
+      "expected_evidence_ids": [
+        "03031-p15",
+        "03031-p13",
+        "03031-p156"
+      ],
+      "rationale": "现金流较弱和存货增加有证据；较低初始风险敞口及峰值资金需求缺少直接文件。",
+      "acceptable_evidence_ids": [
+        "03031-p15",
+        "03031-p13",
+        "03031-p156",
+        "03031-p14",
+        "03031-p20"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_048_q4",
+      "part_id": "part_048",
+      "query": "US$20.0 million illustrative analyst judgment not disclosed bank lending formula existing VTech credit decision",
+      "claim": null,
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "source_boundary",
+      "expected_evidence_ids": [],
+      "rationale": "“分析师判断而非银行公式/既有信贷决定”需要模拟案例元数据或原报告作为来源。",
+      "acceptable_evidence_ids": [
+        "03031-p142",
+        "03031-p154",
+        "03031-p40",
+        "03031-p164",
+        "03031-p146"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_049_q1",
+      "part_id": "part_049",
+      "query": "signed loan application approval requirements",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Prior to approval, obtain the signed loan application, 12-month monthly cash-flow forecast, inventory aging, confirmed purchase orders, updated bank statements, legal entity and guarantee information, and any internal limit-sizing memorandum."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "information_gap",
+      "expected_evidence_ids": [],
+      "rationale": "签署贷款申请是审批材料要求，不在财务来源中。",
+      "acceptable_evidence_ids": [
+        "03031-p54",
+        "03031-p53",
+        "03031-p61",
+        "03031-p57",
+        "03031-p123"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_049_q2",
+      "part_id": "part_049",
+      "query": "12-month monthly cash-flow forecast",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Prior to approval, obtain the signed loan application, 12-month monthly cash-flow forecast, inventory aging, confirmed purchase orders, updated bank statements, legal entity and guarantee information, and any internal limit-sizing memorandum."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "information_gap",
+      "expected_evidence_ids": [],
+      "rationale": "月度现金流预测不是已披露财务事实。",
+      "acceptable_evidence_ids": [
+        "03031-p155",
+        "0303_financials-Cash Flow-r11",
+        "0303_financials-Cash Flow-r21",
+        "0303_financials-Cash Flow-r27",
+        "0303_financials-Cash Flow-r2"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_049_q3",
+      "part_id": "part_049",
+      "query": "inventory aging confirmed purchase orders",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Prior to approval, obtain the signed loan application, 12-month monthly cash-flow forecast, inventory aging, confirmed purchase orders, updated bank statements, legal entity and guarantee information, and any internal limit-sizing memorandum."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "information_gap",
+      "expected_evidence_ids": [],
+      "rationale": "存货账龄和已确认采购订单未在当前来源中提供。",
+      "acceptable_evidence_ids": [
+        "03031-p91",
+        "03031-p20",
+        "0303_financials-Cash Flow-r33",
+        "0303_financials-Balance Sheet-r61",
+        "0303_financials-Cash Flow-r24"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_049_q4",
+      "part_id": "part_049",
+      "query": "updated bank statements legal entity guarantee information",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Prior to approval, obtain the signed loan application, 12-month monthly cash-flow forecast, inventory aging, confirmed purchase orders, updated bank statements, legal entity and guarantee information, and any internal limit-sizing memorandum."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "information_gap",
+      "expected_evidence_ids": [],
+      "rationale": "更新银行对账单、法律实体和担保资料未在当前来源中提供。",
+      "acceptable_evidence_ids": [
+        "03031-p165",
+        "03031-p123",
+        "03031-p131",
+        "03031-p162",
+        "03031-p127"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_049_q5",
+      "part_id": "part_049",
+      "query": "internal limit-sizing memorandum",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Prior to approval, obtain the signed loan application, 12-month monthly cash-flow forecast, inventory aging, confirmed purchase orders, updated bank statements, legal entity and guarantee information, and any internal limit-sizing memorandum."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "information_gap",
+      "expected_evidence_ids": [],
+      "rationale": "内部额度测算备忘录未在当前来源中提供。",
+      "acceptable_evidence_ids": [
+        "03031-p78",
+        "03031-p72",
+        "03031-p54",
+        "03031-p71",
+        "03031-p147"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_050_q6",
+      "part_id": "part_050",
+      "query": "pricing security covenants final approval authority to be determined",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Pricing, security, covenants and final approval authority remain to be determined."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "information_gap",
+      "expected_evidence_ids": [],
+      "rationale": "定价、担保、契约和最终审批权限属于待定审批信息，当前来源未披露。",
+      "acceptable_evidence_ids": [
+        "03031-p78",
+        "03031-p61",
+        "03031-p92",
+        "03031-p57",
+        "03031-p147"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_052_q1",
+      "part_id": "part_052",
+      "query": "application recorded illustrative credit assessment 15 July 2026",
+      "claim": {
+        "metric": "application date",
+        "value": null,
+        "unit": null,
+        "period": "15 July 2026",
+        "comparison_period": null,
+        "statement": "Application recorded for illustrative credit assessment on 15 July 2026."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "financial_sources_only",
+      "expected_evidence_ids": [],
+      "rationale": "15 July 2026申请记录不是原始财务材料事实。",
+      "acceptable_evidence_ids": [
+        "03031-p151",
+        "03031-p142",
+        "03031-p163",
+        "03031-p154",
+        "03031-p127"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_053_q2",
+      "part_id": "part_053",
+      "query": "analyst recommendation US$20.0 million revolving facility",
+      "claim": {
+        "metric": "revolving facility",
+        "value": 20.0,
+        "unit": "US$ million",
+        "period": null,
+        "comparison_period": null,
+        "statement": "Analyst recommendation: US$20.0 million revolving facility."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "financial_sources_only",
+      "expected_evidence_ids": [],
+      "rationale": "US$20m分析师建议不是原始财务材料事实。",
+      "acceptable_evidence_ids": [
+        "03031-p40",
+        "03031-p5",
+        "03031-p14",
+        "03031-p144",
+        "03031-p137"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_054_q3",
+      "part_id": "part_054",
+      "query": "credit committee decision pending",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Credit committee decision: pending."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "financial_sources_only",
+      "expected_evidence_ids": [],
+      "rationale": "信贷委员会待决状态不在原始财务材料中。",
+      "acceptable_evidence_ids": [
+        "03031-p154",
+        "03031-p91",
+        "03031-p92",
+        "03031-p81",
+        "03031-p142"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_055_q4",
+      "part_id": "part_055",
+      "query": "no facility approved or committed simulated case",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "No facility has been approved or committed under this simulated case."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "source_boundary",
+      "expected_evidence_ids": [],
+      "rationale": "模拟案例审批状态需要案例元数据或原报告，不由财务报表证明。",
+      "acceptable_evidence_ids": [
+        "03031-p65",
+        "03031-p127",
+        "03031-p85",
+        "03031-p82",
+        "03031-p163"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_056_q1",
+      "part_id": "part_056",
+      "query": "Case note loan application details recommendation approval status fictional demonstration",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Loan application details, recommendation and approval status are fictional for demonstration; financial figures refer to the specified reporting years."
+      },
+      "ground_truth_status": "insufficient_evidence",
+      "support_mode": "source_boundary",
+      "expected_evidence_ids": [],
+      "rationale": "“虚构/演示”是案例元数据，不能从财务报表推导。",
+      "acceptable_evidence_ids": [
+        "03031-p84",
+        "03031-p83",
+        "03031-p85",
+        "03031-p78",
+        "03031-p163"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    },
+    {
+      "query_id": "query_056_q2",
+      "part_id": "part_056",
+      "query": "financial figures refer to the specified reporting years",
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Loan application details, recommendation and approval status are fictional for demonstration; financial figures refer to the specified reporting years."
+      },
+      "ground_truth_status": "supported",
+      "support_mode": "period_consistency",
+      "expected_evidence_ids": [
+        "03031-p12",
+        "03031-p14",
+        "03031-p119"
+      ],
+      "rationale": "财务数字对应指定报告年度，可由各期报表期间和数值核验。",
+      "acceptable_evidence_ids": [
+        "03031-p127",
+        "03031-p116",
+        "03031-p53",
+        "03031-p157",
+        "03031-p70"
+      ],
+      "review_notes": "待用户确认；acceptable_evidence_ids 仅为当前检索候选，不等于最终金标准。"
+    }
+  ]
+}

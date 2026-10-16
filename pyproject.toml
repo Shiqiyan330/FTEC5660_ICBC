@@ -26,4 +26,4 @@ dev = ["pytest>=8.0"]
 testpaths = ["tests"]
 
 [tool.setuptools.packages.find]
-include = ["provenance_search*", "query_extraction*"]
+include = ["provenance_search*", "query_extraction*", "claim_verification*"]

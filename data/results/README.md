@@ -11,6 +11,13 @@
 
 - `report_queries.json`：从报告中整理出的结构化 query。
 - `report_search_evaluation.json`：每条 query 的前 5 条检索结果、来源位置和核验状态。
+- `query_manifest_raw_run.json`：本次第二步实时生成的原始 query manifest。
+- `reviewed_query_manifest.json`：经过标题过滤和 query 上下文 review 的第四步输入。
+- `retrieval_reviewed_final.json`、`retrieval_reviewed_final2.json`：历史全量检索结果；旧运行每条记录最多保留 40 条候选。后续运行由检索 runner 统一限制为最多 20 条候选。
+
+本次运行结果：原始 manifest 为 56 个片段、65 个 query；review 后为 46 个片段、55 个 query。两次运行的 55 个 query 的 Top5 evidence ID 全部一致。9 个已知财务核验样例的目标证据均进入 Top5。
+
+当前结果验证到第四步的检索层。仓库尚未提供可执行的大模型证据筛选、最终判断和独立复核 runner，因此这些文件不包含最终 `status` 准确率。
 
 ## 状态解释
 

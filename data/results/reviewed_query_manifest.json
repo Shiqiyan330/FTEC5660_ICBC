@@ -1,0 +1,1384 @@
+{
+  "schema_version": "0.2",
+  "report": {
+    "report_id": "simulation3031_credit_assessment",
+    "file_name": "Simulation3031_Credit_Assessment.docx",
+    "file_type": "docx",
+    "chunk_count": 26,
+    "reviewed": true,
+    "review_removed_headings": 10
+  },
+  "parts": [
+    {
+      "part_id": "part_002",
+      "type": "unstructured",
+      "content": "VTech Holdings Limited  |  Proposed Revolving Working-Capital Facility",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 2
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "VTech Holdings Limited  |  Proposed Revolving Working-Capital Facility"
+      },
+      "queries": [
+        {
+          "query_id": "query_002_q1",
+          "text": "VTech Holdings Limited Proposed Revolving Working-Capital Facility",
+          "terms": [
+            "VTech Holdings Limited",
+            "Revolving Working-Capital Facility"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_004",
+      "type": "structured",
+      "content": "For FY2026, the Group recorded revenue of US$2,027.5 million",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 4
+      },
+      "claim": {
+        "metric": "revenue",
+        "value": 2027.5,
+        "unit": "US$ million",
+        "period": "FY2026",
+        "comparison_period": null,
+        "statement": null
+      },
+      "queries": [
+        {
+          "query_id": "query_004_q1",
+          "text": "FY2026 revenue US$2,027.5 million",
+          "terms": [
+            "FY2026",
+            "revenue",
+            "US$2,027.5 million"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_005",
+      "type": "structured",
+      "content": "profit attributable to shareholders of US$134.1 million",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 4
+      },
+      "claim": {
+        "metric": "profit attributable to shareholders",
+        "value": 134.1,
+        "unit": "US$ million",
+        "period": "FY2026",
+        "comparison_period": null,
+        "statement": null
+      },
+      "queries": [
+        {
+          "query_id": "query_005_q2",
+          "text": "FY2026 profit attributable to shareholders US$134.1 million",
+          "terms": [
+            "FY2026",
+            "profit attributable to shareholders",
+            "US$134.1 million"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_006",
+      "type": "unstructured",
+      "content": "both below FY2025 levels",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 4
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": "FY2026",
+        "comparison_period": "FY2025",
+        "statement": "Revenue and profit attributable to shareholders for FY2026 were both below FY2025 levels."
+      },
+      "queries": [
+        {
+          "query_id": "query_006_q3",
+          "text": "FY2026 revenue and profit below FY2025 levels",
+          "terms": [
+            "FY2026",
+            "FY2025",
+            "below",
+            "revenue",
+            "profit"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_007",
+      "type": "unstructured",
+      "content": "Despite a higher gross profit margin, reduced operating cash generation and increased inventory warrant a cautious approach to additional borrowing.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 4
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Despite a higher gross profit margin, reduced operating cash generation and increased inventory warrant a cautious approach to additional borrowing."
+      },
+      "queries": [
+        {
+          "query_id": "query_007_q4",
+          "text": "higher gross profit margin reduced operating cash generation increased inventory cautious approach additional borrowing",
+          "terms": [
+            "gross profit margin",
+            "operating cash generation",
+            "inventory",
+            "additional borrowing",
+            "cautious"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_008",
+      "type": "structured",
+      "content": "The applicant seeks an illustrative US$30.0 million revolving working-capital facility for 12 months.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 5
+      },
+      "claim": {
+        "metric": "revolving working-capital facility",
+        "value": 30.0,
+        "unit": "US$ million",
+        "period": "12 months",
+        "comparison_period": null,
+        "statement": null
+      },
+      "queries": [
+        {
+          "query_id": "query_008_q1",
+          "text": "US$30.0 million revolving working-capital facility 12 months",
+          "terms": [
+            "US$30.0 million",
+            "revolving working-capital facility",
+            "12 months"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_009",
+      "type": "structured",
+      "content": "A preliminary US$20.0 million limit is recommended for consideration",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 5
+      },
+      "claim": {
+        "metric": "preliminary limit",
+        "value": 20.0,
+        "unit": "US$ million",
+        "period": null,
+        "comparison_period": null,
+        "statement": null
+      },
+      "queries": [
+        {
+          "query_id": "query_009_q2",
+          "text": "preliminary US$20.0 million limit recommended",
+          "terms": [
+            "US$20.0 million",
+            "preliminary limit",
+            "recommended"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_010",
+      "type": "unstructured",
+      "content": "subject to satisfactory verification of funding needs, legal borrowing entity, cash-flow forecasts and credit approval",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 5
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_010_q3",
+          "text": "satisfactory verification funding needs legal borrowing entity cash-flow forecasts credit approval",
+          "terms": [
+            "verification",
+            "funding needs",
+            "legal borrowing entity",
+            "cash-flow forecasts",
+            "credit approval"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_012",
+      "type": "structured",
+      "content": "Founded in 1976",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 7
+      },
+      "claim": {
+        "metric": "founding year",
+        "value": 1976.0,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "VTech was founded in 1976."
+      },
+      "queries": [
+        {
+          "query_id": "query_012_q1",
+          "text": "VTech Holdings Limited founded in 1976",
+          "terms": [
+            "VTech",
+            "founded",
+            "1976"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_013",
+      "type": "unstructured",
+      "content": "VTech supplies electronic learning products under brands including VTech and LeapFrog, telecommunications products, and contract manufacturing services.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 7
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_013_q2",
+          "text": "VTech electronic learning products brands VTech LeapFrog telecommunications contract manufacturing",
+          "terms": [
+            "electronic learning products",
+            "VTech",
+            "LeapFrog",
+            "telecommunications",
+            "contract manufacturing"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_014",
+      "type": "unstructured",
+      "content": "The Group operates internationally across the Americas, Europe and Asia, with a diversified manufacturing and distribution footprint.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 7
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_014_q3",
+          "text": "Group operates internationally Americas Europe Asia manufacturing distribution footprint",
+          "terms": [
+            "Americas",
+            "Europe",
+            "Asia",
+            "manufacturing",
+            "distribution"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_015",
+      "type": "unstructured",
+      "content": "Product innovation, retailer demand, manufacturing costs and cross-border trade conditions influence performance.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 7
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_015_q4",
+          "text": "product innovation retailer demand manufacturing costs cross-border trade conditions performance",
+          "terms": [
+            "product innovation",
+            "retailer demand",
+            "manufacturing costs",
+            "cross-border trade"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_018",
+      "type": "structured",
+      "content": "Revenue contracted by 6.9% in FY2026",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 10
+      },
+      "claim": {
+        "metric": "Revenue growth",
+        "value": -6.9,
+        "unit": "%",
+        "period": "FY2026",
+        "comparison_period": null,
+        "statement": "Revenue contracted by 6.9% in FY2026"
+      },
+      "queries": [
+        {
+          "query_id": "query_018_q1",
+          "text": "Revenue contracted by 6.9% in FY2026",
+          "terms": [
+            "Revenue",
+            "6.9%",
+            "FY2026"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_019",
+      "type": "structured",
+      "content": "Gross margin improved to 32.7%",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 10
+      },
+      "claim": {
+        "metric": "Gross margin",
+        "value": 32.7,
+        "unit": "%",
+        "period": null,
+        "comparison_period": null,
+        "statement": "Gross margin improved to 32.7%"
+      },
+      "queries": [
+        {
+          "query_id": "query_019_q2",
+          "text": "Gross margin improved to 32.7%",
+          "terms": [
+            "Gross margin",
+            "32.7%"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_020",
+      "type": "unstructured",
+      "content": "operating profit and profit attributable to shareholders also declined",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 10
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_020_q3",
+          "text": "operating profit and profit attributable to shareholders declined",
+          "terms": [
+            "operating profit",
+            "profit attributable to shareholders",
+            "declined"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_021",
+      "type": "unstructured",
+      "content": "the operating and net profit margins narrowed, indicating that gross margin gains did not fully offset lower sales and other cost pressures",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 10
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_021_q4",
+          "text": "operating and net profit margins narrowed gross margin gains did not fully offset lower sales and other cost pressures",
+          "terms": [
+            "operating margin",
+            "net profit margin",
+            "lower sales",
+            "cost pressures"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_022",
+      "type": "unstructured",
+      "content": "Returns on assets and equity also moderated, although profitability remained positive",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 10
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_022_q5",
+          "text": "Returns on assets and equity moderated profitability remained positive",
+          "terms": [
+            "return on assets",
+            "return on equity",
+            "profitability"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_024",
+      "type": "structured",
+      "content": "current ratio of approximately 1.89x",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 12
+      },
+      "claim": {
+        "metric": "current ratio",
+        "value": 1.89,
+        "unit": "x",
+        "period": null,
+        "comparison_period": null,
+        "statement": null
+      },
+      "queries": [
+        {
+          "query_id": "query_024_q1",
+          "text": "VTech FY2026 current ratio 1.89x current assets current liabilities",
+          "terms": [
+            "current ratio",
+            "1.89x"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_025",
+      "type": "structured",
+      "content": "Cash balances decreased to US$264.0 million",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 12
+      },
+      "claim": {
+        "metric": "cash balances",
+        "value": 264.0,
+        "unit": "US$ million",
+        "period": null,
+        "comparison_period": null,
+        "statement": null
+      },
+      "queries": [
+        {
+          "query_id": "query_025_q2",
+          "text": "VTech FY2026 cash and cash equivalents US$264.0 million",
+          "terms": [
+            "cash balances",
+            "264.0",
+            "US$ million"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_026",
+      "type": "structured",
+      "content": "no borrowings at 31 March 2026 or 31 March 2025",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 12
+      },
+      "claim": {
+        "metric": "borrowings",
+        "value": 0.0,
+        "unit": null,
+        "period": "31 March 2026",
+        "comparison_period": "31 March 2025",
+        "statement": null
+      },
+      "queries": [
+        {
+          "query_id": "query_026_q3",
+          "text": "VTech borrowings 31 March 2026 31 March 2025 nil",
+          "terms": [
+            "borrowings",
+            "31 March 2026",
+            "31 March 2025"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_027",
+      "type": "unstructured",
+      "content": "Short-term liquidity remained positive, with a current ratio of approximately 1.89x.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 12
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_027_q4",
+          "text": "short-term liquidity remained positive current ratio",
+          "terms": [
+            "short-term liquidity",
+            "positive",
+            "current ratio"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_028",
+      "type": "unstructured",
+      "content": "The quick ratio declined as inventory absorbed a greater share of current assets.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 12
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_028_q5",
+          "text": "VTech FY2026 quick ratio inventory current assets",
+          "terms": [
+            "quick ratio",
+            "declined",
+            "inventory",
+            "current assets"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_029",
+      "type": "unstructured",
+      "content": "Total liabilities declined, modestly improving leverage ratios.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 12
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_029_q6",
+          "text": "VTech FY2026 total liabilities 2025 leverage ratios",
+          "terms": [
+            "total liabilities",
+            "declined",
+            "leverage ratios"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_030",
+      "type": "unstructured",
+      "content": "Interest coverage remained substantial, but this accounting measure should not be confused with a complete assessment of scheduled debt-service obligations.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 12
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_030_q7",
+          "text": "VTech FY2026 interest coverage scheduled debt-service obligations",
+          "terms": [
+            "interest coverage",
+            "substantial",
+            "debt-service obligations"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_031",
+      "type": "unstructured",
+      "content": "The Group disclosed no borrowings at 31 March 2026 or 31 March 2025; liabilities include operating and other obligations.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 12
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_031_q8",
+          "text": "VTech no borrowings 2026 operating and other liabilities",
+          "terms": [
+            "borrowings",
+            "liabilities",
+            "operating obligations"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_033",
+      "type": "structured",
+      "content": "Inventory rose to US$402.9 million",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 14
+      },
+      "claim": {
+        "metric": "Inventory",
+        "value": 402.9,
+        "unit": "US$ million",
+        "period": null,
+        "comparison_period": null,
+        "statement": null
+      },
+      "queries": [
+        {
+          "query_id": "query_033_q1",
+          "text": "Inventory US$402.9 million",
+          "terms": [
+            "Inventory",
+            "402.9",
+            "US$ million"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_034",
+      "type": "structured",
+      "content": "inventory turnover lengthened to 128 days",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 14
+      },
+      "claim": {
+        "metric": "Inventory turnover",
+        "value": 128.0,
+        "unit": "days",
+        "period": null,
+        "comparison_period": null,
+        "statement": null
+      },
+      "queries": [
+        {
+          "query_id": "query_034_q2",
+          "text": "VTech FY2026 inventory turnover 128 days",
+          "terms": [
+            "inventory turnover",
+            "128",
+            "days"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_035",
+      "type": "unstructured",
+      "content": "Trade receivables decreased in absolute terms, although debtor turnover days increased.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 14
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_035_q3",
+          "text": "VTech FY2026 trade receivables debtor turnover days",
+          "terms": [
+            "trade receivables",
+            "debtor turnover days"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_036",
+      "type": "unstructured",
+      "content": "Trade payables also declined.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 14
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_036_q4",
+          "text": "trade payables declined",
+          "terms": [
+            "trade payables",
+            "declined"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_037",
+      "type": "unstructured",
+      "content": "Operating cash flow remained positive but weakened substantially from FY2025, while free cash flow was lower.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 14
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_037_q5",
+          "text": "VTech operating cash flow FY2026 FY2025 free cash flow",
+          "terms": [
+            "operating cash flow",
+            "FY2025",
+            "free cash flow"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_038",
+      "type": "unstructured",
+      "content": "These trends support careful assessment of seasonal funding needs, inventory realizability and short-term cash conversion before establishing a committed facility.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 14
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_038_q6",
+          "text": "seasonal funding needs inventory realizability short-term cash conversion committed facility",
+          "terms": [
+            "seasonal funding needs",
+            "inventory realizability",
+            "short-term cash conversion",
+            "committed facility"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_040",
+      "type": "unstructured",
+      "content": "Demand and product-cycle risk. Consumer sentiment, retailer ordering and product launch cycles can cause revenue volatility; established brands and product diversity provide partial mitigation.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 16
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Consumer sentiment, retailer ordering and product launch cycles can cause revenue volatility; established brands and product diversity provide partial mitigation."
+      },
+      "queries": [
+        {
+          "query_id": "query_040_q1",
+          "text": "Demand and product-cycle risk consumer sentiment retailer ordering product launch cycles revenue volatility",
+          "terms": [
+            "Demand and product-cycle risk",
+            "consumer sentiment",
+            "retailer ordering",
+            "product launch cycles",
+            "revenue volatility"
+          ],
+          "top_k": 40
+        },
+        {
+          "query_id": "query_040_q2",
+          "text": "established brands and product diversity provide partial mitigation",
+          "terms": [
+            "established brands",
+            "product diversity",
+            "partial mitigation"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_041",
+      "type": "unstructured",
+      "content": "Trade and supply-chain risk. Tariffs, cross-border manufacturing arrangements and foreign-exchange movements may affect costs, order patterns and working-capital requirements.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 17
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Tariffs, cross-border manufacturing arrangements and foreign-exchange movements may affect costs, order patterns and working-capital requirements."
+      },
+      "queries": [
+        {
+          "query_id": "query_041_q1",
+          "text": "Trade and supply-chain risk tariffs cross-border manufacturing foreign-exchange costs order patterns working-capital requirements",
+          "terms": [
+            "Trade and supply-chain risk",
+            "Tariffs",
+            "cross-border manufacturing arrangements",
+            "foreign-exchange movements",
+            "costs",
+            "order patterns",
+            "working-capital requirements"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_042",
+      "type": "unstructured",
+      "content": "Inventory and liquidity risk. Higher inventory balances and slower stock turnover increase exposure to obsolescence and cash conversion delays.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 18
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Higher inventory balances and slower stock turnover increase exposure to obsolescence and cash conversion delays."
+      },
+      "queries": [
+        {
+          "query_id": "query_042_q1",
+          "text": "Inventory and liquidity risk higher inventory balances slower stock turnover obsolescence cash conversion delays",
+          "terms": [
+            "inventory",
+            "liquidity risk",
+            "stock turnover",
+            "obsolescence",
+            "cash conversion"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_043",
+      "type": "unstructured",
+      "content": "Cash-flow risk. FY2026 cash generation was materially weaker than FY2025, requiring review of forecast monthly liquidity and downside scenarios.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 19
+      },
+      "claim": {
+        "metric": "cash generation",
+        "value": null,
+        "unit": null,
+        "period": "FY2026",
+        "comparison_period": "FY2025",
+        "statement": "FY2026 cash generation was materially weaker than FY2025, requiring review of forecast monthly liquidity and downside scenarios."
+      },
+      "queries": [
+        {
+          "query_id": "query_043_q1",
+          "text": "FY2026 cash generation materially weaker than FY2025 cash-flow risk",
+          "terms": [
+            "FY2026",
+            "FY2025",
+            "cash generation",
+            "cash-flow risk"
+          ],
+          "top_k": 40
+        },
+        {
+          "query_id": "query_043_q2",
+          "text": "review of forecast monthly liquidity and downside scenarios",
+          "terms": [
+            "forecast monthly liquidity",
+            "downside scenarios",
+            "liquidity review"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_044",
+      "type": "unstructured",
+      "content": "Borrower-level information gap. Consolidated public financial statements do not by themselves establish the exact legal borrower, collateral, existing banking commitments or facility utilization requirements.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 20
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Consolidated public financial statements do not by themselves establish the exact legal borrower, collateral, existing banking commitments or facility utilization requirements."
+      },
+      "queries": [
+        {
+          "query_id": "query_044_q1",
+          "text": "Borrower-level information gap consolidated public financial statements legal borrower collateral banking commitments facility utilization",
+          "terms": [
+            "borrower-level information gap",
+            "consolidated public financial statements",
+            "legal borrower",
+            "collateral",
+            "banking commitments",
+            "facility utilization"
+          ],
+          "top_k": 40
+        },
+        {
+          "query_id": "query_044_q2",
+          "text": "exact legal borrower collateral existing banking commitments facility utilization requirements",
+          "terms": [
+            "legal borrower",
+            "collateral",
+            "existing banking commitments",
+            "facility utilization requirements"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_046",
+      "type": "structured",
+      "content": "Recommend a provisional revolving working-capital limit of US$20.0 million against the illustrative US$30.0 million application, subject to independent approval.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 22
+      },
+      "claim": {
+        "metric": "provisional revolving working-capital limit",
+        "value": 20.0,
+        "unit": "US$ million",
+        "period": null,
+        "comparison_period": null,
+        "statement": "Recommend a provisional revolving working-capital limit of US$20.0 million against the illustrative US$30.0 million application, subject to independent approval."
+      },
+      "queries": [
+        {
+          "query_id": "query_046_q1",
+          "text": "provisional revolving working-capital limit US$20.0 million",
+          "terms": [
+            "provisional revolving working-capital limit",
+            "US$20.0 million"
+          ],
+          "top_k": 40
+        },
+        {
+          "query_id": "query_046_q2",
+          "text": "illustrative US$30.0 million application",
+          "terms": [
+            "illustrative",
+            "US$30.0 million",
+            "application"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_047",
+      "type": "unstructured",
+      "content": "The lower initial exposure reflects weaker operating cash generation, increased inventory and uncertainty over the borrower’s documented peak funding requirement.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 22
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_047_q3",
+          "text": "lower initial exposure weaker operating cash generation increased inventory uncertainty peak funding requirement",
+          "terms": [
+            "lower initial exposure",
+            "weaker operating cash generation",
+            "increased inventory",
+            "uncertainty",
+            "peak funding requirement"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_048",
+      "type": "unstructured",
+      "content": "The proposed US$20.0 million amount is an illustrative analyst judgment, not the output of a disclosed bank lending formula or an existing VTech credit decision.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 22
+      },
+      "claim": null,
+      "queries": [
+        {
+          "query_id": "query_048_q4",
+          "text": "US$20.0 million illustrative analyst judgment not disclosed bank lending formula existing VTech credit decision",
+          "terms": [
+            "US$20.0 million",
+            "illustrative analyst judgment",
+            "disclosed bank lending formula",
+            "VTech credit decision"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_049",
+      "type": "unstructured",
+      "content": "Prior to approval, obtain the signed loan application, 12-month monthly cash-flow forecast, inventory aging, confirmed purchase orders, updated bank statements, legal entity and guarantee information, and any internal limit-sizing memorandum.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 23
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Prior to approval, obtain the signed loan application, 12-month monthly cash-flow forecast, inventory aging, confirmed purchase orders, updated bank statements, legal entity and guarantee information, and any internal limit-sizing memorandum."
+      },
+      "queries": [
+        {
+          "query_id": "query_049_q1",
+          "text": "signed loan application approval requirements",
+          "terms": [
+            "signed loan application",
+            "approval",
+            "loan application"
+          ],
+          "top_k": 40
+        },
+        {
+          "query_id": "query_049_q2",
+          "text": "12-month monthly cash-flow forecast",
+          "terms": [
+            "12-month",
+            "monthly cash-flow forecast",
+            "cash-flow forecast"
+          ],
+          "top_k": 40
+        },
+        {
+          "query_id": "query_049_q3",
+          "text": "inventory aging confirmed purchase orders",
+          "terms": [
+            "inventory aging",
+            "confirmed purchase orders",
+            "purchase orders"
+          ],
+          "top_k": 40
+        },
+        {
+          "query_id": "query_049_q4",
+          "text": "updated bank statements legal entity guarantee information",
+          "terms": [
+            "updated bank statements",
+            "legal entity",
+            "guarantee information"
+          ],
+          "top_k": 40
+        },
+        {
+          "query_id": "query_049_q5",
+          "text": "internal limit-sizing memorandum",
+          "terms": [
+            "internal limit-sizing memorandum",
+            "limit-sizing",
+            "memorandum"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_050",
+      "type": "unstructured",
+      "content": "Pricing, security, covenants and final approval authority remain to be determined.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 23
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Pricing, security, covenants and final approval authority remain to be determined."
+      },
+      "queries": [
+        {
+          "query_id": "query_050_q6",
+          "text": "pricing security covenants final approval authority to be determined",
+          "terms": [
+            "pricing",
+            "security",
+            "covenants",
+            "final approval authority",
+            "to be determined"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_052",
+      "type": "structured",
+      "content": "Application recorded for illustrative credit assessment on 15 July 2026.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 25
+      },
+      "claim": {
+        "metric": "application date",
+        "value": null,
+        "unit": null,
+        "period": "15 July 2026",
+        "comparison_period": null,
+        "statement": "Application recorded for illustrative credit assessment on 15 July 2026."
+      },
+      "queries": [
+        {
+          "query_id": "query_052_q1",
+          "text": "application recorded illustrative credit assessment 15 July 2026",
+          "terms": [
+            "application",
+            "illustrative credit assessment",
+            "15 July 2026"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_053",
+      "type": "structured",
+      "content": "Analyst recommendation: US$20.0 million revolving facility.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 25
+      },
+      "claim": {
+        "metric": "revolving facility",
+        "value": 20.0,
+        "unit": "US$ million",
+        "period": null,
+        "comparison_period": null,
+        "statement": "Analyst recommendation: US$20.0 million revolving facility."
+      },
+      "queries": [
+        {
+          "query_id": "query_053_q2",
+          "text": "analyst recommendation US$20.0 million revolving facility",
+          "terms": [
+            "analyst recommendation",
+            "US$20.0 million",
+            "revolving facility"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_054",
+      "type": "unstructured",
+      "content": "Credit committee decision: pending.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 25
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Credit committee decision: pending."
+      },
+      "queries": [
+        {
+          "query_id": "query_054_q3",
+          "text": "credit committee decision pending",
+          "terms": [
+            "credit committee decision",
+            "pending"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_055",
+      "type": "unstructured",
+      "content": "No facility has been approved or committed under this simulated case.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 25
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "No facility has been approved or committed under this simulated case."
+      },
+      "queries": [
+        {
+          "query_id": "query_055_q4",
+          "text": "no facility approved or committed simulated case",
+          "terms": [
+            "facility approved",
+            "committed",
+            "simulated case"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_056",
+      "type": "unstructured",
+      "content": "Case note: Loan application details, recommendation and approval status are fictional for demonstration; financial figures refer to the specified reporting years.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 26
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Loan application details, recommendation and approval status are fictional for demonstration; financial figures refer to the specified reporting years."
+      },
+      "queries": [
+        {
+          "query_id": "query_056_q1",
+          "text": "Case note loan application details recommendation approval status fictional demonstration",
+          "terms": [
+            "Case note",
+            "Loan application details",
+            "recommendation",
+            "approval status",
+            "fictional",
+            "demonstration"
+          ],
+          "top_k": 40
+        },
+        {
+          "query_id": "query_056_q2",
+          "text": "financial figures refer to the specified reporting years",
+          "terms": [
+            "financial figures",
+            "reporting years"
+          ],
+          "top_k": 40
+        }
+      ]
+    }
+  ]
+}
