@@ -1,6 +1,6 @@
 import json
 import re
-from typing import Any, TypeVar
+from typing import Any, Callable, TypeVar
 
 from pydantic import BaseModel
 
@@ -27,34 +27,65 @@ RELATION_ALIASES = {
 def _normalize(value: Any) -> Any:
     if isinstance(value, dict):
         normalized = {}
-        allowed_status = {"supported", "refuted", "partially_supported", "insufficient_evidence", "conflicting_evidence", "needs_review"}
         for key, item in value.items():
-            item = _normalize(item)
-            if key == "status" and isinstance(item, str) and item not in allowed_status:
-                item = "needs_review"
+            if key in {"status", "relation"} and isinstance(item, str):
+                aliases = STATUS_ALIASES if key == "status" else RELATION_ALIASES
+                item = aliases.get(item.strip().lower(), item)
+            else:
+                item = _normalize(item)
             normalized[key] = item
         return normalized
     if isinstance(value, list):
         return [_normalize(item) for item in value]
-    if isinstance(value, str):
-        lowered = value.strip().lower()
-        return STATUS_ALIASES.get(lowered, RELATION_ALIASES.get(lowered, value))
     return value
 
 
-def invoke_json(llm: Any, prompt: str, schema: type[T]) -> T:
+def invoke_json(llm: Any, prompt: str, schema: type[T], *,
+                validate: Callable[[T], None] | None = None, max_attempts: int = 2) -> T:
     """Call providers that do not implement OpenAI response_format JSON schema."""
-    response = llm.invoke(prompt)
-    content = getattr(response, "content", response)
-    if isinstance(content, list):
-        content = "".join(str(item.get("text", item)) if isinstance(item, dict) else str(item) for item in content)
-    text = str(content).strip()
-    if text.startswith("```"):
-        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
-    try:
-        return schema.model_validate(_normalize(json.loads(text)))
-    except (json.JSONDecodeError, ValueError) as exc:
-        match = re.search(r"\{.*\}", text, flags=re.DOTALL)
-        if not match:
-            raise ValueError(f"LLM did not return a JSON object: {text[:300]}") from exc
-        return schema.model_validate(_normalize(json.loads(match.group(0))))
+    contract = (
+        "\n输出协议：只返回一个符合以下 JSON Schema 的 JSON 对象。"
+        "不要复制输入对象，不要输出 Markdown、候选全文或额外解释。reason/rationale 简短。\n"
+        + json.dumps(schema.model_json_schema(), ensure_ascii=False)
+    )
+    base_prompt = prompt + contract
+    current_prompt = base_prompt
+    for attempt in range(max_attempts):
+        response = llm.invoke(current_prompt)
+        content = getattr(response, "content", response)
+        if isinstance(content, list):
+            content = "".join(str(item.get("text", item)) if isinstance(item, dict) else str(item) for item in content)
+        text = str(content).strip()
+        if text.startswith("```"):
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
+        try:
+            result = schema.model_validate(_normalize(json.loads(text)))
+            if validate:
+                validate(result)
+            return result
+        except (json.JSONDecodeError, ValueError) as exc:
+            if attempt + 1 == max_attempts:
+                raise
+            current_prompt = base_prompt + "\n上次输出未通过校验，请重新生成。校验错误：" + str(exc)[:1500]
+    raise ValueError("max_attempts must be positive")
+
+
+STATUS_POLICY = (
+    "status 规则：supported=所有实质事实有证据；refuted=有明确相反证据；"
+    "partially_supported=部分实质事实有支持，但因果解释、条件或建议等仍缺证据；"
+    "insufficient_evidence=现有来源不足以判断；conflicting_evidence=同一事实在同期间同口径下证据冲突；"
+    "needs_review=调用异常或无法消解的判断问题。正常的证据不足应填 insufficient_evidence。"
+    "按实际证据判断，不要因为表述不同或未逐字出现而否定已证实的事实。"
+    "检查 fail 表示代码未直接找到预期值或文本，需要解释原因，不自动等于反驳。"
+)
+
+
+def validate_question_results(rows: list, question_ids: list[str], evidence_ids: set[str]) -> None:
+    returned = [row.question_id for row in rows]
+    if len(returned) != len(set(returned)) or set(returned) != set(question_ids):
+        raise ValueError(f"question_results must contain each question_id exactly once: {question_ids}")
+    for row in rows:
+        if not set(row.evidence_ids) <= evidence_ids:
+            raise ValueError(f"unknown evidence_id in question {row.question_id}")
+        if row.status in {"supported", "refuted", "partially_supported", "conflicting_evidence"} and not row.evidence_ids:
+            raise ValueError(f"question {row.question_id} needs cited evidence_ids for {row.status}")

@@ -2,8 +2,8 @@ import json
 from typing import Any
 
 from .checks import detect_conflicting_evidence
-from .llm_utils import invoke_json
-from .models import Judgement
+from .llm_utils import STATUS_POLICY, invoke_json, validate_question_results
+from .models import Judgement, QuestionJudgement
 
 
 class JudgementPipeline:
@@ -17,16 +17,28 @@ class JudgementPipeline:
         if self.llm is None:
             judgement = self._fallback(payload)
         else:
-            prompt = "根据证据和代码检查结果判断声明，输出严格JSON。模型只解释并填写status，不能改写代码检查结果。\n" + json.dumps(payload, ensure_ascii=False)
+            prompt = (
+                "根据证据和代码检查判断 claim 和每个 review_question，不能改写代码检查结果。"
+                "每个 question_id 必须在 question_results 中出现一次，独立回答该问题，引用已选 evidence_id。"
+                'JSON 顶层字段：status, confidence, question_results, missing_information, conflicts, reason。'
+                'question_results 示例：[{"question_id":"输入中的ID","status":"insufficient_evidence",'
+                '"evidence_ids":[],"reason":"现有证据不足"}]。'
+                + STATUS_POLICY + "\n" + json.dumps(payload, ensure_ascii=False)
+            )
             try:
-                judgement = invoke_json(self.llm, prompt, Judgement)
+                judgement = invoke_json(
+                    self.llm, prompt, Judgement,
+                    validate=lambda result: validate_question_results(
+                        result.question_results,
+                        [q["question_id"] for q in payload.get("review_questions", [])],
+                        {item["evidence_id"] for item in evidence},
+                    ),
+                )
             except Exception as exc:
                 llm_error = f"{type(exc).__name__}: {exc}"
                 judgement = self._fallback(payload)
-        if not judgement.question_results:
-            judgement.question_results = self._question_results(payload)
         conflict = detect_conflicting_evidence(evidence)
-        if conflict["status"] == "conflict":
+        if conflict["status"] == "conflict" and (self.llm is None or llm_error):
             judgement.status = "conflicting_evidence"
             judgement.conflicts = [conflict]
         result = {"judgement": judgement.model_dump(), "checks": checks}
@@ -58,7 +70,7 @@ class JudgementPipeline:
         )
 
     @staticmethod
-    def _question_results(payload: dict[str, Any]) -> list:
+    def _question_results(payload: dict[str, Any]) -> list[QuestionJudgement]:
         evidence = payload.get("evidence", [])
         results = []
         for question in payload.get("review_questions", []):
@@ -73,10 +85,9 @@ class JudgementPipeline:
                 status = "supported"
             else:
                 status = "insufficient_evidence"
-            results.append({
-                "question_id": question_id,
-                "status": status,
-                "evidence_ids": [item.get("evidence_id") for item in items],
-                "reason": "derived from selected evidence relations",
-            })
+            results.append(QuestionJudgement(
+                question_id=question_id, status=status,
+                evidence_ids=[item["evidence_id"] for item in items],
+                reason="derived from selected evidence relations",
+            ))
         return results

@@ -39,3 +39,16 @@ def test_trace_is_opt_in() -> None:
 
     traced = VerificationPipeline(Search(), Selection(), Judge(), Review(), include_trace=True).invoke(request())
     assert traced.trace["search"]["candidate_count"] == 1
+
+
+def test_final_question_results_use_review_corrections() -> None:
+    class CorrectingReview:
+        def invoke(self, payload):
+            return {"review": {
+                "status": "insufficient_evidence", "confidence": 0.8, "required": False,
+                "question_results": [{"question_id": "q1", "status": "insufficient_evidence",
+                                      "evidence_ids": ["e1"], "reason": "correction"}],
+            }}
+    result = VerificationPipeline(Search(), Selection(), Judge(), CorrectingReview()).invoke(request())
+    assert result.question_results[0].status == "insufficient_evidence"
+    assert "question_results" not in result.review.model_dump()

@@ -110,8 +110,8 @@ class EvidenceDecision(BaseModel):
 
 
 class EvidenceSelection(BaseModel):
-    decisions: list[EvidenceDecision] = Field(default_factory=list)
-    selected_evidence_ids: list[str] = Field(default_factory=list)
+    decisions: list[EvidenceDecision]
+    selected_evidence_ids: list[str]
     missing_information: list[str] = Field(default_factory=list)
 
 
@@ -130,3 +130,4 @@ class ReviewDecision(BaseModel):
     required: bool = False
     reason: str = ""
     disagreements: list[str] = Field(default_factory=list)
+    question_results: list[QuestionJudgement] = Field(default_factory=list)

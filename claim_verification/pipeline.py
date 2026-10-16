@@ -34,12 +34,12 @@ class VerificationPipeline:
         final = reviewed["review"]
         errors = [stage.get("llm_error") for stage in (selected, judgement, reviewed) if stage.get("llm_error")]
         trace = {"search": search, "selection": selected, "checks": checks, "judgement": judgement["judgement"]}
-        review_payload = {**final}
+        review_payload = {key: value for key, value in final.items() if key != "question_results"}
         if errors:
             review_payload["llm_errors"] = errors
         return VerificationResult(
             claim_id=request.claim_id, status=final["status"], confidence=final.get("confidence"),
-            question_results=judgement["judgement"].get("question_results", []),
+            question_results=final.get("question_results", judgement["judgement"].get("question_results", [])),
             evidence=selected["evidence"], missing_information=judgement["judgement"].get("missing_information", []),
             conflicts=judgement["judgement"].get("conflicts", []),
             review=review_payload, trace=trace if self.include_trace else None,

@@ -22,17 +22,7 @@ class EvidenceSelectionPipeline:
             except Exception as exc:
                 llm_error = f"{type(exc).__name__}: {exc}"
                 selection = self._fallback(candidates)
-        valid = {item["evidence_id"] for item in candidates}
-        ids = [item for item in selection.selected_evidence_ids if item in valid]
-        if not ids:
-            ids = [item["evidence_id"] for item in candidates[: self.max_selected]]
-        else:
-            for item in candidates:
-                if len(ids) >= self.min_selected or len(ids) >= self.max_selected:
-                    break
-                if item["evidence_id"] not in ids:
-                    ids.append(item["evidence_id"])
-        ids = ids[: self.max_selected]
+        ids = list(dict.fromkeys(selection.selected_evidence_ids))[: self.max_selected]
         by_id = {item["evidence_id"]: item for item in candidates}
         selected = [{**by_id[evidence_id], "support_relation": self._relation(selection, evidence_id)}
                     for evidence_id in ids]
@@ -44,10 +34,21 @@ class EvidenceSelectionPipeline:
     def _call_llm(self, payload: dict[str, Any]) -> EvidenceSelection:
         prompt = (
             "选择真正能支持、反驳或解释缺口的证据。只能使用候选中的 evidence_id，"
-            "保留支持、反驳和冲突证据，最多选择10条。输出JSON。\n" +
+            f"保留支持、反驳和冲突证据，通常选 {self.min_selected}–{self.max_selected} 条，"
+            "没有相关证据时可少选或留空。decisions 只评价选中证据，每条一个 relation 和简短 rationale。"
+            "relation 表示对完整 claim 的关系，部分事实支持但其他事实缺证据时用 relevant_but_insufficient。"
+            'JSON 示例：{"selected_evidence_ids":[],"decisions":[],"missing_information":["缺口说明"]}。\n' +
             json.dumps(self._prompt_payload(payload), ensure_ascii=False)
         )
-        return invoke_json(self.llm, prompt, EvidenceSelection)
+        valid = {item["evidence_id"] for item in payload.get("candidates", [])}
+        def validate(selection):
+            ids = selection.selected_evidence_ids
+            decisions = [item.evidence_id for item in selection.decisions]
+            if len(ids) != len(set(ids)) or len(ids) > self.max_selected or not set(ids) <= valid:
+                raise ValueError("selected_evidence_ids must be unique candidate IDs within the selection limit")
+            if len(decisions) != len(set(decisions)) or set(decisions) != set(ids):
+                raise ValueError("decisions must contain exactly one entry per selected_evidence_id")
+        return invoke_json(self.llm, prompt, EvidenceSelection, validate=validate)
 
     @staticmethod
     def _prompt_payload(payload: dict[str, Any]) -> dict[str, Any]:

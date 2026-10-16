@@ -99,6 +99,17 @@ def main() -> None:
     question_results_available = any(
         item.get("question_results") for item in prediction_payload["results"]
     )
+    query_rows = []
+    for entry in gt_entries:
+        questions = predictions.get(entry["part_id"], {}).get("question_results", [])
+        matches = [q for q in questions if q.get("question_id") == entry["query_id"]]
+        predicted = matches[0].get("status") if len(matches) == 1 else "missing_or_duplicate_prediction"
+        query_rows.append({
+            "query_id": entry["query_id"], "part_id": entry["part_id"],
+            "expected_status": entry["ground_truth_status"], "predicted_status": predicted,
+            "status_match": predicted == entry["ground_truth_status"],
+        })
+    query_correct = sum(row["status_match"] for row in query_rows)
     result = {
         "ground_truth": str(args.ground_truth),
         "prediction": str(args.prediction),
@@ -106,6 +117,10 @@ def main() -> None:
         "query_count": len(gt_entries),
         "part_count": len(expected_by_part),
         "question_results_available": question_results_available,
+        "prediction_complete": prediction_payload.get("complete"),
+        "query_status_accuracy": query_correct / len(gt_entries) if gt_entries and question_results_available else None,
+        "query_status_exact": {"correct": query_correct, "total": len(gt_entries)},
+        "query_rows": query_rows,
         "part_status_accuracy_proxy": exact / len(expected_by_part) if expected_by_part else 0,
         "part_status_exact": {"correct": exact, "total": len(expected_by_part)},
         "confusion_matrix": [
@@ -134,6 +149,8 @@ def main() -> None:
     print(json.dumps({
         "part_status_accuracy_proxy": result["part_status_accuracy_proxy"],
         "part_status_exact": result["part_status_exact"],
+        "query_status_accuracy": result["query_status_accuracy"],
+        "query_status_exact": result["query_status_exact"],
         "confusion_matrix": result["confusion_matrix"],
         "evidence_coverage": result["evidence_coverage"],
         "question_results_available": result["question_results_available"],

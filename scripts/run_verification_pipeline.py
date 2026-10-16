@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -33,7 +34,11 @@ def _chat_model(env_prefix: str, *, temperature: float = 0):
     model = os.getenv(f"{env_prefix}_MODEL") or os.getenv(f"{env_prefix}_CHAT_MODEL")
     if not key or not base_url or not model:
         return None
-    return ChatOpenAI(api_key=key, base_url=base_url, model=model, temperature=temperature)
+    return ChatOpenAI(
+        api_key=key, base_url=base_url, model=model, temperature=temperature,
+        timeout=120, max_tokens=4096,
+        model_kwargs={"response_format": {"type": "json_object"}},
+    )
 
 
 def _request(part: dict[str, Any]) -> VerificationRequest:
@@ -67,7 +72,11 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=None, help="only process the first N parts for a smoke run")
     parser.add_argument("--retrieval-json", type=Path, default=None, help="reuse a prior retrieval JSON and skip embedding calls")
     parser.add_argument("--trace", action="store_true", help="include full intermediate pipeline artifacts in each result")
+    parser.add_argument("--workers", type=int, default=1, help="number of independent claims to process concurrently")
+    parser.add_argument("--resume", action="store_true", help="resume incomplete output at --output")
     args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("--workers must be positive")
     root = ROOT
     load_dotenv(root / ".env")
     from provenance_search import EvidenceSearcher
@@ -107,24 +116,42 @@ def main() -> None:
         ReviewPipeline(review_llm),
         include_trace=args.trace,
     )
-    results = []
     parts = manifest.model_dump()["parts"]
     if args.limit is not None:
         parts = parts[:args.limit]
-    for part in parts:
-        result = pipeline.invoke(_request(part))
-        results.append(result.model_dump())
     payload = {
         "manifest": str(args.manifest), "evidence_count": len(evidence),
-        "part_count": len(results), "results": results,
+        "part_count": 0, "expected_part_count": len(parts), "results": [], "complete": False,
         "llm_enabled": judge_llm is not None,
         "candidate_policy": {"internal_top_k_per_question": 20, "selected_min": 5, "selected_max": 10, "display_top_k": 5},
         "trace_enabled": args.trace,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    existing = {}
+    if args.resume and args.output.exists():
+        prior = json.loads(args.output.read_text(encoding="utf-8"))
+        existing = {item["claim_id"]: item for item in prior.get("results", [])}
+        payload.update(results=list(existing.values()), part_count=len(existing), complete=False)
+        parts = [part for part in parts if part["part_id"] not in existing]
+    completed = {}
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        pending = {executor.submit(pipeline.invoke, _request(part)): i for i, part in enumerate(parts)}
+        for future in as_completed(pending):
+            result = future.result().model_dump()
+            completed[pending[future]] = result
+            payload.update(
+                results=[existing[part_id] for part_id in [p["part_id"] for p in manifest.model_dump()["parts"] if p["part_id"] in existing]
+                         ] + [completed[i] for i in sorted(completed)],
+                part_count=len(existing) + len(completed),
+                complete=len(existing) + len(completed) == len(manifest.model_dump()["parts"]),
+            )
+            args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"Completed {len(completed)}/{len(parts)}: {result['claim_id']} "
+                  f"status={result['status']} errors={len(result['review']['llm_errors'])}", flush=True)
+    payload["complete"] = len(existing) + len(completed) == len(manifest.model_dump()["parts"])
     args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Evidence: {len(evidence)}")
-    print(f"Parts: {len(results)}")
+    print(f"Parts: {len(existing) + len(completed)}")
     print(f"LLM enabled: {judge_llm is not None}")
     print(f"Saved: {args.output}")
 
