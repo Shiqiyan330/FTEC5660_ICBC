@@ -45,9 +45,33 @@ class EvidenceSelectionPipeline:
         prompt = (
             "选择真正能支持、反驳或解释缺口的证据。只能使用候选中的 evidence_id，"
             "保留支持、反驳和冲突证据，最多选择10条。输出JSON。\n" +
-            json.dumps(payload, ensure_ascii=False)
+            json.dumps(self._prompt_payload(payload), ensure_ascii=False)
         )
         return invoke_json(self.llm, prompt, EvidenceSelection)
+
+    @staticmethod
+    def _prompt_payload(payload: dict[str, Any]) -> dict[str, Any]:
+        candidates = payload.get("candidates", [])
+        compact_candidates = [
+            {
+                "evidence_id": item.get("evidence_id"),
+                "content": item.get("content", ""),
+                "source_file": item.get("source_file"),
+                "location": item.get("location", {}),
+                "score": item.get("score", 0),
+                "query_types": item.get("query_types", [item.get("query_type")] if item.get("query_type") else []),
+                "question_ids": item.get("question_ids", []),
+            }
+            for item in candidates
+        ]
+        return {
+            "claim": payload.get("claim"),
+            "questions": [
+                {"question_id": item.get("question_id"), "question": item.get("question")}
+                for item in payload.get("questions", [])
+            ],
+            "candidates": compact_candidates,
+        }
 
     def _fallback(self, candidates: list[dict[str, Any]]) -> EvidenceSelection:
         ids = [item["evidence_id"] for item in candidates[: self.max_selected]]
