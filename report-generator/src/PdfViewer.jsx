@@ -10,7 +10,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL || ''}/pdf.worke
 
 // 原始报告：report-generator/03031-1-10.pdf 已复制到 public/ 由前端直接加载
 const PDF_URL = `${process.env.PUBLIC_URL || ''}/03031-1-10.pdf`;
-const DOC_NAME = 'VTech Holdings Limited Annual Report 2026（股票代码 00303.HK · 10 页）';
+const DOC_NAME = 'VTech Holdings Limited Annual Report 2026 (00303.HK · 10 pages)';
 
 // 高亮配色盘
 const PALETTE = ['#ffeb3b', '#a7f3d0', '#bfdbfe', '#fecaca', '#fbcfe8'];
@@ -28,9 +28,9 @@ const highlightsFromQueries = (queries) => queries.map((query, index) => ({
 }));
 
 const DEFAULT_LINKS = [
-  { label: 'VTech 投资者关系', url: 'https://www.vtech.com/en/investor-relations' },
-  { label: '2026 年报 PDF', url: 'https://www.vtech.com/en/investor-relations/financial-information/annual-report' },
-  { label: '港交所披露易', url: 'https://www.hkexnews.hk/index.htm' },
+  { label: 'VTech Investor Relations', url: 'https://www.vtech.com/en/investor-relations' },
+  { label: '2026 Annual Report PDF', url: 'https://www.vtech.com/en/investor-relations/financial-information/annual-report' },
+  { label: 'HKEXnews', url: 'https://www.hkexnews.hk/index.htm' },
 ];
 
 let uid = 100;
@@ -61,9 +61,9 @@ export default function PdfViewer() {
     (async () => {
       try {
         const response = await fetch(REPORT_QUERIES_URL, { signal: controller.signal });
-        if (!response.ok) throw new Error(`高亮数据加载失败 (${response.status})`);
+        if (!response.ok) throw new Error(`Unable to load highlights (${response.status})`);
         const data = await response.json();
-        if (!Array.isArray(data.queries)) throw new Error('高亮数据缺少 queries 数组');
+        if (!Array.isArray(data.queries)) throw new Error('Highlight data is missing the queries array');
         setHighlights(highlightsFromQueries(data.queries));
       } catch (err) {
         if (err.name !== 'AbortError') setLoadError(String(err.message || err));
@@ -161,7 +161,7 @@ export default function PdfViewer() {
       highlightsRef.current.find((h) => h.content === rawText) ||
       null;
     const content = kind === 'area'
-      ? matched?.content || matched?.comment || '区域高亮'
+      ? matched?.content || matched?.comment || 'Area highlight'
       : rawText;
     const comment = matched?.comment || el.getAttribute('data-comment') || null;
     const hlId = id || (matched && matched.id) || null;
@@ -216,7 +216,7 @@ export default function PdfViewer() {
     return () => window.removeEventListener('resize', onResize);
   }, [closeBubble]);
 
-  // —— 编辑高亮：批注文字 + 底部链接 ——
+  // —— Edit highlight：批注文字 + 底部链接 ——
   const startEdit = useCallback(() => {
     if (!active) return;
     const rec =
@@ -288,8 +288,8 @@ export default function PdfViewer() {
         renderScale: 2,
       });
     } catch (err) {
-      console.error('导出失败:', err);
-      alert('导出失败，请查看控制台错误。');
+      console.error('Export failed:', err);
+      alert('Export failed. Check the browser console for details.');
     } finally {
       setExporting(false);
     }
@@ -326,21 +326,21 @@ export default function PdfViewer() {
         <div className="toolbar-left">
           <span className="brand-dot" />
           <div>
-            <div className="brand-title">溯信 · PDF 报告阅读器</div>
+            <div className="brand-title">SourceTrust · PDF Report Reader</div>
             <div className="doc-name">{DOC_NAME}</div>
           </div>
         </div>
 
         <div className="toolbar-right">
-          {/* 高亮颜色 */}
-          <div className="color-group" title="高亮颜色">
+          {/* Highlight color */}
+          <div className="color-group" title="Highlight color">
             {PALETTE.map((c) => (
               <button
                 key={c}
                 className={`swatch ${color === c ? 'active' : ''}`}
                 style={{ background: c }}
                 onClick={() => setColor(c)}
-                aria-label={`颜色 ${c}`}
+                aria-label={`Color ${c}`}
               />
             ))}
           </div>
@@ -351,36 +351,36 @@ export default function PdfViewer() {
           <button
             className={`tool-btn ${areaMode ? 'active' : ''}`}
             onClick={() => setAreaMode((v) => !v)}
-            title="开启后拖拽绘制区域高亮（适合图表/扫描页）"
+            title="Drag to highlight a chart or scanned area"
           >
-            {areaMode ? '区域高亮开' : '区域高亮关'}
+            {areaMode ? 'Area highlight: on' : 'Area highlight: off'}
           </button>
 
           <span className="divider" />
 
           {/* 缩放 */}
           <div className="zoom-group">
-            <button className="tool-btn" onClick={zoomOut} title="缩小">−</button>
+            <button className="tool-btn" onClick={zoomOut} title="Zoom out">−</button>
             <span className="zoom-label">{Math.round(scale * 100)}%</span>
-            <button className="tool-btn" onClick={zoomIn} title="放大">＋</button>
+            <button className="tool-btn" onClick={zoomIn} title="Zoom in">＋</button>
           </div>
 
           <span className="divider" />
 
           {/* 翻页 */}
           <div className="page-group">
-            <button className="tool-btn" onClick={goPrev} disabled={pageNumber <= 1} title="上一页">‹</button>
+            <button className="tool-btn" onClick={goPrev} disabled={pageNumber <= 1} title="Previous page">‹</button>
             <span className="zoom-label">{numPages ? `${pageNumber} / ${numPages}` : '—'}</span>
-            <button className="tool-btn" onClick={goNext} disabled={pageNumber >= numPages} title="下一页">›</button>
+            <button className="tool-btn" onClick={goNext} disabled={pageNumber >= numPages} title="Next page">›</button>
           </div>
 
           <span className="divider" />
 
-          <button className="tool-btn" onClick={clearHighlights} title="清空全部高亮">
-            清空高亮
+          <button className="tool-btn" onClick={clearHighlights} title="Clear all highlights">
+            Clear highlights
           </button>
-          <button className="tool-btn primary" onClick={exportPdf} disabled={exporting} title="把高亮烧录进 PDF 并下载">
-            {exporting ? '导出中…' : '导出带高亮 PDF'}
+          <button className="tool-btn primary" onClick={exportPdf} disabled={exporting} title="Download the PDF with highlights">
+            {exporting ? 'Exporting…' : 'Export highlighted PDF'}
           </button>
         </div>
       </header>
@@ -400,28 +400,28 @@ export default function PdfViewer() {
             onHighlightAdd={handleHighlightAdd}
             pageProps={{ scale }}
             onLoadError={(e) => setLoadError(String((e && e.message) || e))}
-            loading={<div className="loading">正在解析报告…</div>}
+            loading={<div className="loading">Loading report…</div>}
           />
           {loadError && (
-            <div className="load-error">加载失败：{loadError}</div>
+            <div className="load-error">Unable to load: {loadError}</div>
           )}
-          <div className="page-caption">点击高亮文字/区域，查看证据气泡；拖动划选文字可添加新高亮。</div>
+          <div className="page-caption">Click a highlight to view evidence. Select text or an area to add a highlight.</div>
         </div>
 
-        {/* 点击高亮后弹出的证据气泡：正文在上，链接在底部；可点“编辑”修改文字并插入链接 */}
+        {/* 点击高亮后弹出的Evidence：正文在上，链接在底部；可点“编辑”修改文字并插入链接 */}
         {active && (
           <div className={`evidence-bubble ${bubbleStyle.className || ''}`} style={bubbleStyle}>
             <div className="bubble-head">
               <span className="bubble-pin" />
-              {editing && editing.id === active.id ? '编辑高亮' : '证据气泡'}
+              {editing && editing.id === active.id ? 'Edit highlight' : 'Evidence'}
               <button
                 className="bubble-edit-btn"
                 onClick={startEdit}
-                title="编辑批注文字与链接"
+                title="Edit comment and links"
               >
-                编辑
+                Edit
               </button>
-              <button className="bubble-close" onClick={closeBubble} aria-label="关闭">✕</button>
+              <button className="bubble-close" onClick={closeBubble} aria-label="Close">✕</button>
             </div>
 
             {editing && editing.id === active.id && draft ? (
@@ -430,16 +430,16 @@ export default function PdfViewer() {
                   className="edit-text"
                   value={draft.comment}
                   onChange={(e) => setDraftComment(e.target.value)}
-                  placeholder="批注文字（气泡中展示）…"
+                  placeholder="Comment shown with this highlight…"
                   rows={3}
                 />
-                <div className="edit-links-title">底部链接</div>
+                <div className="edit-links-title">Source links</div>
                 {draft.links.map((l, i) => (
                   <div className="edit-link-row" key={i}>
                     <input
                       className="edit-link-label"
                       value={l.label}
-                      placeholder="链接名"
+                      placeholder="Link label"
                       onChange={(e) => setDraftLink(i, 'label', e.target.value)}
                     />
                     <input
@@ -448,13 +448,13 @@ export default function PdfViewer() {
                       placeholder="https://…"
                       onChange={(e) => setDraftLink(i, 'url', e.target.value)}
                     />
-                    <button className="edit-link-del" onClick={() => removeDraftLink(i)} aria-label="删除链接">✕</button>
+                    <button className="edit-link-del" onClick={() => removeDraftLink(i)} aria-label="Delete link">✕</button>
                   </div>
                 ))}
-                <button className="edit-link-add" onClick={addDraftLink}>＋ 添加链接</button>
+                <button className="edit-link-add" onClick={addDraftLink}>+ Add link</button>
                 <div className="edit-actions">
-                  <button className="tool-btn" onClick={cancelEdit}>取消</button>
-                  <button className="tool-btn primary" onClick={saveEdit}>保存</button>
+                  <button className="tool-btn" onClick={cancelEdit}>Cancel</button>
+                  <button className="tool-btn primary" onClick={saveEdit}>Save</button>
                 </div>
               </div>
             ) : (
@@ -468,7 +468,7 @@ export default function PdfViewer() {
                     </a>
                   ))}
                   {(!active.links || active.links.length === 0) && (
-                    <span className="bubble-links-empty">暂无链接 · 点“编辑”插入</span>
+                    <span className="bubble-links-empty">No links. Select Edit to add one.</span>
                   )}
                 </div>
               </>
@@ -479,7 +479,7 @@ export default function PdfViewer() {
 
       {/* 底部链接栏 */}
       <footer className="links-bar">
-        <span className="links-title">来源链接</span>
+        <span className="links-title">Source links</span>
         <div className="links-list">
           {(active ? active.links || [] : DEFAULT_LINKS).map((l) => (
             <a key={l.url} href={l.url} target="_blank" rel="noreferrer">
@@ -490,9 +490,9 @@ export default function PdfViewer() {
         <span className="links-hint">
           {active
             ? active.links && active.links.length
-              ? `当前高亮：${active.content.slice(0, 22)}…`
-              : '当前高亮暂无链接，点气泡内“编辑”插入'
-            : '点击任意高亮，此处将展示对应来源链接'}
+              ? `Selected highlight: ${active.content.slice(0, 22)}…`
+              : 'No links for this highlight. Select Edit to add one.'
+            : 'Select a highlight to view its source links'}
         </span>
       </footer>
     </div>

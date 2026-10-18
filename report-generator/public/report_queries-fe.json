@@ -7,7 +7,7 @@
       "expected_source": "03031.pdf",
       "query": "global leader in electronic learning products",
       "report_section": "4",
-      "report_desc": "公司定位：VTech 是全球电子学习产品领导者（覆盖婴幼儿至学龄前），也是全球最大的家用电话供应商。",
+      "report_desc": "VTech describes itself as a global leader in electronic learning products for infancy through preschool, and a leading supplier of residential phones.",
       "expected_terms": [
         "global leader in electronic learning products"
       ],
@@ -15,11 +15,11 @@
       "color": "#ffeb3b",
       "links": [
         {
-          "label": "VTech 投资者关系",
+          "label": "VTech Investor Relations",
           "url": "https://www.vtech.com/en/investor-relations"
         },
         {
-          "label": "港交所披露易",
+          "label": "HKEXnews",
           "url": "https://www.hkexnews.hk/index.htm"
         }
       ]
@@ -29,7 +29,7 @@
       "expected_source": "03031.pdf",
       "query": "decreased by 6.9% to US$2,027.5 million",
       "report_section": "7",
-      "report_desc": "2026 财年集团营收 20.275 亿美元，同比下降 6.9%，主因美国关税政策变化与消费者信心低迷。",
+      "report_desc": "FY2026 revenue decreased by 6.9% to US$2,027.5 million, affected by changes in US tariffs and weaker consumer sentiment.",
       "expected_terms": [
         "decreased by 6.9% to US$2,027.5 million"
       ],
@@ -37,15 +37,15 @@
       "color": "#a7f3d0",
       "links": [
         {
-          "label": "2026 年报 PDF",
+          "label": "2026 Annual Report PDF",
           "url": "https://www.vtech.com/en/investor-relations/financial-information/annual-report"
         },
         {
-          "label": "00303 股价页",
+          "label": "00303 Share Price",
           "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=303&sc_lang=en"
         },
         {
-          "label": "港交所披露易",
+          "label": "HKEXnews",
           "url": "https://www.hkexnews.hk/index.htm"
         }
       ]
@@ -55,7 +55,7 @@
       "expected_source": "03031.pdf",
       "query": "decreased by 14.5% to US$134.1 million",
       "report_section": "7",
-      "report_desc": "归母净利润 1.341 亿美元，同比下降 14.5%，主因营收下滑、费用率上升及有效税率提高。",
+      "report_desc": "FY2026 profit attributable to shareholders decreased by 14.5% to US$134.1 million.",
       "expected_terms": [
         "decreased by 14.5% to US$134.1 million"
       ],
@@ -63,11 +63,11 @@
       "color": "#bfdbfe",
       "links": [
         {
-          "label": "2026 年报 PDF",
+          "label": "2026 Annual Report PDF",
           "url": "https://www.vtech.com/en/investor-relations/financial-information/annual-report"
         },
         {
-          "label": "港交所披露易",
+          "label": "HKEXnews",
           "url": "https://www.hkexnews.hk/index.htm"
         }
       ]
@@ -77,7 +77,7 @@
       "expected_source": "03031.pdf",
       "query": "decreased by 14.7% to US52.9 cents",
       "report_section": "7",
-      "report_desc": "基本每股收益 52.9 美分，同比下降 14.7%；末期股息每股 36.0 美分，全年派息率 100%。",
+      "report_desc": "Basic earnings per share decreased by 14.7% to US52.9 cents.",
       "expected_terms": [
         "decreased by 14.7% to US52.9 cents"
       ],
@@ -85,11 +85,11 @@
       "color": "#fecaca",
       "links": [
         {
-          "label": "00303 股价页",
+          "label": "00303 Share Price",
           "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=303&sc_lang=en"
         },
         {
-          "label": "2026 年报 PDF",
+          "label": "2026 Annual Report PDF",
           "url": "https://www.vtech.com/en/investor-relations/financial-information/annual-report"
         }
       ]
@@ -99,7 +99,7 @@
       "expected_source": "03031.pdf",
       "query": "maintained its global leadership in electronic learning",
       "report_section": "8",
-      "report_desc": "ELP 业务保持全球电子学习玩具领导地位，LeapMove™ 运动学习系统等新品带动销售。",
+      "report_desc": "VTech maintained its global leadership in electronic learning products.",
       "expected_terms": [
         "maintained its global leadership in electronic learning"
       ],
@@ -107,11 +107,11 @@
       "color": "#fbcfe8",
       "links": [
         {
-          "label": "VTech 投资者关系",
+          "label": "VTech Investor Relations",
           "url": "https://www.vtech.com/en/investor-relations"
         },
         {
-          "label": "2026 年报 PDF",
+          "label": "2026 Annual Report PDF",
           "url": "https://www.vtech.com/en/investor-relations/financial-information/annual-report"
         }
       ]
@@ -121,7 +121,7 @@
       "expected_source": "03031.pdf",
       "query": "VTech remained the number one EMS/ODM provider in Hong Kong",
       "report_section": "9",
-      "report_desc": "合约制造服务（CMS）：VTech 仍是香港第一大 EMS/ODM 供应商，并跻身全球前 50（2025 年）。",
+      "report_desc": "VTech remained the number one EMS/ODM provider in Hong Kong.",
       "expected_terms": [
         "VTech remained the number one EMS/ODM provider in Hong Kong"
       ],
@@ -129,11 +129,11 @@
       "color": "#a7f3d0",
       "links": [
         {
-          "label": "VTech 投资者关系",
+          "label": "VTech Investor Relations",
           "url": "https://www.vtech.com/en/investor-relations"
         },
         {
-          "label": "2026 年报 PDF",
+          "label": "2026 Annual Report PDF",
           "url": "https://www.vtech.com/en/investor-relations/financial-information/annual-report"
         }
       ]
@@ -143,7 +143,7 @@
       "expected_source": "03031.pdf",
       "query": "This year marks a major milestone: VTech’s 50th anniversary",
       "report_section": "10",
-      "report_desc": "50 周年里程碑：VTech 1976 年创立于香港，如今产品销往全球 100 多个国家和地区。",
+      "report_desc": "The report marks VTech’s 50th anniversary.",
       "expected_terms": [
         "This year marks a major milestone: VTech’s 50th anniversary"
       ],
@@ -151,11 +151,11 @@
       "color": "#ffeb3b",
       "links": [
         {
-          "label": "VTech 50 周年",
+          "label": "VTech 50th Anniversary",
           "url": "https://www.vtech.com/en/50-years-of-learning"
         },
         {
-          "label": "港交所披露易",
+          "label": "HKEXnews",
           "url": "https://www.hkexnews.hk/index.htm"
         }
       ]

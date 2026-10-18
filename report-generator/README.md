@@ -1,79 +1,88 @@
-# 溯信 · PDF 报告阅读器（模板）
+# 溯信 · 第五步报告核验网页
 
-在 CRA（React 19）前端工程中，基于 **`react-pdf` + `pdfjs-dist` + `react-pdf-highlight-viewer`**
-（npm 上流行度高、维护活跃、评价好的 PDF 渲染/标注方案）实现的 PDF 阅读模板：
+页面以 `d94ae29e21c3b0e7d7e14aecd6411a0a4d81e6e8` 的前端设计为基础，复用白色工具栏、居中报告页、点击高亮后的证据气泡和底部来源链接栏。UI 使用英文。页面读取第二步的声明位置和第四步的最终结果，保留模拟信贷报告的 26 段正文及 5 张表格，点击声明后展示状态、复核解释、核验问题和证据。当前数据为 46 条声明、55 个核验问题，来源为 DOCX、PDF 和 Excel。
 
-- 加载原始 PDF 并渲染为可交互页面
-- 拖动划选文字 → 添加文字高亮；开启「区域高亮」后可拖拽框选图表/扫描页
-- **点击高亮 → 弹出证据气泡**：气泡内展示被高亮原文 + 批注文字，**气泡底部展示来源链接**
-- **气泡内「编辑」**：修改批注文字，插入/删除/编辑链接（label + url），保存后气泡与底部链接栏实时同步
-- 顶部工具栏：高亮配色、缩放、翻页、清空高亮
-- 「导出带高亮 PDF」：把高亮以原生标注烧录进 PDF 并下载
-- 底部常驻来源链接栏
+## 启动
 
-## 快速开始
+在仓库根目录先导出网页数据：
 
-```bash
+```powershell
+conda run --no-capture-output -n FTEC5660_ICBC python scripts/export_verification_web.py data/results/reviewed_query_manifest.json data/results/verification_pipeline_llm_20261018.json --translations data/results/verification_translations.en.json
+cd report-generator
 npm install
-npm start          # http://localhost:3002（端口见 package.json 的 start 脚本）
-npm run build      # 产物输出到 build/
+npm start
 ```
 
-## 模板使用说明（三个地方可改）
+打开 `http://localhost:3002`。`npm start` 和 `npm run build` 会先同步网页 JSON 与原始材料；启动脚本支持 Windows。可以通过环境变量 `PORT` 更换端口。
 
-### 1. 更换 PDF
+更新第四步结果后，先运行 `python scripts/translate_verification_web.py --input data/results/verification_web.json` 补齐新增中文解释的英文翻译，再使用 `--translations` 重新导出并启动或构建网页。翻译脚本按批次调用 DeepSeek，缓存已完成翻译；导出脚本本身不调用模型。新一轮结果需先不带 `--translations` 导出一次，供翻译脚本读取。原始核验结果保留原文，网页数据只替换解释文字。
 
-把目标 PDF 放入 `public/`，然后在 `src/PdfViewer.jsx` 顶部修改：
-
-```js
-const PDF_URL = `${process.env.PUBLIC_URL || ''}/你的文件.pdf`;
-const DOC_NAME = '文档标题（备注）';
+```powershell
+npm test -- --watchAll=false --runInBand
+npm run build
 ```
 
-> `public/` 下的文件由静态服务器直接提供；本地原始 PDF 复制进 `public/` 即可被前端加载。
-> 文字高亮依赖 PDF 文字层（文本型 PDF 正常；纯扫描件请用「区域高亮」）。
+生产构建输出到 `build/`。将整个目录交给静态服务器提供，包括 `sources/` 下的材料文件。
 
-### 2. 配置预置高亮（示例数据）
+## 阅读与核验
 
-`src/PdfViewer.jsx` 的 `SEED_HIGHLIGHTS` 数组，字段含义：
+- 点击正文的标记文字或段落下方的声明编号，打开证据气泡。相互重叠的声明各自保留编号。
+- 状态颜色对应六种 `status`。气泡显示最终结论及独立复核原因，随后展示每个核验问题的结论和引用。
+- 默认显示前 5 条已筛选证据。点击“Show more sources”展示剩余证据，点击问题下的证据编号会展开并定位该证据。
+- PDF 来源链接使用 `#page=N` 打开文件的对应页。Excel 卡片显示工作表、行号和已有的单元格信息，链接下载原件；浏览器不直接定位 Excel 单元格。
+- 工具栏及气泡中的箭头切换声明，同时定位正文。气泡位置随触发文字确定，窄屏限制气泡尺寸并在内部滚动；按 Escape、点击关闭或正文空白处关闭气泡。工具栏支持缩放和报告下载。
+- DOCX 表格按原文顺序显示。当前第二步仅抽取正文段落，表格单元格没有单独的声明状态。
+- “PDF annotations”保留原有 10 页年报示例、文字或区域高亮、证据气泡、批注编辑和带标注 PDF 导出。切换模式会保留当前选中的核验声明。
 
-| 字段 | 说明 |
+## 数据流与接口
+
+```text
+reviewed_query_manifest.json + verification_pipeline_llm_20261018.json + 原报告
+    → scripts/export_verification_web.py
+    → data/results/verification_web.json
+    → npm prestart / prebuild
+    → public/verification-report.json + public/sources/*
+    → VerificationReport.jsx
+```
+
+`verification_web.json` 使用 `schema_version: "1.0"`：
+
+| 字段 | 内容与连接方式 |
 | --- | --- |
-| `id` | 高亮唯一标识，用于关联气泡里的来源链接 |
-| `pageNumber` | 页码（从 1 开始） |
-| `content` | 需要高亮的原文（与 PDF 文本层逐字一致，大小写敏感；单词间距可自动容差） |
-| `color` | 高亮颜色（可选，默认取工具栏当前颜色） |
-| `comment` | 气泡里展示的批注文字 |
-| `links` | 气泡底部与页面底部链接栏展示的链接：`[{ label, url }]`（可选） |
+| `report` | 报告标题、文件名、下载链接 |
+| `paragraphs` | 原始 `paragraph`、正文及所属 `claim_ids` |
+| `blocks` | 段落与表格的原始顺序；表格保留二维 `rows` |
+| `display_language` | 英文展示数据标记 `en` |
+| `claims` | `claim_id`、原文、最终 `status`、`confidence`、`question_results`、`review`、缺口与冲突 |
+| `claims[].evidence` | 已筛选证据的顺序及该声明下的 `support_relation` |
+| `evidence` | 按 `evidence_id` 去重的原文、文件、`location`、`url` |
+| `sources` | 同步到网页的原始文件列表 |
 
-清空 `SEED_HIGHLIGHTS`（`[]`）即得到“无预置高亮”的空白模板，用户可自行划选添加。
+导出要求第四步标记 `complete: true`，且结果完整覆盖 manifest。重复声明、缺少问题、未知证据引用、正文位置不匹配或同一证据 ID 对应不同原文都会阻止导出。网页使用结果中已完成复核的 `status` 和 `question_results`，不在浏览器重新判断。
 
-### 3. 配置气泡底部的来源链接
+`confidence` 保留在数据中。页面通过状态、解释和证据呈现判断依据。完整检索候选和模型调用 trace 留在第四步产物中。英文翻译仅应用于 `claims` 的文字说明；状态、ID、证据正文和原始评估文件不变。
 
-每条高亮记录自带的 `links: [{ label, url }]` 数组决定其气泡底部与页面底部链接栏展示的链接；
-气泡内点「编辑」可随时修改批注文字、增删改链接并保存（保存仅作用于当前会话内存，刷新恢复初始配置）。
-未配置 `links` 的高亮使用 `DEFAULT_LINKS`；`links: []` 时气泡显示“暂无链接 · 点‘编辑’插入”。
+## 文件职责
 
-## 技术栈与版本
+| 文件 | 职责 |
+| --- | --- |
+| `../scripts/export_verification_web.py` | 校验连接关系，读取 DOCX 段落及表格，生成网页数据 |
+| `../data/results/verification_web.json` | 本轮可重建的网页数据样例 |
+| `../scripts/translate_verification_web.py` | 翻译中文解释，按批次缓存，保留 ID、数值和结论 |
+| `../data/results/verification_translations.en.json` | 本轮 127 条中文解释的英文翻译缓存 |
+| `scripts/sync-report-queries.cjs` | 将数据与三份来源材料复制到 `public/` |
+| `scripts/start.cjs` | 设置端口与浏览器选项，启动 CRA |
+| `src/App.js` | 核验页面与 PDF 模板之间切换，按需加载 PDF 模块 |
+| `src/VerificationReport.jsx` | 报告正文、重叠声明、气泡定位、问题判断、证据与复核详情 |
+| `src/VerificationReport.css` | 对原版样式的扩展：状态颜色、报告表格、可滚动气泡和窄屏适配 |
+| `src/App.test.js` | 验证状态呈现、证据数量、来源链接、切换和错误重试 |
+| `../tests/test_verification_web_export.py` | 验证导出连接关系、证据去重和 DOCX 表格顺序 |
+| `src/PdfViewer.jsx` / `src/App.css` | 沿用 d94ae29 的 PDF 标注模板及样式；UI 文案改为英文 |
 
-| 包 | 作用 | 版本 |
-| --- | --- | --- |
-| `react-pdf` | React 组件化渲染 PDF（基于 pdf.js） | ^10.5.0 |
-| `pdfjs-dist` | PDF 解析与文本层（高亮匹配依赖文本层） | 5.4.296 |
-| `react-pdf-highlight-viewer` | 高亮渲染、划选交互、带标注 PDF 导出 | ^1.3.1 |
+`public/verification-report.json` 与 `public/sources/` 为同步产物，通过 `.gitignore` 排除。原始材料仍保存在仓库 `data/`。
 
-> `pdf.worker.min.mjs` 已复制到 `public/`，与 `pdfjs-dist` 版本配套；`PdfViewer.jsx` 中
-> `pdfjs.GlobalWorkerOptions.workerSrc` 指向该本地文件（避免依赖 unpkg CDN）。
+## 调整 PDF 标注模板
 
-## 目录
+在 `src/PdfViewer.jsx` 修改 `PDF_URL` 和 `DOC_NAME`。预置高亮使用现有 `public/report_queries-fe.json`。每条高亮可保存原文、页码、批注及 `links: [{label, url}]`。手动编辑仅保留在当前页面会话，刷新后恢复初始配置。
 
-```
-public/
-  pdf.worker.min.mjs     # PDF.js worker（版本与 pdfjs-dist 配套）
-  03031-1-10.pdf         # 示例原始报告（VTech 年报 2026 / 00303.HK，10 页）
-src/
-  PdfViewer.jsx          # 模板主组件：加载 PDF + 高亮 + 气泡 + 编辑/链接
-  App.css                # 布局、证据气泡与编辑表单样式
-docs-preview-evidence-bubble.png  # 交付预览：气泡视图
-docs-preview-edit-form.png        # 交付预览：编辑表单
-```
+PDF 模板使用 `react-pdf`、`pdfjs-dist`、`react-pdf-highlight-viewer`。`public/pdf.worker.min.mjs` 与当前 `pdfjs-dist` 版本配套。

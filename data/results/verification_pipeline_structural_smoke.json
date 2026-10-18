@@ -1,0 +1,284 @@
+{
+  "manifest": "data\\results\\reviewed_query_manifest.json",
+  "evidence_count": 321,
+  "part_count": 1,
+  "results": [
+    {
+      "claim_id": "part_002",
+      "status": "insufficient_evidence",
+      "confidence": 0.55,
+      "question_results": [
+        {
+          "question_id": "query_002_q1",
+          "status": "insufficient_evidence",
+          "evidence_ids": [
+            "03031-p15",
+            "03031-p26",
+            "03031-p161",
+            "0303_financials-Balance Sheet-r8",
+            "03031-p14",
+            "03031-p28",
+            "03031-p54",
+            "03031-p16",
+            "0303_financials-Cash Flow-r31",
+            "03031-p38"
+          ],
+          "reason": "derived from selected evidence relations"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "03031-p15",
+          "content": "Analysis of Cash Flow from Operations\n2026\nUS$ million\n2025\nUS$ million\nChange\nUS$ million\nOperating profit 171.0 188.7 (17.7)\nDepreciation and amortisation 54.9 55.2 (0.3)\nEBITDA 225.9 243.9 (18.0)\nFair value loss / (gain) on investment 0.2 (0.9) 1.1\nShare-based payment expenses: Share Award Scheme 3.8 3.7 0.1\nShare-based payment expenses: Share Option Scheme 0.3 0.4 (0.1)\nImpairment of interest in an associate 2.1 – 2.1\nWorking capital change (79.4) 8.4 (87.8)\nCash generated from operations 152.9 255.5 (102.6)\nThe Group’s cash generated from operations for the year ended 31 March 2026 was US$152.9 million, a decrease of US$102.6 \nmillion or 40.2% as compared to US$255.5 million in the previous financial year. The decrease was mainly attributable to the \nlower working capital inflow and reduction in EBITDA compared with the previous financial year.\nWorking Capital Change\nBalance \nas at \n31 March 2025\nUS$ million\nHedging\nand others\nUS$ million\nWorking capital\nchange per\ncash flow\nUS$ million\nBalance\nas at \n31 March 2026\nUS$ million\nStocks 360.8 – 42.1 402.9\nTrade debtors 267.8 – (10.1) 257.7\nOther debtors, deposits and prepayments 63.4 1.3 29.4 94.1\nTrade creditors (251.8) – 21.1 (230.7)\nOther creditors and accruals (234.3) 0.2 (2.0) (236.1)\nProvisions for defective goods returns and  \n other liabilities (27.1) – (1.2) (28.3)\nLong service payment liabilities (0.6) (0.1) (0.1) (0.8)\nNet assets on defined benefit scheme 6.2 1.0 0.2 7.4\nTotal working capital 184.4 2.4 79.4 266.2\nStocks as of 31 March 2026 were US$402.9 million, increased from US$360.8 million as of 31 March 2025. The turnover days \nalso increased from 106 days to 128 days. The higher stock level was mainly attributable to the early production of the Group’s \nproducts to cater for the increased demand in the first half of the financial year 2027, as well as the inclusion of the US tariffs in \nthe inventory of finished goods as at 31 March 2026.\nAs at 31 March\nAll figures are in US$ million unless stated otherwise 2026 2025\nStocks 402.9 360.8\nAverage stocks as a percentage of Group revenue 18.8% 16.3%\nTurnover days  128 days  106 days\n13VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 15
+          },
+          "score": 0.840662,
+          "dense_score": 0.754865,
+          "sparse_score": 1.0,
+          "rank": 1,
+          "query_type": "supporting",
+          "query_types": [
+            "supporting",
+            "refuting",
+            "gap"
+          ],
+          "question_ids": [
+            "query_002_q1"
+          ],
+          "support_relation": "relevant_but_insufficient"
+        },
+        {
+          "evidence_id": "03031-p26",
+          "content": "Celebrating 50 Years\n1989\nEntered the preschool market \nwith two very successful \nproducts, Small Talk and Little \nSmart Driver.\n1990\nPrivatised “Video Technology \nInternational (Holdings) \nLimited” in October.\nExpanded distribution of our \nLaser PCs to the US.\nThe 1990s represented an era of global expansion achieved through technological innovation and forward \nthinking. In 1991, VTech revolutionised the home phone market by introducing the world’s first fully digital \n900MHz cordless phone in the US. By using a custom ASIC (Application Specific Integrated Circuit) to make the \nnew frequency band viable, the phone delivered unprecedented range and performance advantages over  \nlow-frequency alternatives. \nMeanwhile, our electronic learning aids dominated best-seller lists, achieving market leadership in both North \nAmerica and Europe. To support our rapid growth, we expanded our manufacturing footprint with a second \nfacility in China in 1997. \nCulminating in 2000, the era of growth was marked by the acquisition of Lucent Technologies’ consumer phone \nbusiness. Securing the right to use the AT&T brand in connection with the manufacture and sale of wireline \ntelephones and accessories, the transaction further strengthened \nVTech’s position in the US residential phone market. \nThe 1990s\nA Decade of Innovation and Global Expansion\n1991\nChanged our name to “VTech \nHoldings Limited” and listed on \nthe London Stock Exchange.\nIntroduced the world’s first \nfully digital 900MHz cordless \ntelephone in the US.\n1993\nEstablished an American Depositary Receipt \nprogramme.\nAcquired the Capsela brand of scientific and \nconstruction toys.\nEstablished VTech Communications Limited \nas a dedicated subsidiary to manage the \nrapid expansion of our CMS.\n1992\nRe-listed on the Hong Kong Stock \nExchange, establishing a dual primary \nlisting with London.\n24 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 26
+          },
+          "score": 0.792187,
+          "dense_score": 0.757649,
+          "sparse_score": 0.856328,
+          "rank": 2,
+          "query_type": "supporting",
+          "query_types": [
+            "supporting",
+            "refuting",
+            "gap"
+          ],
+          "question_ids": [
+            "query_002_q1"
+          ],
+          "support_relation": "relevant_but_insufficient"
+        },
+        {
+          "evidence_id": "03031-p161",
+          "content": "ᇞd\nʫᐵ (Ctrl+Alt+B)  \n> (Alt B) މ1.5mmf\nName of subsidiary\nParticulars of issued \nand paid up capital\nPercentage of \ninterest held \nby the Group Principal activity\nIncorporated / established and operating in the People’s Republic of China:\nVTech (Dongguan) Communications Limited** HK$111,200,000 *100 Manufacture of electronic products\nVTech (Dongguan) Electronics Industrial Co., Ltd.** HK$18,725,011 *100 Manufacture and sale of electronic \nproducts\nVTech (Dongguan) Electronics Limited** HK$64,800,000 *100 Manufacture of electronic products\nVTech (Dongguan) Plastic Products Co., Ltd.** HK$20,000,000 *100 Manufacture of plastic products\nVTech (Dongguan) Telecommunications Electronics \nLimited**\nRMB4,000,000 *100 Manufacture and sale of electronic \nproducts\nVTech (Dongguan) Telecommunications Limited** HK$52,500,000 *100 Manufacture of telecommunication \nproducts\nVTech (Qingyuan) Plastic & Electronics Co., Ltd** HK$293,000,000 *100 Manufacture of plastic products\nVTech Electronics Industrial (Shenzhen) Co., Ltd** HK$10,000,000 *100 Sale of telecommunication and \nelectronic products\nVTech Telecommunications (Shenzhen) Limited** HK$5,000,000 *100 Sale of telecommunication products\nIncorporated / established and operating in Poland:\nVTech Technologies (Poland) sp. z o.o. PLN5,000 *100 Development of telecommunication \nproducts\nIncorporated / established and operating in Singapore:\nVTech Communications Trading (Singapore) Pte. Ltd. SGD100 *100 Group procurement services\nIncorporated / established and operating in Spain:\nVTech Electronics Europe, S.L. EUR500,000 *100 Sale of electronic products\nIncorporated / established and operating in the United Kingdom:\nVTech Electronics Europe Plc GBP500,000 *100 Sale of electronic products\nIncorporated / established and operating in the United States:\nLeapFrog Enterprises, Inc. US$100 common stock *100 Development of electronic products\nVTech Communications, Inc. US$300,000 *100 Sale of telecommunication products\nVTech Electronics North America, L.L.C. US$22,212,997 *100 Sale of electronic products\n* Indirectly held by subsidiary companies\n** Wholly-owned foreign enterprise\n(b) Associate\nDetails of the Company’s interest in an associate (held indirectly via a subsidiary) as at 31 March 2026 are set out below:\nName of associate\nParticulars of issued \nand paid up capital\nPercentage of \ninterest held \nby the Group Principal activity\nIncorporated / established and operating in the United States:\nKuku Studios, Inc. US$3,000,008 *35.96 Production of animated content\n* Indirectly held by subsidiary company\n26 Company-level Statement of Financial Position (Continued)\n(a) Principal Subsidiaries (Continued)\n159VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 161
+          },
+          "score": 0.742118,
+          "dense_score": 0.81463,
+          "sparse_score": 0.607454,
+          "rank": 3,
+          "query_type": "supporting",
+          "query_types": [
+            "supporting",
+            "refuting",
+            "gap"
+          ],
+          "question_ids": [
+            "query_002_q1"
+          ],
+          "support_relation": "relevant_but_insufficient"
+        },
+        {
+          "evidence_id": "0303_financials-Balance Sheet-r8",
+          "content": "Unnamed: 0: Working Capital; FY2026 (2025.04.01-2026.03.31): 480600000.0; FY2025 (2024.04.01-2025.03.31): 487800000.0; FY2024 (2023.04.01-2024.03.31): 485800000.0; FY2023 (2022.04.01-2023.03.31): 491600000.0",
+          "source_file": "0303_financials.xlsx",
+          "source_type": "table",
+          "location": {
+            "sheet": "Balance Sheet",
+            "row": 8
+          },
+          "score": 0.738655,
+          "dense_score": 0.717903,
+          "sparse_score": 0.777192,
+          "rank": 4,
+          "query_type": "supporting",
+          "query_types": [
+            "supporting",
+            "refuting",
+            "gap"
+          ],
+          "question_ids": [
+            "query_002_q1"
+          ],
+          "support_relation": "relevant_but_insufficient"
+        },
+        {
+          "evidence_id": "03031-p14",
+          "content": "Basic Earnings Per Share \nin Last 5 Years\nUS cents\n24 2522 230\n40\n20\n60\n80\n59.1\n68.5 66.0\n26\n62.0\n52.9\nDeposits and Cash in Last 5 Years\n(As at 31 March)\nUS$ million\n2522 23 240\n100\n200\n300\n400\n195.8 198.5\n322.1\n26\n335.6\n264.0\nDividend Per Share in Last 5 Years\nUS cents\n0\n40\n20\n60\n80\n68.0\n59.0\n65.0\n24 2522 23\n61.0\n53.0\n26\nProfit Attributable to Shareholders and  \nEarnings Per Share\nProfit attributable to shareholders of the Company for the \nyear ended 31 March 2026 was US$134.1 million, a decrease \nof US$22.7 million or 14.5% as compared to the last financial \nyear. Net profit margin also decreased from 7.2% to 6.6%. The \nlower net profit and net profit margin was mainly attributable \nto the lower operating profit and operating profit margin, as \nwell as the higher Group effective tax rate arising from the \nimplementation of BEPS 2.0 with minimum level of tax rate at \n15% in each of the jurisdictions where the Group operates.\nBasic earnings per share for the year ended 31 March 2026 \nwere US52.9 cents as compared to US62.0 cents in the \nprevious financial year.\nDividends\nDuring the financial year 2026, the Group declared and \npaid an interim dividend of US17.0 cents per share, which \naggregated to US$43.0 million. The directors of the Company \n(the “Directors”) have proposed a final dividend of US36.0 \ncents per share, which is estimated to be US$91.3 million.\nLiquidity and Financial Resources\nShareholders’ funds as at 31 March 2026 were US$647.3 \nmillion, a increase of 0.5% from US$644.4 million in the last \nfinancial year. Shareholders’ funds per share as at 31 March \n2026 remained at US$2.55.\nThe Group had no borrowings as at 31 March 2026 and \n31 March 2025.\nThe Group’s financial position remained strong and was \ndebt-free. As at 31 March 2026, the Group had deposits and \ncash of US$264.0 million, a decrease of 21.3% as compared to \nUS$335.6 million as of 31 March 2025. The Group’s deposits \nand cash are predominately denominated in US dollars. The \ndecrease in net cash balance was mainly due to the decrease \nin net cash generated from operating activities compared \nwith the last financial year. These offset the higher opening \ncash balance and lower dividend payment compared with \nthe last financial year, as well as the favourable foreign \ncurrency exchange movements on the Group’s net assets \narising from the appreciation of foreign currencies against \nUnited States Dollar during the period. The Group has \nadequate liquidity to meet its current and future working \ncapital requirements.\n12 VTech Holdings Limited Annual Report 2026\nManagement Discussion and Analysis – Financial Review",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 14
+          },
+          "score": 0.73188,
+          "dense_score": 0.726924,
+          "sparse_score": 0.741085,
+          "rank": 5,
+          "query_type": "supporting",
+          "query_types": [
+            "supporting",
+            "refuting",
+            "gap"
+          ],
+          "question_ids": [
+            "query_002_q1"
+          ],
+          "support_relation": "relevant_but_insufficient"
+        },
+        {
+          "evidence_id": "03031-p28",
+          "content": "Celebrating 50 Years\n2001\nFollowing a successful \nrestructuring, we \nachieved a turnaround \nin profitability within \nmonths.\n2002\nLaunched a new corporate \nidentity as part of a strategic plan \nto strengthen our marketing.\nIntroduced the world’s first 5.8GHz \ncordless phone in the US.\n2003\nLaunched the world’s \nmost advanced 5.8GHz \ncordless phone handset \nwith full colour  \nLCD display.\n2004\nLaunched the V.Smile TV Learning \nSystem, one of the most successful \nELPs in our history, \nwhich subsequently \nexpanded into \na highly popular \nfamily of learning \nconsoles.\n2005\nOpened our third manufacturing \nfacilities in China, in Qingyuan city, \nGuangdong province.\n2006\nBusinessWeek \nnamed VTech in \nthe InfoTech 100.\nThe turn of the millennium marked an era of growth, operational excellence and market leadership for VTech. \nWe continued our commitment to innovation by launching the world’s first 5.8GHz cordless phone in 2002. \nIn the ELPs business, we achieved historic success with the launch of the V.Smile TV Learning System in 2004, \nfollowed in 2011 by our first educational tablet, InnoTab. \nTo meet soaring demand, a third manufacturing facility was opened in China in 2005. VTech also branched out \ninto commercial phones designed for small to medium-sized enterprises in 2009. To boost productivity further, \nthe Group turned increasingly to automation, process improvement and product optimisation, combining \ncommercial machinery with custom-designed, in-house solutions. \nThe Group’s success earned international acclaim, with BusinessWeek repeatedly naming VTech to its “InfoTech \n100” list, ranking it first among all Hong Kong companies in 2009. By 2010, we had become the world’s largest \nmanufacturer of cordless telephones, with a well-recognised reputation for quality and performance.\nThe New Millennium\nAn Era of Innovation and Market Leadership\n26 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 28
+          },
+          "score": 0.727192,
+          "dense_score": 0.752639,
+          "sparse_score": 0.679933,
+          "rank": 6,
+          "query_type": "supporting",
+          "query_types": [
+            "supporting",
+            "refuting",
+            "gap"
+          ],
+          "question_ids": [
+            "query_002_q1"
+          ],
+          "support_relation": "relevant_but_insufficient"
+        },
+        {
+          "evidence_id": "03031-p54",
+          "content": "Corporate Governance Report\nVTech Code: Compliance and More\nDuring FY2026, VTech had certain corporate governance practices exceeding the compliance requirements in the following \nareas:\nOur Board\n• Our Board comprises nine Directors, of which five are Independent Non-executive Directors, exceeding the requirements of \nthe Listing Rules that at least one-third of the Board (and not less than three Directors) shall be Independent Non-executive \nDirectors.\n• All members (instead of just majority of members) of the Audit Committee and the Remuneration Committee are Independent \nNon-executive Directors.\n• VTech conducts regular evaluation on the performance of the Board and its Committees. A summary of the evaluation results is \npresented to the Board for review and discussion, and presented to the respective Board Committees for follow-up.\nOur Disclosures\n• VTech announces its interim financial results within 1.5 months after the end of the six-month financial period, and its annual \nfinancial results within two months after the end of the financial year. It also publishes its Annual Report and Sustainability \nReport on its website and sends its Annual Report to the shareholders within three months after the end of the financial year. \nThe announcement and publication periods are shorter than the minimum requirements stipulated in the Listing Rules.\n• VTech’s Continuous Disclosure Policy has been established since 2013 and is published on its website. The policy guides the \nGroup in monitoring and disclosing potential inside information.\nOur Other Practices in Corporate Governance\n• In addition to the Directors, the Model Code adopted by VTech is extended to apply to specified employees including the senior \nmanagement of the Group. This includes the implementation of clearance and approval procedures, as well as the prohibition \nperiods for dealing in VTech securities. Senior management is required to declare that they have complied with the Model Code \nthroughout the relevant financial year twice a year.\n• At each of the AGMs held by the Company since 2017, VTech has sought the shareholders’ approval for a general mandate (the \n“Issue Mandate”) to be granted to the Directors to issue new shares of the Company of up to 10% of the issued share capital of \nthe Company, which was lower than the maximum limit of 20% as prescribed under the Listing Rules; and, if applicable, with a \ndiscount of not more than 10% to the “benchmarked price” (with reference to the Listing Rules), which was also lower than the \nmaximum limit of 20% discount for relevant transactions as prescribed under the Listing Rules.\n• Starting from the AGM held by the Company since 2018, VTech has not proposed to extend the relevant Issue Mandate granted \nto the Directors to allot, issue and deal with the additionally issued new shares (with a maximum of 10% of the issued share \ncapital of the Company) to be repurchased by the Company.\n52 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 54
+          },
+          "score": 0.720338,
+          "dense_score": 0.752921,
+          "sparse_score": 0.659826,
+          "rank": 7,
+          "query_type": "supporting",
+          "query_types": [
+            "supporting",
+            "refuting",
+            "gap"
+          ],
+          "question_ids": [
+            "query_002_q1"
+          ],
+          "support_relation": "relevant_but_insufficient"
+        },
+        {
+          "evidence_id": "03031-p16",
+          "content": "Trade debtors as of 31 March 2026 were US$257.7 million, decreased from US$267.8 million as of 31 March 2025. Debtor \nturnover days, however, increased from 56 days to 60 days. The lower trade debtor balance as at 31 March 2026 was mainly \ndue to the decrease in revenue in the fourth quarter of the financial year 2026 compared with the corresponding period of \nthe previous financial year. The overdue balances greater than 30 days accounted for 2.7% of the gross trade debtors as of \n31 March 2026.\nAs at 31 March\nAll figures are in US$ million unless stated otherwise 2026 2025\nTrade debtors 257.7 267.8\nAverage trade debtors as a percentage of Group revenue 13.0% 11.3%\nTurnover days 60 days 56 days\nOther debtors, deposits and prepayments as of 31 March 2026 were US$94.1 million, increased from US$63.4 million as of \n31 March 2025. It was mainly attributable to the purchase of tax reserve certificates amounts of US$14.6 million.\nTrade creditors as of 31 March 2026 were US$230.7 million, as compared to US$251.8 million as of 31 March 2025. Creditor \nturnover days decreased from 97 days to 90 days.\nAs at 31 March\nAll figures are in US$ million unless stated otherwise 2026 2025\nTrade creditors 230.7 251.8\nTurnover days 90 days 97 days\nOther creditors and accruals as of 31 March 2026 were \nUS$236.1 million, increased from US$234.3 million as of \n31 March 2025.\nProvisions for defective goods returns and other \nliabilities as of 31 March 2026 were US$28.3 million, as \ncompared to US$27.1 million as of 31 March 2025.\nNet assets on defined benefit retirement scheme as of \n31 March 2026 were US$7.4 million, as compared to US$6.2 \nmillion as of 31 March 2025.\nTreasury Policies\nThe Group’s treasury policies are designed to mitigate the \nimpact of fluctuations in foreign currency exchange rates \narising from the Group’s global operations. The Group \nprincipally uses forward foreign exchange contracts as \nappropriate to hedge the foreign exchange risks in the \nordinary course of business. It is the Group’s policy not to \nenter into derivative transactions for speculative purposes.\nCapital Expenditure\nFor the year ended 31 March 2026, the Group invested \nUS$31.3 million in the purchase of tangible assets including \nmachinery and equipment, leasehold improvements, office \nequipment, as well as the improvement of manufacturing \nworking environment.\nAll of these capital expenditures were financed from \ninternal resources.\nCapital Commitments and Contingencies\nCapital commitments in the financial year 2027 for ongoing \nbusiness operations are expected to be US$46.7 million.\nAll of these capital commitments will be financed from \ninternal resources.\nAs of the financial year end date, the Group had no material \ncontingencies.\n14 VTech Holdings Limited Annual Report 2026\nManagement Discussion and Analysis – Financial Review",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 16
+          },
+          "score": 0.720187,
+          "dense_score": 0.735119,
+          "sparse_score": 0.692455,
+          "rank": 8,
+          "query_type": "supporting",
+          "query_types": [
+            "supporting",
+            "refuting",
+            "gap"
+          ],
+          "question_ids": [
+            "query_002_q1"
+          ],
+          "support_relation": "relevant_but_insufficient"
+        },
+        {
+          "evidence_id": "0303_financials-Cash Flow-r31",
+          "content": "Unnamed: 0: Change In Working Capital; FY2026 (2025.04.01-2026.03.31): -79400000.0; FY2025 (2024.04.01-2025.03.31): 8400000.0; FY2024 (2023.04.01-2024.03.31): 117900000.0; FY2023 (2022.04.01-2023.03.31): 34500000.0",
+          "source_file": "0303_financials.xlsx",
+          "source_type": "table",
+          "location": {
+            "sheet": "Cash Flow",
+            "row": 31
+          },
+          "score": 0.719889,
+          "dense_score": 0.691388,
+          "sparse_score": 0.772819,
+          "rank": 9,
+          "query_type": "supporting",
+          "query_types": [
+            "supporting",
+            "refuting",
+            "gap"
+          ],
+          "question_ids": [
+            "query_002_q1"
+          ],
+          "support_relation": "relevant_but_insufficient"
+        },
+        {
+          "evidence_id": "03031-p38",
+          "content": "TELECOMMUNICATION \nPRODUCTS\nProducts and Services Overview\n36 VTech Holdings Limited Annual Report 202636 VTech Holdings Limited Annual Report 202636 VTech Holdings Limited Annual Report 2026",
+          "source_file": "03031.pdf",
+          "source_type": "pdf",
+          "location": {
+            "page": 38
+          },
+          "score": 0.716659,
+          "dense_score": 0.793837,
+          "sparse_score": 0.57333,
+          "rank": 10,
+          "query_type": "supporting",
+          "query_types": [
+            "supporting",
+            "refuting",
+            "gap"
+          ],
+          "question_ids": [
+            "query_002_q1"
+          ],
+          "support_relation": "relevant_but_insufficient"
+        }
+      ],
+      "missing_information": [],
+      "conflicts": [],
+      "review": {
+        "status": "insufficient_evidence",
+        "confidence": 0.55,
+        "required": false,
+        "reason": "deterministic fallback; independent reviewer not configured",
+        "disagreements": [],
+        "llm_errors": []
+      },
+      "trace": null
+    }
+  ],
+  "llm_enabled": false,
+  "candidate_policy": {
+    "internal_top_k_per_question": 20,
+    "selected_min": 5,
+    "selected_max": 10,
+    "display_top_k": 5
+  },
+  "trace_enabled": false
+}

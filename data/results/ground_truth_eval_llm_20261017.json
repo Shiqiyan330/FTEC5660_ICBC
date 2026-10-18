@@ -1,0 +1,1555 @@
+{
+  "ground_truth": "C:\\Users\\QiyanShi\\Desktop\\FTEC5660_ICBC\\data\\results\\ground_truth_draft.json",
+  "prediction": "C:\\Users\\QiyanShi\\Desktop\\FTEC5660_ICBC\\data\\results\\verification_pipeline_llm_20261017.json",
+  "prediction_llm_enabled": true,
+  "query_count": 55,
+  "part_count": 46,
+  "question_results_available": true,
+  "part_status_accuracy_proxy": 0.06521739130434782,
+  "part_status_exact": {
+    "correct": 3,
+    "total": 46
+  },
+  "confusion_matrix": [
+    {
+      "expected": "insufficient_evidence",
+      "predicted": "needs_review",
+      "count": 12
+    },
+    {
+      "expected": "needs_review",
+      "predicted": "needs_review",
+      "count": 2
+    },
+    {
+      "expected": "partially_supported",
+      "predicted": "needs_review",
+      "count": 5
+    },
+    {
+      "expected": "supported",
+      "predicted": "needs_review",
+      "count": 26
+    },
+    {
+      "expected": "supported",
+      "predicted": "supported",
+      "count": 1
+    }
+  ],
+  "evidence_coverage": {
+    "queries_with_expected_evidence": 34,
+    "queries_with_any_expected_id_hit": 32,
+    "query_any_hit_rate": 0.9411764705882353,
+    "expected_id_count": 92,
+    "hit_id_count": 84,
+    "micro_recall": 0.9130434782608695
+  },
+  "part_rows": [
+    {
+      "part_id": "part_002",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_004",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_005",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_006",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_007",
+      "expected_status": "partially_supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_008",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_009",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_010",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_012",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_013",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_014",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_015",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_018",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_019",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_020",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_021",
+      "expected_status": "partially_supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_022",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_024",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_025",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_026",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_027",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_028",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_029",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_030",
+      "expected_status": "partially_supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_031",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_033",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_034",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_035",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_036",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_037",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_038",
+      "expected_status": "partially_supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_040",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_041",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_042",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_043",
+      "expected_status": "needs_review",
+      "predicted_status": "needs_review",
+      "status_match": true
+    },
+    {
+      "part_id": "part_044",
+      "expected_status": "supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_046",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_047",
+      "expected_status": "partially_supported",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_048",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_049",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_050",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_052",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_053",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_054",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_055",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_056",
+      "expected_status": "needs_review",
+      "predicted_status": "needs_review",
+      "status_match": true
+    }
+  ],
+  "evidence_rows": [
+    {
+      "query_id": "query_004_q1",
+      "part_id": "part_004",
+      "expected_evidence_ids": [
+        "03031-p12"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_005_q2",
+      "part_id": "part_005",
+      "expected_evidence_ids": [
+        "03031-p12"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_006_q3",
+      "part_id": "part_006",
+      "expected_evidence_ids": [
+        "03031-p12"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_007_q4",
+      "part_id": "part_007",
+      "expected_evidence_ids": [
+        "03031-p12",
+        "03031-p142",
+        "03031-p15"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12",
+        "03031-p15"
+      ],
+      "recall": 0.6666666666666666
+    },
+    {
+      "query_id": "query_012_q1",
+      "part_id": "part_012",
+      "expected_evidence_ids": [
+        "03031-p23",
+        "03031-p24",
+        "03031-p4"
+      ],
+      "hit_evidence_ids": [
+        "03031-p23",
+        "03031-p24",
+        "03031-p4"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_013_q2",
+      "part_id": "part_013",
+      "expected_evidence_ids": [
+        "03031-p17",
+        "03031-p4",
+        "03031-p8"
+      ],
+      "hit_evidence_ids": [
+        "03031-p17",
+        "03031-p4",
+        "03031-p8"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_014_q3",
+      "part_id": "part_014",
+      "expected_evidence_ids": [
+        "03031-p132",
+        "03031-p27",
+        "03031-p4"
+      ],
+      "hit_evidence_ids": [
+        "03031-p132",
+        "03031-p27",
+        "03031-p4"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_015_q4",
+      "part_id": "part_015",
+      "expected_evidence_ids": [
+        "03031-p10",
+        "03031-p11",
+        "03031-p28"
+      ],
+      "hit_evidence_ids": [
+        "03031-p10",
+        "03031-p11",
+        "03031-p28"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_018_q1",
+      "part_id": "part_018",
+      "expected_evidence_ids": [
+        "03031-p12"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_019_q2",
+      "part_id": "part_019",
+      "expected_evidence_ids": [
+        "03031-p12",
+        "03031-p5"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12",
+        "03031-p5"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_020_q3",
+      "part_id": "part_020",
+      "expected_evidence_ids": [
+        "03031-p12",
+        "03031-p5"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12",
+        "03031-p5"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_021_q4",
+      "part_id": "part_021",
+      "expected_evidence_ids": [
+        "03031-p12",
+        "03031-p5",
+        "03031-p7"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12",
+        "03031-p5",
+        "03031-p7"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_022_q5",
+      "part_id": "part_022",
+      "expected_evidence_ids": [
+        "03031-p119",
+        "03031-p123",
+        "03031-p14"
+      ],
+      "hit_evidence_ids": [
+        "03031-p119",
+        "03031-p123",
+        "03031-p14"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_024_q1",
+      "part_id": "part_024",
+      "expected_evidence_ids": [
+        "03031-p119",
+        "03031-p164",
+        "0303_financials-Balance Sheet-r26",
+        "0303_financials-Balance Sheet-r58"
+      ],
+      "hit_evidence_ids": [
+        "03031-p119",
+        "03031-p164",
+        "0303_financials-Balance Sheet-r26",
+        "0303_financials-Balance Sheet-r58"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_025_q2",
+      "part_id": "part_025",
+      "expected_evidence_ids": [
+        "03031-p122",
+        "0303_financials-Balance Sheet-r70",
+        "0303_financials-Balance Sheet-r71"
+      ],
+      "hit_evidence_ids": [
+        "03031-p122",
+        "0303_financials-Balance Sheet-r70",
+        "0303_financials-Balance Sheet-r71"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_026_q3",
+      "part_id": "part_026",
+      "expected_evidence_ids": [
+        "03031-p14",
+        "03031-p152",
+        "03031-p159"
+      ],
+      "hit_evidence_ids": [
+        "03031-p14",
+        "03031-p152",
+        "03031-p159"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_027_q4",
+      "part_id": "part_027",
+      "expected_evidence_ids": [
+        "03031-p119",
+        "03031-p164"
+      ],
+      "hit_evidence_ids": [],
+      "recall": 0.0
+    },
+    {
+      "query_id": "query_028_q5",
+      "part_id": "part_028",
+      "expected_evidence_ids": [
+        "03031-p104",
+        "03031-p164",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "hit_evidence_ids": [
+        "03031-p104",
+        "03031-p164",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_029_q6",
+      "part_id": "part_029",
+      "expected_evidence_ids": [
+        "03031-p119",
+        "0303_financials-Balance Sheet-r19",
+        "0303_financials-Balance Sheet-r20"
+      ],
+      "hit_evidence_ids": [
+        "03031-p119",
+        "0303_financials-Balance Sheet-r19",
+        "0303_financials-Balance Sheet-r20"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_030_q7",
+      "part_id": "part_030",
+      "expected_evidence_ids": [
+        "03031-p144",
+        "0303_financials-Balance Sheet-r24",
+        "0303_financials-Balance Sheet-r28"
+      ],
+      "hit_evidence_ids": [
+        "03031-p144",
+        "0303_financials-Balance Sheet-r24",
+        "0303_financials-Balance Sheet-r28"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_031_q8",
+      "part_id": "part_031",
+      "expected_evidence_ids": [
+        "03031-p122",
+        "03031-p14",
+        "03031-p159"
+      ],
+      "hit_evidence_ids": [
+        "03031-p122",
+        "03031-p14",
+        "03031-p159"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_033_q1",
+      "part_id": "part_033",
+      "expected_evidence_ids": [
+        "03031-p142",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "hit_evidence_ids": [
+        "03031-p142"
+      ],
+      "recall": 0.5
+    },
+    {
+      "query_id": "query_034_q2",
+      "part_id": "part_034",
+      "expected_evidence_ids": [
+        "03031-p15",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "hit_evidence_ids": [
+        "03031-p15",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_035_q3",
+      "part_id": "part_035",
+      "expected_evidence_ids": [
+        "03031-p142",
+        "03031-p16",
+        "0303_financials-Balance Sheet-r65",
+        "0303_financials-Cash Flow-r34"
+      ],
+      "hit_evidence_ids": [
+        "03031-p142",
+        "03031-p16",
+        "0303_financials-Balance Sheet-r65",
+        "0303_financials-Cash Flow-r34"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_036_q4",
+      "part_id": "part_036",
+      "expected_evidence_ids": [
+        "03031-p16",
+        "0303_financials-Balance Sheet-r32"
+      ],
+      "hit_evidence_ids": [
+        "03031-p16",
+        "0303_financials-Balance Sheet-r32"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_037_q5",
+      "part_id": "part_037",
+      "expected_evidence_ids": [
+        "0303_financials-Cash Flow-r2",
+        "0303_financials-Cash Flow-r27"
+      ],
+      "hit_evidence_ids": [
+        "0303_financials-Cash Flow-r2",
+        "0303_financials-Cash Flow-r27"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_038_q6",
+      "part_id": "part_038",
+      "expected_evidence_ids": [
+        "03031-p128",
+        "03031-p156",
+        "0303_financials-Cash Flow-r20"
+      ],
+      "hit_evidence_ids": [
+        "03031-p128",
+        "03031-p156",
+        "0303_financials-Cash Flow-r20"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_040_q1",
+      "part_id": "part_040",
+      "expected_evidence_ids": [
+        "03031-p10",
+        "03031-p11",
+        "03031-p9"
+      ],
+      "hit_evidence_ids": [
+        "03031-p10",
+        "03031-p11",
+        "03031-p9"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_040_q2",
+      "part_id": "part_040",
+      "expected_evidence_ids": [
+        "03031-p80",
+        "03031-p86",
+        "03031-p87",
+        "03031-p89"
+      ],
+      "hit_evidence_ids": [
+        "03031-p80",
+        "03031-p86",
+        "03031-p89"
+      ],
+      "recall": 0.75
+    },
+    {
+      "query_id": "query_041_q1",
+      "part_id": "part_041",
+      "expected_evidence_ids": [
+        "03031-p15",
+        "03031-p16",
+        "03031-p90",
+        "03031-p91"
+      ],
+      "hit_evidence_ids": [
+        "03031-p15",
+        "03031-p16",
+        "03031-p90",
+        "03031-p91"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_042_q1",
+      "part_id": "part_042",
+      "expected_evidence_ids": [
+        "03031-p15",
+        "03031-p156",
+        "03031-p16",
+        "03031-p91"
+      ],
+      "hit_evidence_ids": [
+        "03031-p15",
+        "03031-p156",
+        "03031-p16",
+        "03031-p91"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_043_q1",
+      "part_id": "part_043",
+      "expected_evidence_ids": [
+        "03031-p156",
+        "0303_financials-Cash Flow-r2",
+        "0303_financials-Cash Flow-r27"
+      ],
+      "hit_evidence_ids": [
+        "03031-p156",
+        "0303_financials-Cash Flow-r2",
+        "0303_financials-Cash Flow-r27"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_047_q3",
+      "part_id": "part_047",
+      "expected_evidence_ids": [
+        "03031-p13",
+        "03031-p15",
+        "03031-p156"
+      ],
+      "hit_evidence_ids": [
+        "03031-p13",
+        "03031-p15",
+        "03031-p156"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_056_q2",
+      "part_id": "part_056",
+      "expected_evidence_ids": [
+        "03031-p119",
+        "03031-p12",
+        "03031-p14"
+      ],
+      "hit_evidence_ids": [],
+      "recall": 0.0
+    }
+  ],
+  "interpretation": "Question-level results are present; part-level status remains an aggregate metric.",
+  "code_commit": "2b2e3ef3599a4b23911adf088241b645c0e2c4fe",
+  "judge_model": "deepseek-chat",
+  "review_model": "deepseek-chat",
+  "ground_truth_status": "draft_for_user_review",
+  "query_status_stage": "judgement_before_independent_review; may include deterministic fallback",
+  "query_status_accuracy": 0.34545454545454546,
+  "query_status_exact": {
+    "correct": 19,
+    "total": 55
+  },
+  "query_missing_predictions": 0,
+  "query_duplicate_predictions": [],
+  "query_confusion_matrix": [
+    {
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "count": 19
+    },
+    {
+      "expected": "partially_supported",
+      "predicted": "insufficient_evidence",
+      "count": 5
+    },
+    {
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "count": 31
+    }
+  ],
+  "query_rows": [
+    {
+      "query_id": "query_002_q1",
+      "part_id": "part_002",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_004_q1",
+      "part_id": "part_004",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_005_q2",
+      "part_id": "part_005",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_006_q3",
+      "part_id": "part_006",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_007_q4",
+      "part_id": "part_007",
+      "expected": "partially_supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_008_q1",
+      "part_id": "part_008",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_009_q2",
+      "part_id": "part_009",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_010_q3",
+      "part_id": "part_010",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_012_q1",
+      "part_id": "part_012",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_013_q2",
+      "part_id": "part_013",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_014_q3",
+      "part_id": "part_014",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_015_q4",
+      "part_id": "part_015",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_018_q1",
+      "part_id": "part_018",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_019_q2",
+      "part_id": "part_019",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_020_q3",
+      "part_id": "part_020",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_021_q4",
+      "part_id": "part_021",
+      "expected": "partially_supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_022_q5",
+      "part_id": "part_022",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_024_q1",
+      "part_id": "part_024",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_025_q2",
+      "part_id": "part_025",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_026_q3",
+      "part_id": "part_026",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_027_q4",
+      "part_id": "part_027",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_028_q5",
+      "part_id": "part_028",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_029_q6",
+      "part_id": "part_029",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_030_q7",
+      "part_id": "part_030",
+      "expected": "partially_supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_031_q8",
+      "part_id": "part_031",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_033_q1",
+      "part_id": "part_033",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_034_q2",
+      "part_id": "part_034",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_035_q3",
+      "part_id": "part_035",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_036_q4",
+      "part_id": "part_036",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_037_q5",
+      "part_id": "part_037",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_038_q6",
+      "part_id": "part_038",
+      "expected": "partially_supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_040_q1",
+      "part_id": "part_040",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_040_q2",
+      "part_id": "part_040",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_041_q1",
+      "part_id": "part_041",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_042_q1",
+      "part_id": "part_042",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_043_q1",
+      "part_id": "part_043",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_043_q2",
+      "part_id": "part_043",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_044_q1",
+      "part_id": "part_044",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_044_q2",
+      "part_id": "part_044",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_046_q1",
+      "part_id": "part_046",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_046_q2",
+      "part_id": "part_046",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_047_q3",
+      "part_id": "part_047",
+      "expected": "partially_supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_048_q4",
+      "part_id": "part_048",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_049_q1",
+      "part_id": "part_049",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_049_q2",
+      "part_id": "part_049",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_049_q3",
+      "part_id": "part_049",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_049_q4",
+      "part_id": "part_049",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_049_q5",
+      "part_id": "part_049",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_050_q6",
+      "part_id": "part_050",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_052_q1",
+      "part_id": "part_052",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_053_q2",
+      "part_id": "part_053",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_054_q3",
+      "part_id": "part_054",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_055_q4",
+      "part_id": "part_055",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_056_q1",
+      "part_id": "part_056",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "derived from selected evidence relations"
+    },
+    {
+      "query_id": "query_056_q2",
+      "part_id": "part_056",
+      "expected": "supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "derived from selected evidence relations"
+    }
+  ],
+  "status_distribution": {
+    "needs_review": 45,
+    "supported": 1
+  },
+  "claims_with_llm_errors": 43,
+  "llm_error_count": 43,
+  "llm_error_types": {
+    "ValidationError": 14,
+    "JSONDecodeError": 29
+  },
+  "llm_errors_by_claim": [
+    {
+      "claim_id": "part_002",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'VTech Holdings...cts': [], 'reason': ''}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_004",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 252 column 4 (char 22277)"
+      ]
+    },
+    {
+      "claim_id": "part_005",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 200 column 6 (char 22837)"
+      ]
+    },
+    {
+      "claim_id": "part_006",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 252 column 4 (char 26900)"
+      ]
+    },
+    {
+      "claim_id": "part_007",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 200 column 6 (char 25128)"
+      ]
+    },
+    {
+      "claim_id": "part_008",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 254 column 4 (char 25310)"
+      ]
+    },
+    {
+      "claim_id": "part_010",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 226 column 6 (char 28797)"
+      ]
+    },
+    {
+      "claim_id": "part_012",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'VTech was foun...为 needs_review。'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_013",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 231 column 8 (char 33178)"
+      ]
+    },
+    {
+      "claim_id": "part_014",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'The Group oper...aded to needs_review.\"}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_015",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 223 column 6 (char 33948)"
+      ]
+    },
+    {
+      "claim_id": "part_018",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 252 column 4 (char 23517)"
+      ]
+    },
+    {
+      "claim_id": "part_019",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'Gross margin i...，与声明一致。'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_020",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 223 column 6 (char 27569)"
+      ]
+    },
+    {
+      "claim_id": "part_021",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 200 column 6 (char 27115)"
+      ]
+    },
+    {
+      "claim_id": "part_022",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 200 column 6 (char 31903)"
+      ]
+    },
+    {
+      "claim_id": "part_024",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'current ratio ...by the check outcome.'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_025",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'Cash balances ...向均得到支持。'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_026",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 177 column 6 (char 24411)"
+      ]
+    },
+    {
+      "claim_id": "part_027",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'Short-term liq...cts': [], 'reason': ''}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_028",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'The quick rati...cts': [], 'reason': ''}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_029",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'Total liabilit...cts': [], 'reason': ''}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_030",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'Interest cover...cts': [], 'reason': ''}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_031",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 200 column 6 (char 28806)"
+      ]
+    },
+    {
+      "claim_id": "part_033",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 223 column 6 (char 24491)"
+      ]
+    },
+    {
+      "claim_id": "part_035",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 225 column 6 (char 29585)"
+      ]
+    },
+    {
+      "claim_id": "part_036",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 201 column 6 (char 28378)"
+      ]
+    },
+    {
+      "claim_id": "part_037",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'Operating cash...为 needs_review。'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_038",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'These trends s...短期现金转换。'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_040",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 212 column 6 (char 32618)"
+      ]
+    },
+    {
+      "claim_id": "part_041",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 223 column 6 (char 32388)"
+      ]
+    },
+    {
+      "claim_id": "part_042",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'Higher invento...换延迟的声明。'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_044",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 279 column 8 (char 33987)"
+      ]
+    },
+    {
+      "claim_id": "part_046",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 215 column 6 (char 23736)"
+      ]
+    },
+    {
+      "claim_id": "part_047",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 209 column 8 (char 29906)"
+      ]
+    },
+    {
+      "claim_id": "part_048",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 200 column 6 (char 27742)"
+      ]
+    },
+    {
+      "claim_id": "part_049",
+      "errors": [
+        "ValidationError: 1 validation error for ReviewDecision\nstatus\n  Field required [type=missing, input_value={'claim': 'Prior to appro...cts': [], 'reason': ''}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      ]
+    },
+    {
+      "claim_id": "part_050",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 200 column 6 (char 31461)"
+      ]
+    },
+    {
+      "claim_id": "part_052",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 154 column 6 (char 31408)"
+      ]
+    },
+    {
+      "claim_id": "part_053",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 200 column 6 (char 23541)"
+      ]
+    },
+    {
+      "claim_id": "part_054",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 177 column 6 (char 31017)"
+      ]
+    },
+    {
+      "claim_id": "part_055",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 200 column 6 (char 35478)"
+      ]
+    },
+    {
+      "claim_id": "part_056",
+      "errors": [
+        "JSONDecodeError: Expecting ',' delimiter: line 211 column 6 (char 33760)"
+      ]
+    }
+  ],
+  "review_unavailable_claims": 43,
+  "question_results_derived_from_relations": 55,
+  "previous_part_status_accuracy_proxy": 0.06521739130434782,
+  "part_accuracy_delta_percentage_points": 0.0,
+  "retrieval_scope": "Reused retrieval_reviewed_final.json; first 20 candidates per question; fresh DeepSeek selection, judgement and review."
+}

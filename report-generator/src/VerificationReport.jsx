@@ -1,0 +1,214 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import './VerificationReport.css';
+
+export const STATUS = {
+  supported: 'Supported', refuted: 'Refuted', partially_supported: 'Partially supported',
+  insufficient_evidence: 'Insufficient evidence', conflicting_evidence: 'Conflicting evidence', needs_review: 'Needs review',
+};
+const RELATION = { supports: 'Supports', refutes: 'Refutes', relevant_but_insufficient: 'Relevant but insufficient', irrelevant: 'Irrelevant', conflict: 'Conflicting' };
+const asset = path => `${process.env.PUBLIC_URL || ''}/${path}`;
+
+function Badge({ status }) {
+  return <span className={`status-badge status-${status}`} title={status}>{STATUS[status] || status}</span>;
+}
+
+// Split at every claim boundary so overlapping claims keep their original text.
+function MarkedParagraph({ paragraph, claims, activeId, onSelect }) {
+  const ranges = paragraph.claim_ids.map(id => {
+    const claim = claims.get(id);
+    const start = paragraph.content.indexOf(claim.content);
+    return { id, start, end: start + claim.content.length };
+  });
+  const boundaries = [...new Set([0, paragraph.content.length, ...ranges.flatMap(r => [r.start, r.end])])].sort((a, b) => a - b);
+  return (
+    <div className="report-paragraph" id={`paragraph-${paragraph.paragraph}`}>
+      <p>{boundaries.slice(0, -1).map((start, i) => {
+        const end = boundaries[i + 1];
+        const covering = ranges.filter(r => r.start <= start && r.end >= end);
+        const text = paragraph.content.slice(start, end);
+        if (!covering.length) return <span key={start}>{text}</span>;
+        const id = covering.find(r => r.id === activeId)?.id || covering[0].id;
+        const claim = claims.get(id);
+        return <button key={start} className={`claim-mark status-${claim.status} ${id === activeId ? 'selected' : ''}`}
+          aria-label={`View claim ${id}`} aria-pressed={id === activeId}
+          title={`${id} · ${STATUS[claim.status]}`} onClick={event => onSelect(id, event.currentTarget)}>{text}</button>;
+      })}</p>
+      {!!ranges.length && <div className="paragraph-claims" aria-label={`Claims in paragraph ${paragraph.paragraph}`}>
+        {ranges.map(({ id }) => <button key={id} className={id === activeId ? 'selected' : ''}
+          aria-label={`Select claim ${id}`} aria-pressed={id === activeId} onClick={event => onSelect(id, event.currentTarget)}>
+          {id.replace('part_', '#')}<span className={`claim-dot status-${claims.get(id).status}`} /></button>)}
+      </div>}
+    </div>
+  );
+}
+
+function sourceLocation(location) {
+  return [location.page && `Page ${location.page}`, location.sheet && `Sheet: ${location.sheet}`,
+    location.row && `Row ${location.row}`, location.cell && `Cell ${location.cell}`,
+    location.paragraph && `Paragraph ${location.paragraph}`].filter(Boolean).join(' · ');
+}
+
+function ClaimDetails({ claim, evidenceById, index, count, onMove, onClose, style, dialogRef }) {
+  const [expanded, setExpanded] = useState(false);
+  const [focusedEvidence, setFocusedEvidence] = useState(null);
+  const showEvidence = id => {
+    setExpanded(true);
+    setFocusedEvidence(id);
+  };
+  useEffect(() => {
+    if (focusedEvidence) document.getElementById(`evidence-${focusedEvidence}`)?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, [focusedEvidence]);
+  const shown = expanded ? claim.evidence : claim.evidence.slice(0, 5);
+  return (
+    <div className="evidence-bubble verification-details" role="dialog" aria-label="Claim verification" style={style} ref={dialogRef} tabIndex={-1}>
+      <div className="bubble-head"><span className="bubble-pin" />Evidence
+        <button className="bubble-close" onClick={onClose} aria-label="Close evidence">✕</button>
+      </div>
+      <div className="verification-bubble-scroll">
+      <div className="detail-navigation">
+        <span>Claim {index + 1} / {count}</span>
+        <button className="tool-btn" aria-label="Previous claim" disabled={index === 0} onClick={() => onMove(-1)}>‹</button>
+        <button className="tool-btn" aria-label="Next claim" disabled={index === count - 1} onClick={() => onMove(1)}>›</button>
+      </div>
+      <div className="detail-heading"><code>{claim.claim_id}</code><Badge status={claim.status} /></div>
+      <blockquote className="bubble-quote">{claim.content}</blockquote>
+      <section className="review-summary">
+        <h2>Independent review</h2>
+        <p>{claim.review.reason}</p>
+        {claim.review.required && <p className="review-required">Human review required.</p>}
+        {!!claim.review.disagreements?.length && <details><summary>Review disagreements</summary><ul>{claim.review.disagreements.map((text, i) => <li key={i}>{text}</li>)}</ul></details>}
+      </section>
+      <section className="question-results">
+        <h2>Verification questions <span>{claim.question_results.length}</span></h2>
+        {claim.question_results.map(question => <div className="question-card" key={question.question_id}>
+          <Badge status={question.status} /><h3>{question.text}</h3><p>{question.reason}</p>
+          <div className="evidence-references">{question.evidence_ids.map(id => <button key={id} onClick={() => showEvidence(id)}>{id}</button>)}</div>
+        </div>)}
+      </section>
+      {!!claim.missing_information.length && <section><h2>Evidence gaps</h2><ul>{claim.missing_information.map((text, i) => <li key={i}>{text}</li>)}</ul></section>}
+      {!!claim.conflicts.length && <section><h2>Evidence conflicts</h2>{claim.conflicts.map((conflict, i) => <div className="question-card" key={i}>
+        <p>{STATUS[conflict.status] || conflict.status}</p>
+        <p>Supporting evidence: {conflict.supporting_ids.join(', ') || 'None'}</p>
+        <p>Refuting evidence: {conflict.refuting_ids.join(', ') || 'None'}</p>
+      </div>)}</section>}
+      <section className="selected-evidence">
+        <div className="evidence-heading"><h2>Selected evidence</h2><span>Showing {shown.length} / {claim.evidence.length}</span></div>
+        {shown.map((reference, i) => {
+          const item = evidenceById[reference.evidence_id];
+          return <article className={`evidence-card ${focusedEvidence === item.evidence_id ? 'focused' : ''}`} id={`evidence-${item.evidence_id}`} key={item.evidence_id}>
+            <div className="evidence-number">{String(i + 1).padStart(2, '0')}<span>{RELATION[reference.support_relation] || reference.support_relation}</span></div>
+            <a href={asset(item.url)} target="_blank" rel="noreferrer">{item.source_file} ↗</a>
+            <p className="source-location">{sourceLocation(item.location)}</p>
+            <code>{item.evidence_id}</code>
+            <p className="evidence-preview">{item.content.slice(0, 260)}{item.content.length > 260 ? '…' : ''}</p>
+            {item.content.length > 260 && <details open={focusedEvidence === item.evidence_id}><summary>Read full source text</summary><p className="evidence-text">{item.content}</p></details>}
+          </article>;
+        })}
+        {!shown.length && <p>No evidence selected.</p>}
+        {claim.evidence.length > 5 && <button className="tool-btn expand-evidence" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show Top5 only' : `Show ${claim.evidence.length - 5} more sources`}</button>}
+      </section>
+      </div>
+      <div className="bubble-links">{claim.evidence.slice(0, 5).map(ref => {
+        const item = evidenceById[ref.evidence_id];
+        return <a key={ref.evidence_id} href={asset(item.url)} target="_blank" rel="noreferrer">{item.source_file} · {sourceLocation(item.location)} ↗</a>;
+      })}</div>
+    </div>
+  );
+}
+
+export function ReportReader({ report }) {
+  const [activeId, setActiveId] = useState(report.claims[0]?.claim_id);
+  const [bubble, setBubble] = useState(null);
+  const dialogRef = useRef(null);
+  const triggerRef = useRef(null);
+  const movingRef = useRef(false);
+  const [scale, setScale] = useState(1);
+  const claimMap = useMemo(() => new Map(report.claims.map(claim => [claim.claim_id, claim])), [report]);
+  const paragraphMap = useMemo(() => new Map(report.paragraphs.map(p => [p.paragraph, p])), [report]);
+  const index = report.claims.findIndex(claim => claim.claim_id === activeId);
+  const active = report.claims[index];
+  const closeBubble = () => { setBubble(null); triggerRef.current?.focus(); };
+  const selectClaim = (id, element) => {
+    setActiveId(id);
+    if (element) {
+      triggerRef.current = element;
+      const rect = element.getBoundingClientRect();
+      const width = Math.min(440, window.innerWidth - 24);
+      const left = Math.max(12, Math.min(window.innerWidth - width - 12, rect.left + rect.width / 2 - width / 2));
+      const top = Math.max(12, Math.min(window.innerHeight - Math.min(560, window.innerHeight - 24) - 12, rect.bottom + 14));
+      setBubble({ position: 'fixed', width, left, top });
+    }
+  };
+  const moveClaim = direction => {
+    const claim = report.claims[index + direction];
+    const paragraph = report.paragraphs.find(p => p.claim_ids.includes(claim.claim_id));
+    movingRef.current = true;
+    document.getElementById(`paragraph-${paragraph.paragraph}`)?.scrollIntoView?.({ block: 'center' });
+    selectClaim(claim.claim_id, document.querySelector(`button[aria-label="Select claim ${claim.claim_id}"]`));
+    requestAnimationFrame(() => { movingRef.current = false; });
+  };
+  useEffect(() => {
+    if (!bubble) return undefined;
+    dialogRef.current?.focus();
+    const escape = event => { if (event.key === 'Escape') { setBubble(null); triggerRef.current?.focus(); } };
+    const dismiss = event => {
+      if (!event.target.closest('.evidence-bubble, .claim-mark, .paragraph-claims')) setBubble(null);
+    };
+    const resize = () => setBubble(null);
+    document.addEventListener('keydown', escape);
+    document.addEventListener('pointerdown', dismiss);
+    window.addEventListener('resize', resize);
+    return () => {
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('pointerdown', dismiss);
+      window.removeEventListener('resize', resize);
+    };
+  }, [bubble]);
+  return (
+    <div className="viewer-shell verification-workspace">
+      <header className="toolbar report-controls">
+        <div className="doc-name">{report.claims.length} claims · {report.claims.reduce((n, c) => n + c.question_results.length, 0)} verification questions</div>
+        <div className="toolbar-right">
+          <div className="zoom-group"><button className="tool-btn" aria-label="Zoom out" disabled={scale <= 0.7} onClick={() => setScale(value => +(value - 0.1).toFixed(1))}>−</button><span className="zoom-label">{Math.round(scale * 100)}%</span><button className="tool-btn" aria-label="Zoom in" disabled={scale >= 1.5} onClick={() => setScale(value => +(value + 0.1).toFixed(1))}>＋</button></div>
+          <span className="divider" />
+          <div className="page-group"><button className="tool-btn" aria-label="Previous claim" disabled={index <= 0} onClick={() => moveClaim(-1)}>‹</button><span className="zoom-label">{index + 1} / {report.claims.length}</span><button className="tool-btn" aria-label="Next claim" disabled={index >= report.claims.length - 1} onClick={() => moveClaim(1)}>›</button></div>
+          <a className="tool-btn primary" href={asset(report.report.download_url)} target="_blank" rel="noreferrer">Download report ↗</a>
+        </div>
+      </header>
+      <div className="status-legend" aria-label="Status summary">{Object.entries(STATUS).map(([status, label]) => <span key={status}><span className={`claim-dot status-${status}`} />{label}<strong>{report.claims.filter(c => c.status === status).length}</strong></span>)}</div>
+        <main className="pages-scroll report-scroll" aria-label="Report text" onScroll={() => { if (!movingRef.current) setBubble(null); }}><div className="pages-wrap"><div className="report-paper" style={{ fontSize: `${16 * scale}px` }}>
+          <p className="page-caption">Click a highlight or claim number to view its evidence.</p>
+          {(report.blocks || report.paragraphs.map(p => ({ type: 'paragraph', paragraph: p.paragraph }))).map((block, i) => {
+            if (block.type === 'table') return <div className="report-table-scroll" key={`table-${i}`}><table><tbody>{block.rows.map((row, r) => <tr key={r}>{row.map((cell, c) => r === 0 ? <th key={c}>{cell}</th> : <td key={c}>{cell}</td>)}</tr>)}</tbody></table></div>;
+            const paragraph = paragraphMap.get(block.paragraph);
+            if (!paragraph.claim_ids.length && /^\d+\./.test(paragraph.content)) return <h2 key={i}>{paragraph.content}</h2>;
+            if (paragraph.paragraph === 1 && !paragraph.claim_ids.length) return <h1 className="report-original-title" key={i}>{paragraph.content}</h1>;
+            return <MarkedParagraph key={i} paragraph={paragraph} claims={claimMap} activeId={activeId} onSelect={selectClaim} />;
+          })}
+        </div></div></main>
+        {active && bubble && <ClaimDetails key={activeId} claim={active} evidenceById={report.evidence} index={index} count={report.claims.length} onMove={moveClaim} onClose={closeBubble} style={bubble} dialogRef={dialogRef} />}
+      <footer className="links-bar"><span className="links-title">Source links</span><div className="links-list">{(active ? [...new Map(active.evidence.slice(0, 5).map(ref => { const item = report.evidence[ref.evidence_id]; return [item.url, item]; })).values()] : []).map(item => <a key={item.url} href={asset(item.url)} target="_blank" rel="noreferrer">{item.source_file} · {sourceLocation(item.location)} ↗</a>)}</div><span className="links-hint">{active ? `${active.claim_id} · ${STATUS[active.status]}` : 'Select a highlight to view source links'}</span></footer>
+    </div>
+  );
+}
+
+export default function VerificationReport() {
+  const [report, setReport] = useState(null);
+  const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    setError('');
+    fetch(asset('verification-report.json'), { signal: controller.signal })
+      .then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); })
+      .then(data => {
+        if (data.schema_version !== '1.0' || !Array.isArray(data.claims) || !Array.isArray(data.paragraphs) || !data.evidence) throw new Error('Unsupported report data format');
+        if (!controller.signal.aborted) setReport(data);
+      })
+      .catch(reason => { if (!controller.signal.aborted) setError(reason.message); });
+    return () => controller.abort();
+  }, [attempt]);
+  if (error) return <div className="report-load-state" role="alert"><h1>Unable to load verification results</h1><p>{error}</p><button className="tool-btn" onClick={() => setAttempt(value => value + 1)}>Retry</button></div>;
+  if (!report) return <div className="report-load-state" role="status">Loading report and verification results…</div>;
+  return <ReportReader report={report} />;
+}

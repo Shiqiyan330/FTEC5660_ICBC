@@ -1,0 +1,74 @@
+/* Extend d94ae29 App.css: toolbar, document page, evidence bubble and source bar. */
+.application { height: 100vh; display: flex; flex-direction: column; }
+.application-toolbar { flex-shrink: 0; }
+.application-view { flex: 1; min-height: 0; }
+.application-view[hidden] { display: none; }
+.application .viewer-shell { height: 100%; }
+.report-controls { flex-shrink: 0; box-shadow: none; }
+.report-controls a { text-decoration: none; }
+.status-legend { display: flex; gap: 14px; flex-wrap: wrap; padding: 9px 18px; background: #fff; border-bottom: 1px solid #e2e8f0; font-size: 11px; }
+.status-legend > span { display: flex; align-items: center; gap: 5px; color: #64748b; }
+.status-legend strong { color: #334155; }
+.report-scroll { padding-bottom: 32px; }
+.report-paper { width: min(816px, 100%); background: #fff; padding: 38px 48px; border-radius: 6px; box-shadow: 0 4px 16px #0f28501f, 0 1px 3px #0f285014; }
+.report-paper .page-caption { margin: 0 0 26px; }
+.report-paper h2 { font-size: 1.1em; margin: 28px 0 16px; }
+.report-original-title { text-align: center; font-size: 1.4em; margin: 18px 0 28px; }
+.report-paragraph p { font: 1em/1.9 Georgia, 'Times New Roman', serif; margin: 14px 0 8px; }
+.claim-mark { display: inline; font: inherit; color: inherit; text-align: left; padding: 2px 0; border: 0; border-radius: 2px; background: var(--status-bg); cursor: pointer; }
+.claim-mark:hover { filter: brightness(.96) saturate(1.12); }
+.claim-mark.selected { outline: 1px solid var(--status-color); }
+.paragraph-claims { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 18px; }
+.paragraph-claims button { display: flex; align-items: center; gap: 6px; padding: 3px 7px; font-size: 10px; background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; }
+.paragraph-claims button.selected { border-color: #2563eb; background: #eff6ff; color: #2563eb; }
+.claim-dot { width: 7px; height: 7px; background: var(--status-color); border-radius: 50%; flex-shrink: 0; display: inline-block; }
+.status-supported { --status-color: #15803d; --status-bg: #a7f3d060; }
+.status-refuted { --status-color: #b91c1c; --status-bg: #fecaca80; }
+.status-partially_supported { --status-color: #a16207; --status-bg: #ffeb3b60; }
+.status-insufficient_evidence { --status-color: #475569; --status-bg: #bfdbfe60; }
+.status-conflicting_evidence { --status-color: #a21caf; --status-bg: #fbcfe880; }
+.status-needs_review { --status-color: #1d4ed8; --status-bg: #bfdbfe80; }
+.status-badge { display: inline-block; border-radius: 6px; font-size: 11px; padding: 3px 7px; color: var(--status-color); background: var(--status-bg); font-weight: 600; }
+.verification-details { display: flex; flex-direction: column; max-height: min(560px, calc(100dvh - 24px)); z-index: 10000; }
+.verification-details:focus { outline: none; }
+.verification-details .bubble-close { margin-left: auto; }
+.verification-bubble-scroll { overflow: auto; min-height: 0; padding: 0 4px 10px 0; }
+.detail-navigation { display: flex; gap: 6px; align-items: center; margin: 6px 0 12px; }
+.detail-navigation span { font-size: 12px; color: #64748b; margin-right: auto; }
+.detail-navigation .tool-btn { padding: 3px 10px; }
+.detail-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.detail-heading code { color: #64748b; font-size: 11px; }
+.verification-details blockquote { margin: 0 0 16px; }
+.verification-details section { margin-top: 18px; line-height: 1.6; }
+.verification-details h2 { font-size: 13px; margin: 0 0 8px; color: #0f172a; }
+.verification-details h2 span { font-weight: 400; color: #94a3b8; }
+.verification-details p { overflow-wrap: anywhere; color: #334155; }
+.verification-details ul { padding-left: 18px; }
+.review-required { font-weight: 600; }
+.question-card { border-top: 1px solid #eef2f7; padding: 12px 0; }
+.question-card h3 { font-size: 12px; margin: 8px 0; }
+.evidence-references { display: flex; flex-wrap: wrap; gap: 5px; }
+.evidence-references button { color: #2563eb; border: 1px solid #dbeafe; background: #eff6ff; border-radius: 999px; font-size: 10px; padding: 3px 8px; overflow-wrap: anywhere; cursor: pointer; }
+.evidence-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.evidence-heading > span { font-size: 11px; color: #64748b; }
+.evidence-card { padding: 12px; margin: 10px 0; border: 1px solid #e2e8f0; border-radius: 8px; scroll-margin: 8px; }
+.evidence-card.focused { border-color: #2563eb; background: #eff6ff; }
+.evidence-number { display: flex; justify-content: space-between; gap: 8px; color: #64748b; font-size: 11px; margin-bottom: 7px; }
+.evidence-card a { color: #2563eb; text-decoration: none; font-size: 12px; overflow-wrap: anywhere; }
+.source-location { font-size: 11px; margin: 4px 0; }
+.evidence-card code { font-size: 10px; color: #94a3b8; overflow-wrap: anywhere; }
+.evidence-preview, .evidence-text { font-size: 12px; white-space: pre-wrap; }
+.evidence-text { max-height: 300px; overflow: auto; }
+.evidence-card summary, .review-summary summary { cursor: pointer; color: #2563eb; font-size: 12px; }
+.expand-evidence { width: 100%; }
+.verification-details > .bubble-links { flex-shrink: 0; max-height: 90px; overflow: auto; }
+.verification-workspace > .links-bar { flex-shrink: 0; }
+.verification-workspace .links-list { flex: 1; max-height: 72px; overflow: auto; }
+.report-table-scroll { overflow-x: auto; margin: 16px 0 24px; }
+.report-table-scroll table { width: 100%; border-collapse: collapse; font-size: .75em; line-height: 1.6; }
+.report-table-scroll th, .report-table-scroll td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; white-space: pre-line; }
+.report-table-scroll th { background: #f8fafc; }
+.report-load-state { text-align: center; padding: 60px 24px; color: #64748b; }
+.report-load-state h1 { font-size: 20px; }
+.verification-workspace button:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+@media (max-width: 700px) { .report-paper { padding: 22px; } .report-scroll { padding: 16px 10px; } .report-controls .toolbar-right { flex-wrap: wrap; } .status-legend { gap: 8px 12px; } .verification-workspace > .links-bar { padding: 8px 12px; } .verification-workspace .links-list { max-height: 50px; } }

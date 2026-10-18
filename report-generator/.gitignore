@@ -10,6 +10,8 @@
 
 # production
 /build
+/public/verification-report.json
+/public/sources/
 
 # misc
 .DS_Store

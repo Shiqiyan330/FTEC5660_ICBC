@@ -1,0 +1,1354 @@
+{
+  "ground_truth": "C:\\Users\\QiyanShi\\Desktop\\FTEC5660_ICBC\\data\\results\\ground_truth_draft.json",
+  "prediction": "C:\\Users\\QiyanShi\\Desktop\\FTEC5660_ICBC\\data\\results\\verification_pipeline_llm_20261017_fixed.json",
+  "prediction_llm_enabled": true,
+  "query_count": 55,
+  "part_count": 46,
+  "question_results_available": true,
+  "prediction_complete": true,
+  "query_status_accuracy": 0.8181818181818182,
+  "query_status_exact": {
+    "correct": 45,
+    "total": 55
+  },
+  "query_rows": [
+    {
+      "query_id": "query_002_q1",
+      "part_id": "part_002",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "证据未提及任何拟议循环营运资金融资的条款、金额或决议，无法支持或反驳该claim。"
+    },
+    {
+      "query_id": "query_004_q1",
+      "part_id": "part_004",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "多份年报证据一致显示FY2026集团收入为US$2,027.5 million。"
+    },
+    {
+      "query_id": "query_005_q2",
+      "part_id": "part_005",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "多份年报证据一致显示截至2026年3月31日止年度公司股东应占溢利为US$134.1 million（2025年：US$156.8 million）。"
+    },
+    {
+      "query_id": "query_006_q3",
+      "part_id": "part_006",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "FY2026收入US$2,027.5m低于FY2025的US$2,177.2m；股东应占利润US$134.1m低于US$156.8m。"
+    },
+    {
+      "query_id": "query_007_q4",
+      "part_id": "part_007",
+      "expected": "partially_supported",
+      "predicted": "partially_supported",
+      "match": true,
+      "reason": "证据支持毛利率上升(31.5%→32.7%)、经营现金流下降(255.5→152.9百万美元，-40.2%)及存货增加(360.8→402.9百万美元，周转天数106→128天)。但审慎借款建议缺乏直接证据。"
+    },
+    {
+      "query_id": "query_008_q1",
+      "part_id": "part_008",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "证据仅涉及VTech财务业绩与状况，无任何循环营运资金融资申请信息，代码检查亦未找到预期值。"
+    },
+    {
+      "query_id": "query_009_q2",
+      "part_id": "part_009",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "证据均为财务数据，无US$20.0 million限额或相关建议；代码检查未找到预期值。"
+    },
+    {
+      "query_id": "query_010_q3",
+      "part_id": "part_010",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "证据均为一般性财务风险与现金流披露，未涉及claim所述的具体核实条件，故证据不足。"
+    },
+    {
+      "query_id": "query_012_q1",
+      "part_id": "part_012",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "证据一致显示 VTech 于1976年在香港成立，代码检查通过。"
+    },
+    {
+      "query_id": "query_013_q2",
+      "part_id": "part_013",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "证据显示VTech在VTech和LeapFrog品牌下供应电子学习产品，提供电信产品，并提供合同制造服务。"
+    },
+    {
+      "query_id": "query_014_q3",
+      "part_id": "part_014",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "p4明确研发中心、制造运营和销售子公司遍布美洲、欧洲及亚洲；p132列出北美、欧洲、亚太分部及中国、马来西亚、德国、墨西哥制造设施；p30、p97佐证制造与分销足迹。"
+    },
+    {
+      "query_id": "query_015_q4",
+      "part_id": "part_015",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "证据显示产品创新（LeapMove、Gigaset新品）、零售商需求（retailer support、订单谨慎）、制造成本（材料成本、关税、运费）及跨境贸易条件（美国关税、中东冲突、供应链）均影响业绩。"
+    },
+    {
+      "query_id": "query_018_q1",
+      "part_id": "part_018",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "证据明确显示FY2026收入下降6.9%至2,027.5百万美元，与声明一致。"
+    },
+    {
+      "query_id": "query_019_q2",
+      "part_id": "part_019",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "证据一致显示毛利率从31.5%提升至32.7%，claim成立。"
+    },
+    {
+      "query_id": "query_020_q3",
+      "part_id": "part_020",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "财务摘要、财务回顾及综合损益表均显示经营利润和股东应占溢利同比下降。"
+    },
+    {
+      "query_id": "query_021_q4",
+      "part_id": "part_021",
+      "expected": "partially_supported",
+      "predicted": "supported",
+      "match": false,
+      "reason": "营业利润率8.7%→8.4%、净利润率7.2%→6.6%，毛利率31.5%→32.7%；收入下降6.9%、营业费用占比23.0%→24.2%、税率15.4%→19.6%，支持毛利率改善未能完全抵消销售下降及其他成本压力。"
+    },
+    {
+      "query_id": "query_022_q5",
+      "part_id": "part_022",
+      "expected": "supported",
+      "predicted": "partially_supported",
+      "match": false,
+      "reason": "净利润从156.8降至134.1百万、净利率从7.2%降至6.6%、EPS从62.0降至52.9美分，且利润与股东应占利润仍为正，支持盈利放缓且保持正数；但无ROA/ROE或平均资产/权益数据，无法直接证实资产与权益回报率放缓。"
+    },
+    {
+      "query_id": "query_024_q1",
+      "part_id": "part_024",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "FY2026 current assets 1,022.8M and current liabilities 542.2M yield ratio ~1.89x."
+    },
+    {
+      "query_id": "query_025_q2",
+      "part_id": "part_025",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "现金流量表、资产负债表、管理层讨论及附注均显示2026年3月31日现金及现金等价物/存款及现金为US$264.0 million，代码检查value为pass。"
+    },
+    {
+      "query_id": "query_026_q3",
+      "part_id": "part_026",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "p152资本管理附注称无银行借款，p14管理层讨论称无借款且债务为零，直接支持该claim。"
+    },
+    {
+      "query_id": "query_027_q4",
+      "part_id": "part_027",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "Current assets 1,022.8M and current liabilities 542.2M yield ~1.89x; net current assets 480.6M positive."
+    },
+    {
+      "query_id": "query_028_q5",
+      "part_id": "part_028",
+      "expected": "supported",
+      "predicted": "partially_supported",
+      "match": false,
+      "reason": "由存货、流动资产、流动负债数据可算得速动比率由FY2025约1.23降至FY2026约1.14，存货占流动资产比重由35.0%升至39.4%，支持下降与存货占比上升；但无直接披露的速动比率或明确因果归因，故部分支持。"
+    },
+    {
+      "query_id": "query_029_q6",
+      "part_id": "part_029",
+      "expected": "supported",
+      "predicted": "partially_supported",
+      "match": false,
+      "reason": "总负债由674.8m降至651.6m有直接证据；但杠杆比率改善缺乏直接比率数值，仅能由负债、权益、资产数据间接推断。"
+    },
+    {
+      "query_id": "query_030_q7",
+      "part_id": "part_030",
+      "expected": "partially_supported",
+      "predicted": "insufficient_evidence",
+      "match": false,
+      "reason": "仅有债务与利息数据，无EBIT或偿付计划，无法验证利息覆盖充裕及与债务偿付义务的区分。"
+    },
+    {
+      "query_id": "query_031_q8",
+      "part_id": "part_031",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "p14直接声明无借款且无债务；p152确认无银行借款；p119及p143显示负债为经营类项目，支持claim。"
+    },
+    {
+      "query_id": "query_033_q1",
+      "part_id": "part_033",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "证据一致确认存货升至US$402.9 million（402,900,000）。"
+    },
+    {
+      "query_id": "query_034_q2",
+      "part_id": "part_034",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "年报第15页明确载明turnover days由106天升至128天，直接证实该claim。"
+    },
+    {
+      "query_id": "query_035_q3",
+      "part_id": "part_035",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "p16直接给出贸易应收款257.7 vs 267.8百万美元及周转天数60 vs 56天；p15工作资本表确认减少10.1百万美元。"
+    },
+    {
+      "query_id": "query_036_q4",
+      "part_id": "part_036",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "证据一致显示贸易应付款项下降：Payables 495.6m→480.6m；Trade creditors 251.8m→230.7m。"
+    },
+    {
+      "query_id": "query_037_q5",
+      "part_id": "part_037",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "经营现金流为正但同比大幅走弱，自由现金流同比下降，均有直接数据支持。"
+    },
+    {
+      "query_id": "query_038_q6",
+      "part_id": "part_038",
+      "expected": "partially_supported",
+      "predicted": "partially_supported",
+      "match": true,
+      "reason": "证据支持库存上升、周转天数增加、经营现金流下降、NRV/减值监控及流动性风险管理与承诺融资额度政策；但未直接证明季节性资金需求或建立承诺融资额度前的具体评估结论。"
+    },
+    {
+      "query_id": "query_040_q1",
+      "part_id": "part_040",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "证据显示消费者信心低迷、零售商下单谨慎、关税导致零售商延迟上架及产品发布周期影响销售，造成收入波动。"
+    },
+    {
+      "query_id": "query_040_q2",
+      "part_id": "part_040",
+      "expected": "supported",
+      "predicted": "partially_supported",
+      "match": false,
+      "reason": "证据显示成熟品牌保持领导地位、产品多元化及品牌营销措施，但未明确表述为对收入波动的部分缓解。"
+    },
+    {
+      "query_id": "query_041_q1",
+      "part_id": "part_041",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "p88列示美国关税及跨境制造基地多元化；p89-p90列示供应链与物流成本影响；p91列示外汇与库存风险；p15明确美国关税计入存货并推高库存与周转天数；p16、p155支持外汇对冲与营运资金变化。"
+    },
+    {
+      "query_id": "query_042_q1",
+      "part_id": "part_042",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "库存从360.8百万美元增至402.9百万美元，周转天数从106天升至128天，营运资金变动拖累经营现金流，且披露库存过时及净变现价值评估风险，支持该主张。"
+    },
+    {
+      "query_id": "query_043_q1",
+      "part_id": "part_043",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "FY2026 operating cash flow 123.9M vs FY2025 225.3M, FCF 92.6M vs 195.8M, changes in cash -85.2M vs +7.9M, cash balance 264.0M vs 335.6M, and cash generated from operations down 40.2% all confirm materially weaker cash generation."
+    },
+    {
+      "query_id": "query_043_q2",
+      "part_id": "part_043",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "Evidence shows liquidity monitoring policy and adequate liquidity statement, but no forecast monthly liquidity review or downside scenario analysis is documented."
+    },
+    {
+      "query_id": "query_044_q1",
+      "part_id": "part_044",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "审计报告与附注表明报表为合并层面（公司及子公司），合并抵销内部往来，借款/银行融资担保仅以合并层面或有负债形式披露，未提供借款人层面法律主体、抵押品或融资额度使用要求等明细。"
+    },
+    {
+      "query_id": "query_044_q2",
+      "part_id": "part_044",
+      "expected": "supported",
+      "predicted": "supported",
+      "match": true,
+      "reason": "证据仅披露合并层面担保额度、流动性风险管理政策及资本承诺，未列明具体法律借款人、抵押品或各融资额度的使用要求，故合并公开财报本身不足以确立这些信息。"
+    },
+    {
+      "query_id": "query_046_q1",
+      "part_id": "part_046",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "证据仅显示营运资金余额，未提及20.0百万美元临时循环营运资金限额；代码检查未找到20.0。"
+    },
+    {
+      "query_id": "query_046_q2",
+      "part_id": "part_046",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "证据未提及30.0百万美元示例申请；代码检查未找到30.0，仅有31.3百万美元资本支出等无关数值。"
+    },
+    {
+      "query_id": "query_047_q3",
+      "part_id": "part_047",
+      "expected": "partially_supported",
+      "predicted": "partially_supported",
+      "match": true,
+      "reason": "证据支持经营现金流下降（123.9 vs 225.3百万美元）、库存增加（402.9 vs 360.8百万美元）及周转天数上升；但“lower initial exposure”和“documented peak funding requirement”在证据中无直接依据。"
+    },
+    {
+      "query_id": "query_048_q4",
+      "part_id": "part_048",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "证据仅显示US$20.0 million为授权股本，其余为信贷风险政策、或有担保及财务摘要，均未提及该金额与分析师判断、银行借贷公式或VTech信贷决策的关联，无法判断。"
+    },
+    {
+      "query_id": "query_049_q1",
+      "part_id": "part_049",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "仅泛述董事会/执行委员会审批权限，未提及审批前须取得已签署贷款申请。"
+    },
+    {
+      "query_id": "query_049_q2",
+      "part_id": "part_049",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "仅有股息现金流预测及营运资金数据，无12个月月度现金流预测作为贷款审批前置条件的证据。"
+    },
+    {
+      "query_id": "query_049_q3",
+      "part_id": "part_049",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "证据涉及存货账龄报告与库存监控，但未提及已确认采购订单作为审批前置条件。"
+    },
+    {
+      "query_id": "query_049_q4",
+      "part_id": "part_049",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "含银行结余、信用保险/银行担保及实体信息，但无更新银行对账单、法律实体与担保信息作为贷款审批前置条件的证据。"
+    },
+    {
+      "query_id": "query_049_q5",
+      "part_id": "part_049",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "仅描述风险登记册与内部审计计划审批，未提及内部限额测算备忘录。"
+    },
+    {
+      "query_id": "query_050_q6",
+      "part_id": "part_050",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "证据涉及董事会/委员会授权、股息政策及财务日历，未出现定价、担保、契约或最终批准权待定的直接表述。"
+    },
+    {
+      "query_id": "query_052_q1",
+      "part_id": "part_052",
+      "expected": "insufficient_evidence",
+      "predicted": "refuted",
+      "match": false,
+      "reason": "p137提及2025年7月15日股东周年大会批准末期股息，p106财务日历显示2026年股东周年大会为7月23日，均非2026年7月15日的信贷评估申请记录。"
+    },
+    {
+      "query_id": "query_053_q2",
+      "part_id": "part_053",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "证据仅显示集团无借款及财务状况，未记载20.0百万美元循环融资或分析师建议；代码检查未找到预期值20.0，属证据不足。"
+    },
+    {
+      "query_id": "query_054_q3",
+      "part_id": "part_054",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "match": true,
+      "reason": "证据未涉及信贷委员会（credit committee）的存在、会议或决定状态，无法判断是否pending。"
+    },
+    {
+      "query_id": "query_055_q4",
+      "part_id": "part_055",
+      "expected": "insufficient_evidence",
+      "predicted": "needs_review",
+      "match": false,
+      "reason": "independent reviewer unavailable; manual review required"
+    },
+    {
+      "query_id": "query_056_q1",
+      "part_id": "part_056",
+      "expected": "insufficient_evidence",
+      "predicted": "needs_review",
+      "match": false,
+      "reason": "independent reviewer unavailable; manual review required"
+    },
+    {
+      "query_id": "query_056_q2",
+      "part_id": "part_056",
+      "expected": "supported",
+      "predicted": "needs_review",
+      "match": false,
+      "reason": "independent reviewer unavailable; manual review required"
+    }
+  ],
+  "part_status_accuracy_proxy": 0.8043478260869565,
+  "part_status_exact": {
+    "correct": 37,
+    "total": 46
+  },
+  "confusion_matrix": [
+    {
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "count": 10
+    },
+    {
+      "expected": "insufficient_evidence",
+      "predicted": "needs_review",
+      "count": 1
+    },
+    {
+      "expected": "insufficient_evidence",
+      "predicted": "refuted",
+      "count": 1
+    },
+    {
+      "expected": "needs_review",
+      "predicted": "needs_review",
+      "count": 1
+    },
+    {
+      "expected": "needs_review",
+      "predicted": "partially_supported",
+      "count": 1
+    },
+    {
+      "expected": "partially_supported",
+      "predicted": "insufficient_evidence",
+      "count": 1
+    },
+    {
+      "expected": "partially_supported",
+      "predicted": "partially_supported",
+      "count": 3
+    },
+    {
+      "expected": "partially_supported",
+      "predicted": "supported",
+      "count": 1
+    },
+    {
+      "expected": "supported",
+      "predicted": "partially_supported",
+      "count": 4
+    },
+    {
+      "expected": "supported",
+      "predicted": "supported",
+      "count": 23
+    }
+  ],
+  "evidence_coverage": {
+    "queries_with_expected_evidence": 34,
+    "queries_with_any_expected_id_hit": 32,
+    "query_any_hit_rate": 0.9411764705882353,
+    "expected_id_count": 92,
+    "hit_id_count": 67,
+    "micro_recall": 0.7282608695652174
+  },
+  "part_rows": [
+    {
+      "part_id": "part_002",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_match": true
+    },
+    {
+      "part_id": "part_004",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_005",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_006",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_007",
+      "expected_status": "partially_supported",
+      "predicted_status": "partially_supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_008",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_match": true
+    },
+    {
+      "part_id": "part_009",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_match": true
+    },
+    {
+      "part_id": "part_010",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_match": true
+    },
+    {
+      "part_id": "part_012",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_013",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_014",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_015",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_018",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_019",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_020",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_021",
+      "expected_status": "partially_supported",
+      "predicted_status": "supported",
+      "status_match": false
+    },
+    {
+      "part_id": "part_022",
+      "expected_status": "supported",
+      "predicted_status": "partially_supported",
+      "status_match": false
+    },
+    {
+      "part_id": "part_024",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_025",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_026",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_027",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_028",
+      "expected_status": "supported",
+      "predicted_status": "partially_supported",
+      "status_match": false
+    },
+    {
+      "part_id": "part_029",
+      "expected_status": "supported",
+      "predicted_status": "partially_supported",
+      "status_match": false
+    },
+    {
+      "part_id": "part_030",
+      "expected_status": "partially_supported",
+      "predicted_status": "insufficient_evidence",
+      "status_match": false
+    },
+    {
+      "part_id": "part_031",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_033",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_034",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_035",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_036",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_037",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_038",
+      "expected_status": "partially_supported",
+      "predicted_status": "partially_supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_040",
+      "expected_status": "supported",
+      "predicted_status": "partially_supported",
+      "status_match": false
+    },
+    {
+      "part_id": "part_041",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_042",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_043",
+      "expected_status": "needs_review",
+      "predicted_status": "partially_supported",
+      "status_match": false
+    },
+    {
+      "part_id": "part_044",
+      "expected_status": "supported",
+      "predicted_status": "supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_046",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_match": true
+    },
+    {
+      "part_id": "part_047",
+      "expected_status": "partially_supported",
+      "predicted_status": "partially_supported",
+      "status_match": true
+    },
+    {
+      "part_id": "part_048",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_match": true
+    },
+    {
+      "part_id": "part_049",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_match": true
+    },
+    {
+      "part_id": "part_050",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_match": true
+    },
+    {
+      "part_id": "part_052",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "refuted",
+      "status_match": false
+    },
+    {
+      "part_id": "part_053",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_match": true
+    },
+    {
+      "part_id": "part_054",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "status_match": true
+    },
+    {
+      "part_id": "part_055",
+      "expected_status": "insufficient_evidence",
+      "predicted_status": "needs_review",
+      "status_match": false
+    },
+    {
+      "part_id": "part_056",
+      "expected_status": "needs_review",
+      "predicted_status": "needs_review",
+      "status_match": true
+    }
+  ],
+  "evidence_rows": [
+    {
+      "query_id": "query_004_q1",
+      "part_id": "part_004",
+      "expected_evidence_ids": [
+        "03031-p12"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_005_q2",
+      "part_id": "part_005",
+      "expected_evidence_ids": [
+        "03031-p12"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_006_q3",
+      "part_id": "part_006",
+      "expected_evidence_ids": [
+        "03031-p12"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_007_q4",
+      "part_id": "part_007",
+      "expected_evidence_ids": [
+        "03031-p12",
+        "03031-p142",
+        "03031-p15"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12",
+        "03031-p15"
+      ],
+      "recall": 0.6666666666666666
+    },
+    {
+      "query_id": "query_012_q1",
+      "part_id": "part_012",
+      "expected_evidence_ids": [
+        "03031-p23",
+        "03031-p24",
+        "03031-p4"
+      ],
+      "hit_evidence_ids": [
+        "03031-p23",
+        "03031-p24",
+        "03031-p4"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_013_q2",
+      "part_id": "part_013",
+      "expected_evidence_ids": [
+        "03031-p17",
+        "03031-p4",
+        "03031-p8"
+      ],
+      "hit_evidence_ids": [
+        "03031-p4",
+        "03031-p8"
+      ],
+      "recall": 0.6666666666666666
+    },
+    {
+      "query_id": "query_014_q3",
+      "part_id": "part_014",
+      "expected_evidence_ids": [
+        "03031-p132",
+        "03031-p27",
+        "03031-p4"
+      ],
+      "hit_evidence_ids": [
+        "03031-p132",
+        "03031-p4"
+      ],
+      "recall": 0.6666666666666666
+    },
+    {
+      "query_id": "query_015_q4",
+      "part_id": "part_015",
+      "expected_evidence_ids": [
+        "03031-p10",
+        "03031-p11",
+        "03031-p28"
+      ],
+      "hit_evidence_ids": [
+        "03031-p10",
+        "03031-p11"
+      ],
+      "recall": 0.6666666666666666
+    },
+    {
+      "query_id": "query_018_q1",
+      "part_id": "part_018",
+      "expected_evidence_ids": [
+        "03031-p12"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_019_q2",
+      "part_id": "part_019",
+      "expected_evidence_ids": [
+        "03031-p12",
+        "03031-p5"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12",
+        "03031-p5"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_020_q3",
+      "part_id": "part_020",
+      "expected_evidence_ids": [
+        "03031-p12",
+        "03031-p5"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12",
+        "03031-p5"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_021_q4",
+      "part_id": "part_021",
+      "expected_evidence_ids": [
+        "03031-p12",
+        "03031-p5",
+        "03031-p7"
+      ],
+      "hit_evidence_ids": [
+        "03031-p12",
+        "03031-p5",
+        "03031-p7"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_022_q5",
+      "part_id": "part_022",
+      "expected_evidence_ids": [
+        "03031-p119",
+        "03031-p123",
+        "03031-p14"
+      ],
+      "hit_evidence_ids": [
+        "03031-p14"
+      ],
+      "recall": 0.3333333333333333
+    },
+    {
+      "query_id": "query_024_q1",
+      "part_id": "part_024",
+      "expected_evidence_ids": [
+        "03031-p119",
+        "03031-p164",
+        "0303_financials-Balance Sheet-r26",
+        "0303_financials-Balance Sheet-r58"
+      ],
+      "hit_evidence_ids": [
+        "03031-p119",
+        "03031-p164",
+        "0303_financials-Balance Sheet-r26",
+        "0303_financials-Balance Sheet-r58"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_025_q2",
+      "part_id": "part_025",
+      "expected_evidence_ids": [
+        "03031-p122",
+        "0303_financials-Balance Sheet-r70",
+        "0303_financials-Balance Sheet-r71"
+      ],
+      "hit_evidence_ids": [
+        "03031-p122",
+        "0303_financials-Balance Sheet-r70",
+        "0303_financials-Balance Sheet-r71"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_026_q3",
+      "part_id": "part_026",
+      "expected_evidence_ids": [
+        "03031-p14",
+        "03031-p152",
+        "03031-p159"
+      ],
+      "hit_evidence_ids": [
+        "03031-p14",
+        "03031-p152",
+        "03031-p159"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_027_q4",
+      "part_id": "part_027",
+      "expected_evidence_ids": [
+        "03031-p119",
+        "03031-p164"
+      ],
+      "hit_evidence_ids": [
+        "03031-p119",
+        "03031-p164"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_028_q5",
+      "part_id": "part_028",
+      "expected_evidence_ids": [
+        "03031-p104",
+        "03031-p164",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "hit_evidence_ids": [
+        "03031-p164",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "recall": 0.6666666666666666
+    },
+    {
+      "query_id": "query_029_q6",
+      "part_id": "part_029",
+      "expected_evidence_ids": [
+        "03031-p119",
+        "0303_financials-Balance Sheet-r19",
+        "0303_financials-Balance Sheet-r20"
+      ],
+      "hit_evidence_ids": [
+        "03031-p119",
+        "0303_financials-Balance Sheet-r19",
+        "0303_financials-Balance Sheet-r20"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_030_q7",
+      "part_id": "part_030",
+      "expected_evidence_ids": [
+        "03031-p144",
+        "0303_financials-Balance Sheet-r24",
+        "0303_financials-Balance Sheet-r28"
+      ],
+      "hit_evidence_ids": [
+        "0303_financials-Balance Sheet-r24",
+        "0303_financials-Balance Sheet-r28"
+      ],
+      "recall": 0.6666666666666666
+    },
+    {
+      "query_id": "query_031_q8",
+      "part_id": "part_031",
+      "expected_evidence_ids": [
+        "03031-p122",
+        "03031-p14",
+        "03031-p159"
+      ],
+      "hit_evidence_ids": [
+        "03031-p14"
+      ],
+      "recall": 0.3333333333333333
+    },
+    {
+      "query_id": "query_033_q1",
+      "part_id": "part_033",
+      "expected_evidence_ids": [
+        "03031-p142",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "hit_evidence_ids": [
+        "03031-p142",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_034_q2",
+      "part_id": "part_034",
+      "expected_evidence_ids": [
+        "03031-p15",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "hit_evidence_ids": [
+        "03031-p15",
+        "0303_financials-Balance Sheet-r61"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_035_q3",
+      "part_id": "part_035",
+      "expected_evidence_ids": [
+        "03031-p142",
+        "03031-p16",
+        "0303_financials-Balance Sheet-r65",
+        "0303_financials-Cash Flow-r34"
+      ],
+      "hit_evidence_ids": [
+        "03031-p142",
+        "03031-p16",
+        "0303_financials-Cash Flow-r34"
+      ],
+      "recall": 0.75
+    },
+    {
+      "query_id": "query_036_q4",
+      "part_id": "part_036",
+      "expected_evidence_ids": [
+        "03031-p16",
+        "0303_financials-Balance Sheet-r32"
+      ],
+      "hit_evidence_ids": [
+        "03031-p16",
+        "0303_financials-Balance Sheet-r32"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_037_q5",
+      "part_id": "part_037",
+      "expected_evidence_ids": [
+        "0303_financials-Cash Flow-r2",
+        "0303_financials-Cash Flow-r27"
+      ],
+      "hit_evidence_ids": [
+        "0303_financials-Cash Flow-r2",
+        "0303_financials-Cash Flow-r27"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_038_q6",
+      "part_id": "part_038",
+      "expected_evidence_ids": [
+        "03031-p128",
+        "03031-p156",
+        "0303_financials-Cash Flow-r20"
+      ],
+      "hit_evidence_ids": [
+        "03031-p156"
+      ],
+      "recall": 0.3333333333333333
+    },
+    {
+      "query_id": "query_040_q1",
+      "part_id": "part_040",
+      "expected_evidence_ids": [
+        "03031-p10",
+        "03031-p11",
+        "03031-p9"
+      ],
+      "hit_evidence_ids": [
+        "03031-p10",
+        "03031-p9"
+      ],
+      "recall": 0.6666666666666666
+    },
+    {
+      "query_id": "query_040_q2",
+      "part_id": "part_040",
+      "expected_evidence_ids": [
+        "03031-p80",
+        "03031-p86",
+        "03031-p87",
+        "03031-p89"
+      ],
+      "hit_evidence_ids": [],
+      "recall": 0.0
+    },
+    {
+      "query_id": "query_041_q1",
+      "part_id": "part_041",
+      "expected_evidence_ids": [
+        "03031-p15",
+        "03031-p16",
+        "03031-p90",
+        "03031-p91"
+      ],
+      "hit_evidence_ids": [
+        "03031-p15",
+        "03031-p16",
+        "03031-p90",
+        "03031-p91"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_042_q1",
+      "part_id": "part_042",
+      "expected_evidence_ids": [
+        "03031-p15",
+        "03031-p156",
+        "03031-p16",
+        "03031-p91"
+      ],
+      "hit_evidence_ids": [
+        "03031-p15",
+        "03031-p91"
+      ],
+      "recall": 0.5
+    },
+    {
+      "query_id": "query_043_q1",
+      "part_id": "part_043",
+      "expected_evidence_ids": [
+        "03031-p156",
+        "0303_financials-Cash Flow-r2",
+        "0303_financials-Cash Flow-r27"
+      ],
+      "hit_evidence_ids": [
+        "03031-p156",
+        "0303_financials-Cash Flow-r2",
+        "0303_financials-Cash Flow-r27"
+      ],
+      "recall": 1.0
+    },
+    {
+      "query_id": "query_047_q3",
+      "part_id": "part_047",
+      "expected_evidence_ids": [
+        "03031-p13",
+        "03031-p15",
+        "03031-p156"
+      ],
+      "hit_evidence_ids": [
+        "03031-p15"
+      ],
+      "recall": 0.3333333333333333
+    },
+    {
+      "query_id": "query_056_q2",
+      "part_id": "part_056",
+      "expected_evidence_ids": [
+        "03031-p119",
+        "03031-p12",
+        "03031-p14"
+      ],
+      "hit_evidence_ids": [],
+      "recall": 0.0
+    }
+  ],
+  "interpretation": "Question-level results are present; part-level status remains an aggregate metric.",
+  "code_commit": "2b2e3ef3599a4b23911adf088241b645c0e2c4fe",
+  "judge_model": "deepseek-chat",
+  "review_model": "deepseek-chat",
+  "ground_truth_status": "draft_for_user_review",
+  "query_status_stage": "judgement_before_independent_review; may include deterministic fallback",
+  "query_missing_predictions": 0,
+  "query_duplicate_predictions": [],
+  "query_confusion_matrix": [
+    {
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "count": 16
+    },
+    {
+      "expected": "insufficient_evidence",
+      "predicted": "needs_review",
+      "count": 2
+    },
+    {
+      "expected": "insufficient_evidence",
+      "predicted": "refuted",
+      "count": 1
+    },
+    {
+      "expected": "partially_supported",
+      "predicted": "insufficient_evidence",
+      "count": 1
+    },
+    {
+      "expected": "partially_supported",
+      "predicted": "partially_supported",
+      "count": 3
+    },
+    {
+      "expected": "partially_supported",
+      "predicted": "supported",
+      "count": 1
+    },
+    {
+      "expected": "supported",
+      "predicted": "needs_review",
+      "count": 1
+    },
+    {
+      "expected": "supported",
+      "predicted": "partially_supported",
+      "count": 4
+    },
+    {
+      "expected": "supported",
+      "predicted": "supported",
+      "count": 26
+    }
+  ],
+  "status_distribution": {
+    "insufficient_evidence": 11,
+    "supported": 24,
+    "partially_supported": 8,
+    "refuted": 1,
+    "needs_review": 2
+  },
+  "claims_with_llm_errors": 2,
+  "llm_error_count": 6,
+  "llm_error_types": {
+    "OpenAIConnectionError": 6
+  },
+  "llm_errors_by_claim": [
+    {
+      "claim_id": "part_055",
+      "errors": [
+        "OpenAIConnectionError: Connection error.",
+        "OpenAIConnectionError: Connection error.",
+        "OpenAIConnectionError: Connection error."
+      ]
+    },
+    {
+      "claim_id": "part_056",
+      "errors": [
+        "OpenAIConnectionError: Connection error.",
+        "OpenAIConnectionError: Connection error.",
+        "OpenAIConnectionError: Connection error."
+      ]
+    }
+  ],
+  "review_unavailable_claims": 2,
+  "question_results_derived_from_relations": 0,
+  "previous_part_status_accuracy_proxy": 0.06521739130434782,
+  "part_accuracy_delta_percentage_points": 73.91304347826087,
+  "retrieval_scope": "Reused retrieval_reviewed_final.json; first 20 candidates per question; fresh DeepSeek selection, judgement and review."
+}

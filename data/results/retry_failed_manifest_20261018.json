@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.2",
+  "report": {
+    "report_id": "simulation3031_credit_assessment",
+    "file_name": "Simulation3031_Credit_Assessment.docx",
+    "file_type": "docx",
+    "chunk_count": 26,
+    "reviewed": true,
+    "review_removed_headings": 10
+  },
+  "parts": [
+    {
+      "part_id": "part_055",
+      "type": "unstructured",
+      "content": "No facility has been approved or committed under this simulated case.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 25
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "No facility has been approved or committed under this simulated case."
+      },
+      "queries": [
+        {
+          "query_id": "query_055_q4",
+          "text": "no facility approved or committed simulated case",
+          "terms": [
+            "facility approved",
+            "committed",
+            "simulated case"
+          ],
+          "top_k": 40
+        }
+      ]
+    },
+    {
+      "part_id": "part_056",
+      "type": "unstructured",
+      "content": "Case note: Loan application details, recommendation and approval status are fictional for demonstration; financial figures refer to the specified reporting years.",
+      "location": {
+        "type": "docx",
+        "file": "Simulation3031_Credit_Assessment.docx",
+        "paragraph": 26
+      },
+      "claim": {
+        "metric": null,
+        "value": null,
+        "unit": null,
+        "period": null,
+        "comparison_period": null,
+        "statement": "Loan application details, recommendation and approval status are fictional for demonstration; financial figures refer to the specified reporting years."
+      },
+      "queries": [
+        {
+          "query_id": "query_056_q1",
+          "text": "Case note loan application details recommendation approval status fictional demonstration",
+          "terms": [
+            "Case note",
+            "Loan application details",
+            "recommendation",
+            "approval status",
+            "fictional",
+            "demonstration"
+          ],
+          "top_k": 40
+        },
+        {
+          "query_id": "query_056_q2",
+          "text": "financial figures refer to the specified reporting years",
+          "terms": [
+            "financial figures",
+            "reporting years"
+          ],
+          "top_k": 40
+        }
+      ]
+    }
+  ]
+}
