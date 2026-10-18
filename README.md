@@ -103,6 +103,8 @@ flowchart TD
 
 `report-generator` 默认显示信贷报告正文及最终核验结果。当前样例包含 26 段正文、5 张原始表格、46 条声明和 55 个问题。启动和更新数据的命令见 [第五步说明](report-generator/README.md)。
 
+`data/results/` 只保留当前全量流程的真实输入、最终核验结果、ground truth 评估和网页数据，文件职责见 [结果目录说明](data/results/README.md)。本地 `test/` 与 `tests/` 目录由 `.gitignore` 排除；已有测试代码保留在本地。
+
 交互形式参考 Word 批注：
 
 - 在报告正文中标记可以追溯的内容。

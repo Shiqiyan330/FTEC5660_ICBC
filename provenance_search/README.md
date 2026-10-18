@@ -75,6 +75,8 @@ CSV、Excel 数据行号从 2 开始，PDF 页码与 TXT 段落序号从 1 开�
 
 ## 测试
 
+根目录 `tests/` 和 `test/` 由 `.gitignore` 排除，以下离线测试命令使用本地保留的测试代码。
+
 ```powershell
 conda run --no-capture-output -n FTEC5660_ICBC python -m pytest -q -p no:cacheprovider
 $env:PYTHONIOENCODING = "utf-8"

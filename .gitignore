@@ -8,3 +8,7 @@
 # Local pytest working files
 /.pytest-tmp/
 /pytest-cache-files-*/
+
+# Local test directories
+/test/
+/tests/

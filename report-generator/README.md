@@ -76,7 +76,7 @@ reviewed_query_manifest.json + verification_pipeline_llm_20261018.json + 原报�
 | `src/VerificationReport.jsx` | 报告正文、重叠声明、气泡定位、问题判断、证据与复核详情 |
 | `src/VerificationReport.css` | 对原版样式的扩展：状态颜色、报告表格、可滚动气泡和窄屏适配 |
 | `src/App.test.js` | 验证状态呈现、证据数量、来源链接、切换和错误重试 |
-| `../tests/test_verification_web_export.py` | 验证导出连接关系、证据去重和 DOCX 表格顺序 |
+| 本地 `../tests/test_verification_web_export.py` | 验证导出连接关系、证据去重和 DOCX 表格顺序；`tests/` 已取消 Git 跟踪 |
 | `src/PdfViewer.jsx` / `src/App.css` | 沿用 d94ae29 的 PDF 标注模板及样式；UI 文案改为英文 |
 
 `public/verification-report.json` 与 `public/sources/` 为同步产物，通过 `.gitignore` 排除。原始材料仍保存在仓库 `data/`。
