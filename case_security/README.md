@@ -6,8 +6,19 @@
 
 `approve_model_payload()` 仅接收同一个策略实例签发的文本，要求精确配置 HTTPS 地址，并检查用途、条数、长度和合并文本。`approve_model_data()` 检查调用方筛选出的结构化字段，逐层扫描、脱敏后再生成 JSON。默认没有远程地址。`BudgetedModel.invoke_data()` 将可信的程序指令和已审核的 JSON 分成两条消息，并在发送前预扣预算。原始文件、截图、密钥和未受控元数据不经该接口出站。应用日志只保留事件、决定和原因码。
 
+跨案件或实验组付费时，先在本地忽略目录初始化一个共享账本。`--cap-cny` 是本轮总预留额，需计入此前试跑的花费后再确定，上限为 ¥15。
+
 ```powershell
-python -m unittest -v case_security.test_policy case_security.test_budgeted_model
+python -m case_security.model_budget_ledger init --path .local/atomic-evaluation-budget.sqlite --cap-cny 14.90
+python -m case_security.model_budget_ledger status --path .local/atomic-evaluation-budget.sqlite --cap-cny 14.90
+```
+
+对每次原子核验传入同一 `--paid-budget-ledger .local/atomic-evaluation-budget.sqlite` 和 `--paid-ledger-cap-cny 14.90`，并用 `--paid-budget-cny`、`--max-paid-calls` 限制该次运行。数据仍须属于 `public_or_synthetic`。每次使用独立的输出路径，同时核对退出码、产物完整状态和运行指纹。
+
+账本只保存总额与已预留金额，精度为百万分之一元。`status` 只读显示总额、已预留额与剩余可预留额度。文本通过案件出站审核后，SQLite 串行提交预留，提交成功才发请求。供应商超时、返回错误或进程退出时保留已提交的预留。共享额度不足时，CLI 保留带 `complete: false` 的诊断并返回 `3`。账本缺失、不可用或总额不匹配时停止核验并返回 `2`。正式评测的所有组使用同一个本地账本文件。调用次数按单次核验计算。事务行为参见 [SQLite 事务](https://www.sqlite.org/lang_transaction.html)及[同步设置](https://www.sqlite.org/pragma.html#pragma_synchronous)。
+
+```powershell
+python -m pytest case_security/test_policy.py case_security/test_budgeted_model.py case_security/test_model_budget_ledger.py
 ```
 
 ## Go 影子网关

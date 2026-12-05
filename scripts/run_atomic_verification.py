@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from case_security import CasePolicy, PolicyError
 from case_security.budgeted_model import ENDPOINT, BudgetedModel, BudgetError, ModelRequestError
+from case_security.model_budget_ledger import BudgetLedgerError, ModelBudgetLedger
 from claim_verification.atomic import AtomicClaim, decompose_segment, report_segments
 from claim_verification.atomic_pipeline import AtomicVerifier, NumericBinding, TERM_VERSION
 from claim_verification.calibration import CalibrationError, CalibrationRouter, runtime_fingerprint
@@ -242,6 +243,8 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--paid-budget-cny", type=Decimal)
     parser.add_argument("--max-paid-calls", type=int, default=12)
+    parser.add_argument("--paid-budget-ledger", type=Path, help="share reservations across paid runs")
+    parser.add_argument("--paid-ledger-cap-cny", type=Decimal, help="cap of the initialized shared ledger")
     parser.add_argument("--visual-model", type=Path)
     parser.add_argument("--dense-model", type=Path, help="directory containing verified local E5 ONNX assets")
     parser.add_argument("--pdf-page-bm25", action="store_true",
@@ -264,6 +267,15 @@ def main():
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
+    if (args.paid_budget_ledger is None) != (args.paid_ledger_cap_cny is None):
+        parser.error("--paid-budget-ledger and --paid-ledger-cap-cny must be supplied together")
+    if args.paid_budget_ledger is not None:
+        if args.paid_budget_cny is None:
+            parser.error("--paid-budget-ledger requires --paid-budget-cny")
+        distinct_paths = (args.manifest, args.output, args.retrieval_output, args.calibration_artifact,
+                          args.primary_statement_scope)
+        if any(path is not None and path.resolve() == args.paid_budget_ledger.resolve() for path in distinct_paths):
+            parser.error("--paid-budget-ledger must be separate from inputs and outputs")
     if args.visual_model is None and args.visual_base_model is not None:
         parser.error("--visual-base-model requires --visual-model")
     if (args.primary_statement_scope is None) != (args.primary_statement_scope_sha256 is None):
@@ -298,7 +310,10 @@ def main():
             parser.error("Missing DeepSeek evaluation credential")
 
         def model_for(policy):
-            return BudgetedModel(policy, api_key=key, budget_cny=args.paid_budget_cny, max_calls=args.max_paid_calls)
+            ledger = (ModelBudgetLedger(args.paid_budget_ledger, cap_cny=args.paid_ledger_cap_cny)
+                      if args.paid_budget_ledger is not None else None)
+            return BudgetedModel(policy, api_key=key, budget_cny=args.paid_budget_cny,
+                                 max_calls=args.max_paid_calls, ledger=ledger)
 
     visual = None if args.visual_model is None else ColQwenEncoder(
         args.visual_model, max_visual_tokens=args.visual_tokens, revision=args.visual_revision,
@@ -329,6 +344,8 @@ def main():
         parser.exit(2, f"Calibration could not be enabled ({exc})\n")
     except StatementScopeError as exc:
         parser.exit(2, f"Primary statement scope requires manual review ({exc})\n")
+    except BudgetLedgerError as exc:
+        parser.exit(2, f"Paid evaluation stopped ({exc})\n")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     output = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     args.output.write_bytes(output)

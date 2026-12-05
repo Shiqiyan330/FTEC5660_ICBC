@@ -8,6 +8,8 @@ from types import SimpleNamespace
 import httpx
 from openai import OpenAI, OpenAIError
 
+from case_security.model_budget_ledger import MAX_BUDGET_CNY
+
 
 ENDPOINT = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-v4-flash"
@@ -26,8 +28,8 @@ class ModelRequestError(RuntimeError):
 
 class BudgetedModel:
     def __init__(self, policy, *, api_key: str, budget_cny: Decimal, max_calls: int = 12,
-                 max_output_tokens: int = 600, client=None):
-        if not budget_cny.is_finite() or not 0 < budget_cny <= 15 or max_calls < 1 or max_output_tokens < 1:
+                 max_output_tokens: int = 600, client=None, ledger=None):
+        if not budget_cny.is_finite() or not 0 < budget_cny <= MAX_BUDGET_CNY or max_calls < 1 or max_output_tokens < 1:
             raise ValueError("Expected bounded paid evaluation settings")
         self.policy = policy
         self.client = client or OpenAI(
@@ -37,6 +39,7 @@ class BudgetedModel:
         self.budget_cny = budget_cny
         self.max_calls = max_calls
         self.max_output_tokens = max_output_tokens
+        self.ledger = ledger
         self.calls = 0
         self.budget_denials = 0
         self.prompt_tokens = self.completion_tokens = 0
@@ -65,6 +68,9 @@ class BudgetedModel:
         if self.calls >= self.max_calls or self.reserved_cny + reservation > self.budget_cny:
             self.budget_denials += 1
             raise BudgetError("paid_evaluation_limit_reached")
+        if self.ledger is not None and not self.ledger.reserve(reservation):
+            self.budget_denials += 1
+            raise BudgetError("shared_evaluation_budget_limit_reached")
         self.calls += 1
         self.reserved_cny += reservation
         try:

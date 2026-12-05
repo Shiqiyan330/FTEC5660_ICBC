@@ -14,12 +14,13 @@ from docx import Document
 
 from case_security import CaseLimits, CasePolicy, PolicyError
 from case_security.budgeted_model import ENDPOINT, BudgetError, BudgetedModel, ModelRequestError
+from case_security.model_budget_ledger import BudgetLedgerError, ModelBudgetLedger
 from claim_verification.atomic import AtomicClaim, report_segments
 from scripts import run_atomic_verification as runner
 
 
 class BudgetedModelTests(unittest.TestCase):
-    def setup_model(self, *, policy=None, max_calls=2, fail=False, finish="stop"):
+    def setup_model(self, *, policy=None, max_calls=2, fail=False, finish="stop", ledger=None):
         self.calls = []
 
         def create(**request):
@@ -35,7 +36,8 @@ class BudgetedModelTests(unittest.TestCase):
         client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
         if policy is None:
             policy = CasePolicy("case-public", Path(__file__).resolve().parent, (), allowed_endpoints=[ENDPOINT])
-        return BudgetedModel(policy, api_key="fixture", budget_cny=Decimal(1), max_calls=max_calls, client=client)
+        return BudgetedModel(policy, api_key="fixture", budget_cny=Decimal(1), max_calls=max_calls, client=client,
+                             ledger=ledger)
 
     def test_nested_model_text_is_masked_before_serialization(self):
         model = self.setup_model()
@@ -89,6 +91,27 @@ class BudgetedModelTests(unittest.TestCase):
         self.assertEqual(usage["finish_reasons"], {"length": 1})
         self.assertEqual(usage["completion_tokens"], 5)
 
+    def test_shared_ledger_debit_survives_failed_request_and_blocks_next_model(self):
+        with TemporaryDirectory(dir=Path.cwd()) as directory:
+            path = Path(directory) / "budget.sqlite"
+            cap = Decimal("0.009")
+            ledger = ModelBudgetLedger.initialize(path, cap_cny=cap)
+            model = self.setup_model(fail=True, ledger=ledger)
+            with self.assertRaisesRegex(ModelRequestError, "^provider_request_failed$"):
+                model.invoke_data("Trusted instructions", {"data": "sample"})
+            self.assertEqual(len(self.calls), 1)
+
+            next_model = self.setup_model(ledger=ModelBudgetLedger(path, cap_cny=cap))
+            with self.assertRaisesRegex(BudgetError, "^shared_evaluation_budget_limit_reached$"):
+                next_model.invoke_data("Trusted instructions", {"data": "sample"})
+            self.assertEqual(self.calls, [])
+            self.assertEqual(next_model.usage()["budget_denials"], 1)
+
+            path.unlink()
+            with self.assertRaisesRegex(BudgetLedgerError, "^budget_ledger_unavailable$"):
+                next_model.invoke_data("Trusted instructions", {"data": "sample"})
+            self.assertEqual(self.calls, [])
+
     def test_denied_claim_budget_marks_cli_artifacts_incomplete(self):
         with TemporaryDirectory(dir=Path.cwd()) as directory:
             root = Path(directory)
@@ -113,27 +136,36 @@ class BudgetedModelTests(unittest.TestCase):
             case_path.write_text(manifest.model_dump_json(), encoding="utf-8")
             create = Mock(side_effect=AssertionError("Budget denial should prevent sending"))
             client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
-            argv = [
+            args = [
                 "run_atomic_verification.py", str(case_path), "--source-root", str(root),
                 "--output", str(prediction_path), "--retrieval-output", str(retrieval_path),
-                "--paid-budget-cny", "0.0001",
             ]
-            error = StringIO()
-            with (patch.object(sys, "argv", argv), patch.dict("os.environ", {"DEEPSEEK_API_KEY": "fixture"}),
-                  patch.object(runner, "load_dotenv"),
-                  patch("case_security.budgeted_model.OpenAI", return_value=client), redirect_stdout(StringIO()),
-                  redirect_stderr(error), self.assertRaises(SystemExit) as failed):
-                runner.main()
-            self.assertEqual(failed.exception.code, 3, error.getvalue())
-            create.assert_not_called()
-            prediction = json.loads(prediction_path.read_bytes())
-            retrieval = json.loads(retrieval_path.read_bytes())
-            self.assertFalse(prediction["complete"])
-            self.assertFalse(retrieval["complete"])
-            self.assertEqual(prediction["metrics"]["usage"]["budget_denials"], 1)
-            self.assertEqual(prediction["metrics"]["usage"]["calls"], 0)
-            self.assertEqual(prediction["results"][0]["reason_code"], "model_budget_exhausted")
-            self.assertEqual(retrieval["results"][0]["query_id"], "warehouse")
+            ledger_path = root / "budget.sqlite"
+            ModelBudgetLedger.initialize(ledger_path, cap_cny=Decimal("0.0001"))
+            limits = {
+                "local": ["--paid-budget-cny", "0.0001"],
+                "shared": ["--paid-budget-cny", "1", "--paid-budget-ledger", str(ledger_path),
+                           "--paid-ledger-cap-cny", "0.0001"],
+            }
+            for limit, settings in limits.items():
+                with self.subTest(limit=limit):
+                    error = StringIO()
+                    with (patch.object(sys, "argv", [*args, *settings]),
+                          patch.dict("os.environ", {"DEEPSEEK_API_KEY": "fixture"}),
+                          patch.object(runner, "load_dotenv"),
+                          patch("case_security.budgeted_model.OpenAI", return_value=client),
+                          redirect_stdout(StringIO()), redirect_stderr(error), self.assertRaises(SystemExit) as failed):
+                        runner.main()
+                    self.assertEqual(failed.exception.code, 3, error.getvalue())
+                    create.assert_not_called()
+                    prediction = json.loads(prediction_path.read_bytes())
+                    retrieval = json.loads(retrieval_path.read_bytes())
+                    self.assertFalse(prediction["complete"])
+                    self.assertFalse(retrieval["complete"])
+                    self.assertEqual(prediction["metrics"]["usage"]["budget_denials"], 1)
+                    self.assertEqual(prediction["metrics"]["usage"]["calls"], 0)
+                    self.assertEqual(prediction["results"][0]["reason_code"], "model_budget_exhausted")
+                    self.assertEqual(retrieval["results"][0]["query_id"], "warehouse")
 
 
 if __name__ == "__main__":
