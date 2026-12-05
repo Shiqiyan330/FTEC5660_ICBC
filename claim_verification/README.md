@@ -69,6 +69,20 @@ v2 的校准器根据证据数量、是否含工具轨迹、反证检索和重�
 
 方法参考 [概率校准的独立数据要求](https://scikit-learn.org/stable/modules/calibration.html)、[风险与覆盖率的选择性分类](https://arxiv.org/abs/1705.08500)。
 
+## 反思配对评估
+
+从同一次完整、启用反思且未启用校准的 v2 运行提取首轮与反思后裁决。首轮裁决仅用于离线评估。每条触发声明记录三态裁决、首轮定位证据及计算日志计数、触发原因、复验证据 ID 和两段耗时。关闭反思仍会将高重要性声明转人工。
+
+沿用校准金标的双审和仲裁格式，冻结 `blind` 金标文件及其 SHA-256。每个 `--run` 指向一个完整报告结果，核验配置与金标声明集合须一致。把金标、原始运行和评估结果保存在本地工作目录。
+
+```powershell
+python scripts/evaluate_atomic_reflection.py --gold .local/reflection-gold.json `
+  --gold-sha256 FROZEN_GOLD_SHA256 --run .local/report-1.json `
+  --run .local/report-2.json --output .local/reflection-assessment.json
+```
+
+评估固定同一个触发集合，汇总首轮和最终裁决的覆盖率、错误 `Verified`、实证位置与重算日志覆盖、净纠错率和高重要性改坏数。转为 `Abstain` 只有在人工金标为 `Abstain` 时计为纠错。其他转人工另计。反思耗时报告触发样本的 p95，范围从启动反证检索到产生最终裁决；两段耗时都按单条声明计量。结果仅含配置指纹、金标文件指纹和汇总指标。
+
 ## Todo
 
 - [x] 为三阶段提供输出结构、校验返回 ID，并对格式错误重试。

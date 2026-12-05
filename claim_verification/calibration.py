@@ -99,7 +99,7 @@ def _key(record) -> tuple[str, str]:
     return _digest(record.report_sha256), _identifier(record.atomic_claim_id)
 
 
-def _reviewed(labels, results) -> dict[str, list[tuple]]:
+def _reviewed(labels, results, *, prediction_split: Split | None = None) -> dict[str, list[tuple]]:
     by_key = {}
     issuer_split = {}
     report_assignment = {}
@@ -126,16 +126,18 @@ def _reviewed(labels, results) -> dict[str, list[tuple]]:
                 raise ValueError("unexpected_adjudication")
             truth = label.ratings[0]
         by_key[key] = (label, truth)
-    cohorts: dict[str, list[tuple]] = {name: [] for name in ("development", "calibration", "blind")}
+    splits = [prediction_split] if prediction_split is not None else ["development", "calibration", "blind"]
+    cohorts: dict[str, list[tuple]] = {name: [] for name in splits}
+    expected = {key for key, (label, _) in by_key.items() if label.split in cohorts}
     matched = set()
     for result in results:
         key = _key(result)
-        if key in matched or key not in by_key:
+        if key in matched or key not in expected:
             raise ValueError("calibration_predictions_mismatch")
         matched.add(key)
         label, truth = by_key[key]
         cohorts[label.split].append((key, label, truth, result))
-    if matched != set(by_key) or not all(cohorts.values()):
+    if matched != expected or not all(cohorts.values()):
         raise ValueError("calibration_split_coverage_missing")
     return cohorts
 

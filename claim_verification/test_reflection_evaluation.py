@@ -1,0 +1,159 @@
+import json
+import unittest
+from dataclasses import asdict
+from hashlib import sha256
+
+from claim_verification.atomic import AtomicClaim
+from claim_verification.atomic_pipeline import AtomicVerifier
+from scripts.evaluate_atomic_reflection import evaluate
+
+
+REPORT_DIGEST = "a" * 64
+ANCHOR = {"filename": "fixture.docx", "document_sha256": REPORT_DIGEST, "paragraph": 1}
+
+
+def _evidence(identifier, sentence):
+    return {"evidence_id": identifier, "source_file": "fixture.pdf", "location": {"page": 1}, "content": sentence}
+
+
+class _FixtureSearch:
+    def search(self, query, *, top_k, query_type):
+        source = _evidence("support", "Initial supporting statement")
+        counter = _evidence("counter", "Counter-evidence statement")
+        return {query_type: [source if query_type == "supporting" else counter]}
+
+
+class _FixtureModel:
+    def __init__(self, relation, identifier, quote, *, scope_aligned=True, absence_coverage=False):
+        self.relation, self.identifier, self.quote = relation, identifier, quote
+        self.scope_aligned = scope_aligned
+        self.absence_coverage = absence_coverage
+
+    def invoke_data(self, prompt, data, *, purpose):
+        return json.dumps({"relation": self.relation, "scope_aligned": self.scope_aligned,
+                           "absence_coverage": self.absence_coverage,
+                           "citations": {self.identifier: self.quote}, "reason": "Synthetic judgement"})
+
+
+class ReflectionEvaluationTests(unittest.TestCase):
+    def test_same_run_pair_and_high_materiality_fallback(self):
+        claim = AtomicClaim(atomic_claim_id="a1", parent_claim_id="p1", anchor=ANCHOR, quote="Synthetic claim",
+                            claim_type="borrower_fact", question="Document question", high_materiality=True)
+        judge = _FixtureModel("supports", "e1", "Initial supporting statement")
+        critic = _FixtureModel("refutes", "e2", "Counter-evidence statement")
+        result, _ = AtomicVerifier(_FixtureSearch(), judge=judge, critic=critic).verify(claim)
+        self.assertEqual(result.decision, "Contradicted")
+        self.assertEqual(result.evidence_ids, ("counter",))
+        pair = result.reflection
+        self.assertEqual(pair["first_pass"], {
+            "decision": "Verified", "located_evidence_count": 1, "calculation_trace_count": 0,
+        })
+        self.assertEqual(pair["trigger"], "high_materiality")
+        self.assertEqual(pair["new_ids"], ["counter"])
+        self.assertGreaterEqual(pair["first_pass_elapsed_ns"], 0)
+        self.assertGreaterEqual(pair["reflection_elapsed_ns"], 0)
+        self.assertNotIn(claim.quote, json.dumps(pair))
+        disabled, _ = AtomicVerifier(_FixtureSearch(), judge=judge, reflection=False).verify(claim)
+        self.assertEqual(disabled.decision, "Abstain")
+        self.assertEqual(disabled.reason_code, "mandatory_reflection_disabled")
+        self.assertIsNone(disabled.reflection)
+
+    def test_new_evidence_can_change_the_effect_of_the_same_relation(self):
+        claim = AtomicClaim(atomic_claim_id="a1", parent_claim_id="p1", anchor=ANCHOR, quote="Synthetic claim",
+                            claim_type="borrower_fact", question="Document question", high_materiality=True)
+        support = _FixtureModel("supports", "e1", "Initial supporting statement")
+        different_scope = _FixtureModel("supports", "e2", "Counter-evidence statement", scope_aligned=False)
+        rejected, _ = AtomicVerifier(_FixtureSearch(), judge=support, critic=different_scope).verify(claim)
+        self.assertEqual((rejected.reflection["first_pass"]["decision"], rejected.decision), ("Verified", "Abstain"))
+        self.assertEqual(rejected.evidence_ids, ("counter",))
+
+        coverage = _FixtureModel("supports", "e2", "Counter-evidence statement", absence_coverage=True)
+        absence = claim.model_copy(update={"absence_claim": True})
+        verified, _ = AtomicVerifier(_FixtureSearch(), judge=support, critic=coverage).verify(absence)
+        self.assertEqual((verified.reflection["first_pass"]["decision"], verified.decision), ("Abstain", "Verified"))
+
+    def test_new_opposite_relation_remains_auditable_when_both_abstain(self):
+        claim = AtomicClaim(atomic_claim_id="a1", parent_claim_id="p1", anchor=ANCHOR, quote="Synthetic claim",
+                            claim_type="borrower_fact", question="Document question", high_materiality=True)
+        support = _FixtureModel("supports", "e1", "Initial supporting statement", scope_aligned=False)
+        objection = _FixtureModel("refutes", "e2", "Counter-evidence statement", scope_aligned=False)
+        result, _ = AtomicVerifier(_FixtureSearch(), judge=support, critic=objection).verify(claim)
+        self.assertEqual((result.reflection["first_pass"]["decision"], result.decision), ("Abstain", "Abstain"))
+        self.assertEqual((result.reflection["initial_relation"], result.reflection["review_relation"]),
+                         ("supports", "refutes"))
+        self.assertEqual(result.evidence_ids, ("counter",))
+
+    def _fixture(self):
+        observations = [
+            ("Verified", "Contradicted", "Contradicted", "high_materiality"),
+            ("Verified", "Abstain", "Verified", "high_materiality"),
+            ("Verified", "Abstain", "Contradicted", "anomaly"),
+            ("Verified", "Abstain", "Abstain", "anomaly"),
+            ("Abstain", "Verified", "Verified", "anomaly"),
+            ("Verified", "Verified", "Verified", None),
+        ]
+        evidence = _evidence("counter", "Confidential synthetic source text")
+        run = {"schema_version": "2.0", "complete": True, "pipeline_fingerprint": "b" * 64,
+               "calibration": {"artifact_sha256": None}, "report": "fixture.docx",
+               "document_sha256": {"fixture.docx": REPORT_DIGEST}, "evidence": {"counter": evidence}, "results": []}
+        labels = []
+        for index, (before, after, expected, trigger) in enumerate(observations):
+            identifier = f"claim-{index}"
+            pair = None if trigger is None else {
+                "pair_version": 1, "round": 1, "trigger": trigger, "counter_evidence_ids": ["counter"],
+                "new_ids": ["counter"], "first_pass_elapsed_ns": 1_000_000 * (index + 1),
+                "reflection_elapsed_ns": 2_000_000 * (index + 1), "first_pass": {
+                    "decision": before, "located_evidence_count": int(before != "Abstain"),
+                    "calculation_trace_count": 0,
+                },
+            }
+            run["results"].append({
+                "atomic_claim_id": identifier, "anchor": ANCHOR, "decision": after,
+                "evidence_ids": [] if after == "Abstain" else ["counter"], "calculation_trace_ids": [],
+                "reason_code": "synthetic_fixture", "reflection": pair,
+            })
+            labels.append({
+                "issuer_id": "synthetic issuer", "report_id": "fixture report", "report_sha256": REPORT_DIGEST,
+                "atomic_claim_id": identifier, "split": "blind", "ratings": [
+                    {"reviewer_id": f"reviewer-{reviewer}", "decision": expected, "serious_if_wrong": True}
+                    for reviewer in (1, 2)
+                ],
+            })
+        gold = json.dumps({"source": "independent_human_review", "labels": labels}).encode()
+        return run, gold, sha256(gold).hexdigest()
+
+    def test_fixed_cohort_and_evidence_metrics(self):
+        run, gold, fingerprint = self._fixture()
+        evaluation = evaluate([run], gold, fingerprint)
+        self.assertEqual(evaluation["blind_claim_count"], 6)
+        self.assertEqual(evaluation["triggered_count"], 5)
+        self.assertEqual(evaluation["corrected_count"], 3)
+        self.assertEqual(evaluation["regressed_count"], 1)
+        self.assertEqual(evaluation["high_materiality_regressed_count"], 1)
+        self.assertEqual(evaluation["wrong_explicit_to_human_count"], 1)
+        self.assertEqual(evaluation["correct_explicit_to_human_count"], 1)
+        self.assertEqual(evaluation["net_correction_rate"], .4)
+        self.assertEqual(evaluation["first_pass"]["false_verified_count"], 3)
+        self.assertEqual(evaluation["final_pass"]["false_verified_count"], 0)
+        self.assertEqual(evaluation["final_pass"]["explicit_with_located_evidence_count"], 2)
+        self.assertEqual(evaluation["final_explicit_citing_new_evidence_count"], 2)
+        self.assertEqual(evaluation["first_pass_p95_ms"], 5)
+        self.assertEqual(evaluation["reflection_added_p95_ms"], 10)
+        self.assertEqual(evaluation["paired_total_p95_ms"], 15)
+        self.assertNotIn(run["evidence"]["counter"]["content"], json.dumps(evaluation))
+
+    def test_rejects_unfrozen_missing_or_calibrated_cases(self):
+        run, gold, fingerprint = self._fixture()
+        with self.assertRaisesRegex(ValueError, "frozen label"):
+            evaluate([run], gold, "0" * 64)
+        run["calibration"]["artifact_sha256"] = "c" * 64
+        with self.assertRaisesRegex(ValueError, "uncalibrated"):
+            evaluate([run], gold, fingerprint)
+        run["calibration"]["artifact_sha256"] = None
+        run["results"].pop()
+        with self.assertRaisesRegex(ValueError, "coverage_missing"):
+            evaluate([run], gold, fingerprint)
+
+
+if __name__ == "__main__":
+    unittest.main()

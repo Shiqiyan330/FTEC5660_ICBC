@@ -3,6 +3,7 @@
 import re
 from dataclasses import dataclass, field
 from decimal import Decimal
+from time import perf_counter_ns
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -192,13 +193,36 @@ class AtomicVerifier:
         }, None
 
     def verify(self, claim: AtomicClaim, *, on_retrieved=None) -> tuple[AtomicResult, list[dict]]:
+        started = perf_counter_ns()
+        reflection_started = None
+
         def result(decision, code, reason, ids=(), calculation=None, reflection=None):
             traces = () if calculation is None else tuple(
                 record["tool_run_id"] for record in calculation.values() if record.get("tool_run_id")
             )
+            if reflection is not None and reflection_started is not None:
+                reflection["reflection_elapsed_ns"] = perf_counter_ns() - reflection_started
             return AtomicResult(claim.atomic_claim_id, claim.parent_claim_id, decision, code, reason,
                                 tuple(ids), traces, calculation, reflection,
                                 anchor=claim.anchor.model_dump(mode="json"), quote=claim.quote)
+
+        def resolve(assessment, model_error, reflection=None):
+            if numeric:
+                if calculation is None:
+                    return result("Abstain", error, "A replayable comparison is required", reflection=reflection)
+                passed = calculation["comparison"]["status"] == "pass"
+                ids = self.bindings[claim.atomic_claim_id].evidence_ids
+                return result("Verified" if passed else "Contradicted", "tool_comparison",
+                              "Compared against case-scoped source cells", ids, calculation, reflection)
+            if assessment.scope_aligned and assessment.relation == "refutes":
+                decision, reason_code = "Contradicted", "located_counter_evidence"
+            elif (assessment.scope_aligned and assessment.relation == "supports"
+                  and (not claim.absence_claim or assessment.absence_coverage)):
+                decision, reason_code = "Verified", "located_support"
+            else:
+                decision, reason_code = "Abstain", "unsupported_or_conflicting"
+            return result(decision, model_error or reason_code, assessment.reason, assessment.citations,
+                          reflection=reflection)
 
         if claim.prospective:
             return result("Abstain", "prospective", "Forecast or recommendation needs human assessment"), []
@@ -226,11 +250,24 @@ class AtomicVerifier:
         reflection = None
         final = initial
         if self.reflection and (claim.high_materiality or anomaly):
+            first = resolve(initial, judgement_error)
+            reflection_started = perf_counter_ns()
             counter = self._retrieve(claim, _targeted_query(claim), "refuting")
             new_ids = [item["evidence_id"] for item in counter if item["evidence_id"] not in evidence]
             evidence.update({item["evidence_id"]: item for item in counter})
-            reflection = {"round": 1, "trigger": "high_materiality" if claim.high_materiality else "anomaly",
-                          "counter_evidence_ids": [item["evidence_id"] for item in counter], "new_ids": new_ids}
+            reflection = {
+                "round": 1,
+                "trigger": "high_materiality" if claim.high_materiality else "anomaly",
+                "counter_evidence_ids": [item["evidence_id"] for item in counter],
+                "new_ids": new_ids,
+                "pair_version": 1,
+                "first_pass": {
+                    "decision": first.decision,
+                    "located_evidence_count": len(set(first.evidence_ids)),
+                    "calculation_trace_count": len(set(first.calculation_trace_ids)),
+                },
+                "first_pass_elapsed_ns": reflection_started - started,
+            }
             if numeric:
                 checked, new_error = self._numeric(claim, evidence)
                 reflection["tool_replay_matches"] = calculation is not None and checked == calculation
@@ -256,7 +293,8 @@ class AtomicVerifier:
                 if recheck.error:
                     judgement_error = recheck.error
                     final = reconsidered
-                elif reconsidered.relation != initial.relation:
+                elif (reconsidered.relation != initial.relation
+                      or resolve(reconsidered, None).decision != first.decision):
                     if set(reconsidered.citations).intersection(new_ids):
                         final = reconsidered
                         judgement_error = None
@@ -265,19 +303,4 @@ class AtomicVerifier:
         if claim.high_materiality and not self.reflection:
             return result("Abstain", "mandatory_reflection_disabled", "High materiality requires counter-evidence review",
                           reflection=reflection), list(evidence.values())
-        if numeric:
-            if calculation is None:
-                return result("Abstain", error, "A replayable comparison is required", reflection=reflection), list(evidence.values())
-            passed = calculation["comparison"]["status"] == "pass"
-            ids = self.bindings[claim.atomic_claim_id].evidence_ids
-            return result("Verified" if passed else "Contradicted", "tool_comparison",
-                          "Compared against case-scoped source cells", ids, calculation, reflection), list(evidence.values())
-
-        if final.scope_aligned and final.relation == "refutes":
-            decision, reason_code = "Contradicted", "located_counter_evidence"
-        elif final.scope_aligned and final.relation == "supports" and (not claim.absence_claim or final.absence_coverage):
-            decision, reason_code = "Verified", "located_support"
-        else:
-            decision, reason_code = "Abstain", "unsupported_or_conflicting"
-        return result(decision, judgement_error or reason_code, final.reason, final.citations,
-                      reflection=reflection), list(evidence.values())
+        return resolve(final, judgement_error, reflection), list(evidence.values())

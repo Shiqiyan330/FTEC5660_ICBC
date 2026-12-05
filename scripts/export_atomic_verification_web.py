@@ -164,7 +164,8 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
         reflection = result.reflection
         if reflection is not None:
             reflection = {key: value for key, value in reflection.items()
-                          if key not in {"counter_evidence_ids", "new_ids"}}
+                          if key in {"round", "trigger", "tool_replay_matches", "counter_assessment",
+                                     "initial_relation", "review_relation"}}
         claims.append({
             "claim_id": result.atomic_claim_id, "parent_claim_id": result.parent_claim_id,
             "content": result.quote, "status": result.decision, "reason_code": result.reason_code,
