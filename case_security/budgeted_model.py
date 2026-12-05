@@ -1,6 +1,8 @@
 """Explicit, bounded provider access for approved public evaluation cases."""
 
+from collections import Counter
 from decimal import Decimal
+import re
 from types import SimpleNamespace
 
 import httpx
@@ -11,6 +13,7 @@ ENDPOINT = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-v4-flash"
 INPUT_RATE = Decimal("2") / 1_000_000
 OUTPUT_RATE = Decimal("8") / 1_000_000
+FINISH_REASONS = {"stop", "length", "content_filter", "tool_calls", "insufficient_system_resource"}
 
 
 class BudgetError(ValueError):
@@ -37,6 +40,8 @@ class BudgetedModel:
         self.calls = 0
         self.prompt_tokens = self.completion_tokens = 0
         self.reserved_cny = Decimal(0)
+        self.reported_models = Counter()
+        self.finish_reasons = Counter()
 
     def invoke(self, prompt):
         reviewed = self.policy.review_text(prompt)
@@ -71,9 +76,21 @@ class BudgetedModel:
         if response.usage:
             self.prompt_tokens += response.usage.prompt_tokens
             self.completion_tokens += response.usage.completion_tokens
-        if not response.choices or not isinstance(response.choices[0].message.content, str):
+        reported_model = getattr(response, "model", None)
+        if isinstance(reported_model, str) and re.fullmatch(r"[a-zA-Z0-9._-]{1,96}", reported_model):
+            self.reported_models[reported_model] += 1
+        if not response.choices:
             raise ModelRequestError("provider_response_invalid")
-        return SimpleNamespace(content=response.choices[0].message.content)
+        choice = response.choices[0]
+        finish = getattr(choice, "finish_reason", None)
+        self.finish_reasons[finish if isinstance(finish, str) and finish in FINISH_REASONS else "other"] += 1
+        if finish == "length":
+            raise ModelRequestError("provider_output_truncated")
+        if finish in {"content_filter", "tool_calls", "insufficient_system_resource"}:
+            raise ModelRequestError("provider_response_incomplete")
+        if not isinstance(choice.message.content, str):
+            raise ModelRequestError("provider_response_invalid")
+        return SimpleNamespace(content=choice.message.content)
 
     def usage(self):
         return {
@@ -81,4 +98,5 @@ class BudgetedModel:
             "completion_tokens": self.completion_tokens,
             "list_price_cny": str(self.prompt_tokens * INPUT_RATE + self.completion_tokens * OUTPUT_RATE),
             "reserved_cny": str(self.reserved_cny), "budget_cny": str(self.budget_cny),
+            "reported_models": dict(self.reported_models), "finish_reasons": dict(self.finish_reasons),
         }

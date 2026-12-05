@@ -129,13 +129,14 @@ function ClaimDetails({ claim, evidenceById, index, count, onMove, onClose, styl
         <div className="evidence-heading"><h2>Selected evidence</h2><span>Showing {shown.length} / {claim.evidence.length}</span></div>
         {shown.map((reference, i) => {
           const item = evidenceById[reference.evidence_id];
+          const excerpt = reference.quote || item.content.slice(0, 260);
           return <article className={`evidence-card ${focusedEvidence === item.evidence_id ? 'focused' : ''}`} id={`evidence-${item.evidence_id}`} key={item.evidence_id}>
             <div className="evidence-number">{String(i + 1).padStart(2, '0')}<span>{RELATION[reference.support_relation] || reference.support_relation}</span></div>
             <a href={asset(item.url)} target="_blank" rel="noreferrer">{item.source_file} ↗</a>
             <p className="source-location">{sourceLocation(item.location)}</p>
             <code>{item.evidence_id}</code>
-            <p className="evidence-preview">{item.content.slice(0, 260)}{item.content.length > 260 ? '…' : ''}</p>
-            {item.content.length > 260 && <details open={focusedEvidence === item.evidence_id}><summary>Read full source text</summary><p className="evidence-text">{item.content}</p></details>}
+            <p className="evidence-preview">{excerpt}{!reference.quote && item.content.length > 260 ? '…' : ''}</p>
+            {item.content !== excerpt && <details open={focusedEvidence === item.evidence_id}><summary>Read full source text</summary><p className="evidence-text">{item.content}</p></details>}
           </article>;
         })}
         {!shown.length && <p>No evidence selected.</p>}

@@ -6,6 +6,11 @@ from pydantic import BaseModel
 
 T = TypeVar("T", bound=BaseModel)
 
+
+class EmptyModelOutput(ValueError):
+    """The provider did not emit any content for the JSON contract."""
+
+
 STATUS_ALIASES = {
     "not_supported": "insufficient_evidence",
     "unsupported": "insufficient_evidence",
@@ -65,6 +70,8 @@ def invoke_json(llm: Any, prompt: str, schema: type[T], *,
         if text.startswith("```"):
             text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
         try:
+            if not text:
+                raise EmptyModelOutput("The response was blank")
             parsed = json.loads(text)
             result = schema.model_validate(_normalize(parsed) if data is None else parsed)
             if validate:

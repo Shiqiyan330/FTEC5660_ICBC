@@ -11,7 +11,7 @@ from case_security.budgeted_model import ENDPOINT, BudgetError, BudgetedModel, M
 
 
 class BudgetedModelTests(unittest.TestCase):
-    def setup_model(self, *, policy=None, max_calls=2, fail=False):
+    def setup_model(self, *, policy=None, max_calls=2, fail=False, finish="stop"):
         self.calls = []
 
         def create(**request):
@@ -20,7 +20,8 @@ class BudgetedModelTests(unittest.TestCase):
                 raise httpx.ReadTimeout("potentially sensitive upstream details")
             return SimpleNamespace(
                 usage=SimpleNamespace(prompt_tokens=20, completion_tokens=5),
-                choices=[SimpleNamespace(message=SimpleNamespace(content="{}"))],
+                model="fixture-model-v1",
+                choices=[SimpleNamespace(message=SimpleNamespace(content="{}"), finish_reason=finish)],
             )
 
         client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
@@ -69,6 +70,15 @@ class BudgetedModelTests(unittest.TestCase):
             model.invoke_data("Trusted instructions", {"data": "sample"})
         self.assertEqual(len(self.calls), 1)
         self.assertGreater(Decimal(model.usage()["reserved_cny"]), 0)
+
+    def test_provider_metadata_is_counted_and_truncated_output_is_rejected(self):
+        model = self.setup_model(finish="length")
+        with self.assertRaisesRegex(ModelRequestError, "^provider_output_truncated$"):
+            model.invoke_data("Trusted instructions", {"data": "sample"})
+        usage = model.usage()
+        self.assertEqual(usage["reported_models"], {"fixture-model-v1": 1})
+        self.assertEqual(usage["finish_reasons"], {"length": 1})
+        self.assertEqual(usage["completion_tokens"], 5)
 
 
 if __name__ == "__main__":

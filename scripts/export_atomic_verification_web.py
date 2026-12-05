@@ -39,6 +39,7 @@ class _ExportResult(BaseModel):
     calculation: dict | None = None
     reflection: dict | None = None
     high_materiality: bool = False
+    citation_quotes: dict[str, str] = Field(default_factory=dict)
 
 
 class _PublicExportPolicy(CasePolicy):
@@ -156,6 +157,10 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
             raise ValueError("A result does not match its approved report claim")
         if result.decision != "Abstain" and not result.evidence_ids:
             raise ValueError("A decided claim requires original evidence")
+        if any(identifier not in result.evidence_ids or not excerpt.strip()
+               or excerpt not in evidence[identifier]["content"]
+               for identifier, excerpt in result.citation_quotes.items()):
+            raise ValueError("A claim quotation must exist in its recorded evidence")
         if anchor.paragraph is not None:
             paragraphs[anchor.paragraph]["claim_ids"].append(result.atomic_claim_id)
         else:
@@ -171,8 +176,11 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
             "claim_id": result.atomic_claim_id, "parent_claim_id": result.parent_claim_id,
             "content": result.quote, "status": result.decision, "reason_code": result.reason_code,
             "evidence": [
-                {"evidence_id": identifier, "support_relation":
-                    "calculation_input" if result.reason_code == "tool_comparison" else "review_evidence"}
+                {
+                    "evidence_id": identifier, "support_relation":
+                        "calculation_input" if result.reason_code == "tool_comparison" else "review_evidence",
+                    **({"quote": result.citation_quotes[identifier]} if identifier in result.citation_quotes else {}),
+                }
                 for identifier in result.evidence_ids
             ],
             "question_results": [], "review": {"reason": result.reason, "required": result.decision == "Abstain"},

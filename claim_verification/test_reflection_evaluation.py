@@ -44,6 +44,7 @@ class ReflectionEvaluationTests(unittest.TestCase):
         result, _ = AtomicVerifier(_FixtureSearch(), judge=judge, critic=critic).verify(claim)
         self.assertEqual(result.decision, "Contradicted")
         self.assertEqual(result.evidence_ids, ("counter",))
+        self.assertEqual(result.citation_quotes, {"counter": "Counter-evidence statement"})
         pair = result.reflection
         self.assertEqual(pair["first_pass"], {
             "decision": "Verified", "located_evidence_count": 1, "calculation_trace_count": 0,
