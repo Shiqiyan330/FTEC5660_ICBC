@@ -22,10 +22,10 @@
 .paragraph-claims button { display: flex; align-items: center; gap: 6px; padding: 3px 7px; font-size: 10px; background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; }
 .paragraph-claims button.selected { border-color: #2563eb; background: #eff6ff; color: #2563eb; }
 .claim-dot { width: 7px; height: 7px; background: var(--status-color); border-radius: 50%; flex-shrink: 0; display: inline-block; }
-.status-supported { --status-color: #15803d; --status-bg: #a7f3d060; }
-.status-refuted { --status-color: #b91c1c; --status-bg: #fecaca80; }
+.status-supported, .status-Verified { --status-color: #15803d; --status-bg: #a7f3d060; }
+.status-refuted, .status-Contradicted { --status-color: #b91c1c; --status-bg: #fecaca80; }
 .status-partially_supported { --status-color: #a16207; --status-bg: #ffeb3b60; }
-.status-insufficient_evidence { --status-color: #475569; --status-bg: #bfdbfe60; }
+.status-insufficient_evidence, .status-Abstain { --status-color: #475569; --status-bg: #bfdbfe60; }
 .status-conflicting_evidence { --status-color: #a21caf; --status-bg: #fbcfe880; }
 .status-needs_review { --status-color: #1d4ed8; --status-bg: #bfdbfe80; }
 .status-badge { display: inline-block; border-radius: 6px; font-size: 11px; padding: 3px 7px; color: var(--status-color); background: var(--status-bg); font-weight: 600; }
@@ -68,6 +68,7 @@
 .report-table-scroll table { width: 100%; border-collapse: collapse; font-size: .75em; line-height: 1.6; }
 .report-table-scroll th, .report-table-scroll td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; white-space: pre-line; }
 .report-table-scroll th { background: #f8fafc; }
+.report-cell-claims p { margin: 0; }
 .report-load-state { text-align: center; padding: 60px 24px; color: #64748b; }
 .report-load-state h1 { font-size: 20px; }
 .verification-workspace button:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }

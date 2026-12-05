@@ -5,15 +5,19 @@ export const STATUS = {
   supported: 'Supported', refuted: 'Refuted', partially_supported: 'Partially supported',
   insufficient_evidence: 'Insufficient evidence', conflicting_evidence: 'Conflicting evidence', needs_review: 'Needs review',
 };
+const ATOMIC_STATUS = {
+  Verified: 'Verified', Contradicted: 'Contradicted', Abstain: 'Abstain / Needs Human Follow-Up',
+};
+const statusLabel = status => ATOMIC_STATUS[status] || STATUS[status] || status;
 const RELATION = { supports: 'Supports', refutes: 'Refutes', relevant_but_insufficient: 'Relevant but insufficient', irrelevant: 'Irrelevant', conflict: 'Conflicting' };
 const asset = path => `${process.env.PUBLIC_URL || ''}/${path}`;
 
 function Badge({ status }) {
-  return <span className={`status-badge status-${status}`} title={status}>{STATUS[status] || status}</span>;
+  return <span className={`status-badge status-${status}`} title={status}>{statusLabel(status)}</span>;
 }
 
 // Split at every claim boundary so overlapping claims keep their original text.
-function MarkedParagraph({ paragraph, claims, activeId, onSelect }) {
+function MarkedParagraph({ paragraph, claims, activeId, onSelect, cellId }) {
   const ranges = paragraph.claim_ids.map(id => {
     const claim = claims.get(id);
     const start = paragraph.content.indexOf(claim.content);
@@ -21,7 +25,7 @@ function MarkedParagraph({ paragraph, claims, activeId, onSelect }) {
   });
   const boundaries = [...new Set([0, paragraph.content.length, ...ranges.flatMap(r => [r.start, r.end])])].sort((a, b) => a - b);
   return (
-    <div className="report-paragraph" id={`paragraph-${paragraph.paragraph}`}>
+    <div className={cellId ? 'report-cell-claims' : 'report-paragraph'} id={cellId || `paragraph-${paragraph.paragraph}`}>
       <p>{boundaries.slice(0, -1).map((start, i) => {
         const end = boundaries[i + 1];
         const covering = ranges.filter(r => r.start <= start && r.end >= end);
@@ -31,10 +35,10 @@ function MarkedParagraph({ paragraph, claims, activeId, onSelect }) {
         const claim = claims.get(id);
         return <button key={start} className={`claim-mark status-${claim.status} ${id === activeId ? 'selected' : ''}`}
           aria-label={`View claim ${id}`} aria-pressed={id === activeId}
-          title={`${id} · ${STATUS[claim.status]}`} onClick={event => onSelect(id, event.currentTarget)}>{text}</button>;
+          title={`${id} · ${statusLabel(claim.status)}`} onClick={event => onSelect(id, event.currentTarget)}>{text}</button>;
       })}</p>
-      {!!ranges.length && <div className="paragraph-claims" aria-label={`Claims in paragraph ${paragraph.paragraph}`}>
-        {ranges.map(({ id }) => <button key={id} className={id === activeId ? 'selected' : ''}
+      {!!ranges.length && <div className="paragraph-claims" aria-label={cellId ? 'Claims in this cell' : `Claims in paragraph ${paragraph.paragraph}`}>
+        {ranges.map(({ id }) => <button key={id} data-claim-id={id} className={id === activeId ? 'selected' : ''}
           aria-label={`Select claim ${id}`} aria-pressed={id === activeId} onClick={event => onSelect(id, event.currentTarget)}>
           {id.replace('part_', '#')}<span className={`claim-dot status-${claims.get(id).status}`} /></button>)}
       </div>}
@@ -43,9 +47,34 @@ function MarkedParagraph({ paragraph, claims, activeId, onSelect }) {
 }
 
 function sourceLocation(location) {
+  const cells = location.cells?.map(cell => cell.cell).filter(Boolean).join(', ');
   return [location.page && `Page ${location.page}`, location.sheet && `Sheet: ${location.sheet}`,
     location.row && `Row ${location.row}`, location.cell && `Cell ${location.cell}`,
+    !location.cell && cells && `Cells ${cells}`,
     location.paragraph && `Paragraph ${location.paragraph}`].filter(Boolean).join(' · ');
+}
+
+function CalculationDetails({ calculation }) {
+  const { observation, comparison } = calculation;
+  const references = [
+    ...Object.values(observation.inputs || {}).map(({ locator, value }) => ({ locator, value })),
+    ...(observation.dependencies || []),
+  ];
+  return (
+    <section aria-label="Calculation details">
+      <h2>Calculation details</h2>
+      <p>Claimed {comparison.operator} {comparison.claim_value} · Observed {comparison.observed_value} {comparison.unit}</p>
+      <p>Difference {comparison.difference} · Tolerance {comparison.tolerance}</p>
+      {observation.expression && <p>Formula <code>{observation.expression}</code></p>}
+      {observation.locator && <p>{observation.locator.document_id} · {sourceLocation(observation.locator)}</p>}
+      {!!references.length && <details><summary>Calculation inputs</summary><ul>
+        {references.map(({ locator, value }, index) => <li key={index}>
+          {locator.document_id} · {sourceLocation(locator)} · {value}
+        </li>)}
+      </ul></details>}
+      {comparison.tool_run_id && <details><summary>Tool run ID</summary><code>{comparison.tool_run_id}</code></details>}
+    </section>
+  );
 }
 
 function ClaimDetails({ claim, evidenceById, index, count, onMove, onClose, style, dialogRef }) {
@@ -73,18 +102,19 @@ function ClaimDetails({ claim, evidenceById, index, count, onMove, onClose, styl
       <div className="detail-heading"><code>{claim.claim_id}</code><Badge status={claim.status} /></div>
       <blockquote className="bubble-quote">{claim.content}</blockquote>
       <section className="review-summary">
-        <h2>Independent review</h2>
+        <h2>{claim.status in ATOMIC_STATUS ? 'Verification outcome' : 'Independent review'}</h2>
         <p>{claim.review.reason}</p>
         {claim.review.required && <p className="review-required">Human review required.</p>}
         {!!claim.review.disagreements?.length && <details><summary>Review disagreements</summary><ul>{claim.review.disagreements.map((text, i) => <li key={i}>{text}</li>)}</ul></details>}
       </section>
-      <section className="question-results">
+      {!!claim.question_results.length && <section className="question-results">
         <h2>Verification questions <span>{claim.question_results.length}</span></h2>
         {claim.question_results.map(question => <div className="question-card" key={question.question_id}>
           <Badge status={question.status} /><h3>{question.text}</h3><p>{question.reason}</p>
           <div className="evidence-references">{question.evidence_ids.map(id => <button key={id} onClick={() => showEvidence(id)}>{id}</button>)}</div>
         </div>)}
-      </section>
+      </section>}
+      {claim.calculation && <CalculationDetails calculation={claim.calculation} />}
       {!!claim.missing_information.length && <section><h2>Evidence gaps</h2><ul>{claim.missing_information.map((text, i) => <li key={i}>{text}</li>)}</ul></section>}
       {!!claim.conflicts.length && <section><h2>Evidence conflicts</h2>{claim.conflicts.map((conflict, i) => <div className="question-card" key={i}>
         <p>{STATUS[conflict.status] || conflict.status}</p>
@@ -127,6 +157,7 @@ export function ReportReader({ report }) {
   const paragraphMap = useMemo(() => new Map(report.paragraphs.map(p => [p.paragraph, p])), [report]);
   const index = report.claims.findIndex(claim => claim.claim_id === activeId);
   const active = report.claims[index];
+  const statuses = report.schema_version === '2.0' ? ATOMIC_STATUS : STATUS;
   const closeBubble = () => { setBubble(null); triggerRef.current?.focus(); };
   const selectClaim = (id, element) => {
     setActiveId(id);
@@ -141,10 +172,11 @@ export function ReportReader({ report }) {
   };
   const moveClaim = direction => {
     const claim = report.claims[index + direction];
-    const paragraph = report.paragraphs.find(p => p.claim_ids.includes(claim.claim_id));
     movingRef.current = true;
-    document.getElementById(`paragraph-${paragraph.paragraph}`)?.scrollIntoView?.({ block: 'center' });
-    selectClaim(claim.claim_id, document.querySelector(`button[aria-label="Select claim ${claim.claim_id}"]`));
+    const trigger = Array.from(document.querySelectorAll('button[data-claim-id]'))
+      .find(button => button.dataset.claimId === claim.claim_id);
+    trigger?.scrollIntoView?.({ block: 'center' });
+    selectClaim(claim.claim_id, trigger);
     requestAnimationFrame(() => { movingRef.current = false; });
   };
   useEffect(() => {
@@ -175,11 +207,20 @@ export function ReportReader({ report }) {
           <a className="tool-btn primary" href={asset(report.report.download_url)} target="_blank" rel="noreferrer">Download report ↗</a>
         </div>
       </header>
-      <div className="status-legend" aria-label="Status summary">{Object.entries(STATUS).map(([status, label]) => <span key={status}><span className={`claim-dot status-${status}`} />{label}<strong>{report.claims.filter(c => c.status === status).length}</strong></span>)}</div>
+      <div className="status-legend" aria-label="Status summary">{Object.entries(statuses).map(([status, label]) => <span key={status}><span className={`claim-dot status-${status}`} />{label}<strong>{report.claims.filter(c => c.status === status).length}</strong></span>)}</div>
         <main className="pages-scroll report-scroll" aria-label="Report text" onScroll={() => { if (!movingRef.current) setBubble(null); }}><div className="pages-wrap"><div className="report-paper" style={{ fontSize: `${16 * scale}px` }}>
           <p className="page-caption">Click a highlight or claim number to view its evidence.</p>
           {(report.blocks || report.paragraphs.map(p => ({ type: 'paragraph', paragraph: p.paragraph }))).map((block, i) => {
-            if (block.type === 'table') return <div className="report-table-scroll" key={`table-${i}`}><table><tbody>{block.rows.map((row, r) => <tr key={r}>{row.map((cell, c) => r === 0 ? <th key={c}>{cell}</th> : <td key={c}>{cell}</td>)}</tr>)}</tbody></table></div>;
+            if (block.type === 'table') return <div className="report-table-scroll" key={`table-${i}`}><table><tbody>
+              {block.rows.map((row, r) => <tr key={r}>{row.map((cell, c) => {
+                const Tag = r === 0 ? 'th' : 'td';
+                const claimIds = block.claim_ids_by_cell?.[`${r + 1}:${c + 1}`];
+                return <Tag key={c}>{claimIds?.length ? <MarkedParagraph
+                  paragraph={{ content: cell, claim_ids: claimIds }} cellId={`table-${i}-cell-${r}-${c}`}
+                  claims={claimMap} activeId={activeId} onSelect={selectClaim}
+                /> : cell}</Tag>;
+              })}</tr>)}
+            </tbody></table></div>;
             const paragraph = paragraphMap.get(block.paragraph);
             if (!paragraph.claim_ids.length && /^\d+\./.test(paragraph.content)) return <h2 key={i}>{paragraph.content}</h2>;
             if (paragraph.paragraph === 1 && !paragraph.claim_ids.length) return <h1 className="report-original-title" key={i}>{paragraph.content}</h1>;
@@ -187,7 +228,7 @@ export function ReportReader({ report }) {
           })}
         </div></div></main>
         {active && bubble && <ClaimDetails key={activeId} claim={active} evidenceById={report.evidence} index={index} count={report.claims.length} onMove={moveClaim} onClose={closeBubble} style={bubble} dialogRef={dialogRef} />}
-      <footer className="links-bar"><span className="links-title">Source links</span><div className="links-list">{(active ? [...new Map(active.evidence.slice(0, 5).map(ref => { const item = report.evidence[ref.evidence_id]; return [item.url, item]; })).values()] : []).map(item => <a key={item.url} href={asset(item.url)} target="_blank" rel="noreferrer">{item.source_file} · {sourceLocation(item.location)} ↗</a>)}</div><span className="links-hint">{active ? `${active.claim_id} · ${STATUS[active.status]}` : 'Select a highlight to view source links'}</span></footer>
+      <footer className="links-bar"><span className="links-title">Source links</span><div className="links-list">{(active ? [...new Map(active.evidence.slice(0, 5).map(ref => { const item = report.evidence[ref.evidence_id]; return [item.url, item]; })).values()] : []).map(item => <a key={item.url} href={asset(item.url)} target="_blank" rel="noreferrer">{item.source_file} · {sourceLocation(item.location)} ↗</a>)}</div><span className="links-hint">{active ? `${active.claim_id} · ${statusLabel(active.status)}` : 'Select a highlight to view source links'}</span></footer>
     </div>
   );
 }
@@ -202,7 +243,7 @@ export default function VerificationReport() {
     fetch(asset('verification-report.json'), { signal: controller.signal })
       .then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); })
       .then(data => {
-        if (data.schema_version !== '1.0' || !Array.isArray(data.claims) || !Array.isArray(data.paragraphs) || !data.evidence) throw new Error('Unsupported report data format');
+        if (!['1.0', '2.0'].includes(data.schema_version) || !Array.isArray(data.claims) || !Array.isArray(data.paragraphs) || !data.evidence) throw new Error('Unsupported report data format');
         if (!controller.signal.aborted) setReport(data);
       })
       .catch(reason => { if (!controller.signal.aborted) setError(reason.message); });

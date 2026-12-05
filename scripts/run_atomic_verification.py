@@ -1,0 +1,278 @@
+"""Verify atomic claims supplied in an approved case file or extracted from its report."""
+
+import argparse
+import json
+import os
+import sys
+import time
+from dataclasses import asdict, replace
+from decimal import Decimal
+from hashlib import sha256
+from pathlib import Path
+
+from dotenv import load_dotenv
+from pydantic import BaseModel, ConfigDict, Field
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from case_security import CasePolicy, PolicyError
+from case_security.budgeted_model import ENDPOINT, BudgetedModel, BudgetError, ModelRequestError
+from claim_verification.atomic import AtomicClaim, decompose_segment, report_segments
+from claim_verification.atomic_pipeline import AtomicVerifier, NumericBinding, TERM_VERSION
+from claim_verification.calibration import CalibrationError, CalibrationRouter, runtime_fingerprint
+from claim_verification.financial_tools import FinancialToolError, FinancialTools, ValueRef, WorkbookSource
+from provenance_search import ColQwenEncoder, LayoutEvidenceSearcher, UtilityReranker, load_layout_file
+
+
+class CaseManifest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    case_id: str
+    report: str
+    sources: list[str] = Field(min_length=1, max_length=20)
+    data_classification: str = "restricted"
+    claims: list[AtomicClaim] = Field(default_factory=list)
+    value_refs: dict[str, ValueRef] = Field(default_factory=dict)
+    bindings: dict[str, NumericBinding] = Field(default_factory=dict)
+
+    def fingerprint(self) -> str:
+        payload = json.dumps(self.model_dump(mode="json"), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        return sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _review_location(value, policy):
+    if isinstance(value, str):
+        return policy.review_text(value).text if value.strip() else value
+    if isinstance(value, dict):
+        return {key: _review_location(item, policy) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_review_location(item, policy) for item in value]
+    return value
+
+
+def _index_record(item):
+    return {
+        "evidence_id": item["evidence_id"],
+        "source_file": item["source_file"],
+        "source_type": item["source_type"],
+        "location": {key: val for key, val in item["location"].items() if key != "retrieval"},
+        "content": item.get("content", ""),
+    }
+
+
+def _case_evidence(sources, policy):
+    for name, content in sources.items():
+        for entry in load_layout_file(name, approved_bytes=content):
+            text = policy.review_text(entry.content).text if entry.content else ""
+            for identifier in (entry.evidence_id, name):
+                if policy.review_text(identifier).text != identifier:
+                    raise PolicyError("source_locator_requires_review")
+            yield replace(entry, content=text, source_file=name,
+                          location=_review_location(entry.location, policy))
+
+
+def run(manifest, source_root, *, model_for=None, visual=None, rerank=False, reflection=True,
+        limit=None, retrieval_results=None, calibration_artifact=None, calibration_sha256=None):
+    if manifest.data_classification != "public_or_synthetic":
+        if model_for is not None:
+            raise PolicyError("paid_evaluation_not_authorized")
+        if visual is not None:
+            raise PolicyError("visual_evaluation_not_authorized")
+    calibration_supported = model_for is None and visual is None
+    pipeline_fingerprint = runtime_fingerprint({
+        "model": "disabled" if model_for is None else "remote",
+        "visual": None if visual is None else getattr(visual, "cache_identity", "enabled"),
+        "rerank": rerank, "reflection": reflection,
+    })
+    router = None
+    if calibration_artifact is not None or calibration_sha256 is not None:
+        if not calibration_supported:
+            raise ValueError("Calibration release requires the local text-only case path")
+        if calibration_artifact is None or calibration_sha256 is None:
+            raise ValueError("Calibration requires an artifact and an operator-approved SHA-256")
+        router = CalibrationRouter.load(calibration_artifact, expected_sha256=calibration_sha256,
+                                        pipeline_fingerprint=pipeline_fingerprint)
+    # Model access is scoped independently from the directory in which case artifacts live.
+    policy = CasePolicy(manifest.case_id, source_root, [manifest.report, *manifest.sources],
+                        allowed_endpoints=(ENDPOINT,) if model_for else ())
+    model = None if model_for is None else model_for(policy)
+    started = time.perf_counter()
+    report = policy.read_file(manifest.report)
+    sources = {name: policy.read_file(name) for name in manifest.sources}
+    document_sha256 = {name: sha256(content).hexdigest()
+                       for name, content in {manifest.report: report, **sources}.items()}
+    segments = report_segments(report, manifest.report)
+    reviewed_segments = [segment.model_copy(update={"text": policy.review_text(segment.text).text})
+                         for segment in segments]
+    input_count = len(manifest.claims) if manifest.claims else len(reviewed_segments)
+    extraction_errors = []
+    if manifest.claims:
+        approved_text = {segment.anchor: segment.text for segment in reviewed_segments}
+        claims = manifest.claims[:limit]
+        if len({claim.atomic_claim_id for claim in claims}) != len(claims):
+            raise ValueError("Duplicate atomic claims")
+        for claim in claims:
+            if claim.quote not in approved_text.get(claim.anchor, ""):
+                raise ValueError("Case claim does not match the reviewed source anchor")
+            for value in (claim.question, claim.period, claim.entity, claim.reporting_basis):
+                if value is not None and policy.review_text(value).text != value:
+                    raise ValueError("Case claim metadata requires reviewed text")
+    elif model:
+        claims = []
+        for index, segment in enumerate(reviewed_segments[:limit], 1):
+            context = reviewed_segments[max(index - 2, 0):index + 1]
+            try:
+                claims.extend(decompose_segment(segment, model, ordinal=index, context=context))
+            except BudgetError:
+                extraction_errors.append({
+                    "anchor": segment.anchor.model_dump(mode="json"), "reason_code": "paid_evaluation_limit_reached",
+                })
+                break
+            except PolicyError:
+                raise
+            except ModelRequestError:
+                extraction_errors.append({
+                    "anchor": segment.anchor.model_dump(mode="json"), "reason_code": "deepseek_extraction_failed",
+                })
+            except ValueError:
+                extraction_errors.append({
+                    "anchor": segment.anchor.model_dump(mode="json"), "reason_code": "extraction_response_invalid",
+                })
+    else:
+        raise ValueError("Offline execution requires approved, anchored claims")
+    if not claims and not extraction_errors:
+        raise ValueError("No atomic claims were found")
+
+    evidence = list(_case_evidence(sources, policy))
+    visual_sources = {name: content for name, content in sources.items() if Path(name).suffix.lower() == ".pdf"}
+    searcher = LayoutEvidenceSearcher(visual_encoder=visual, utility_reranker=UtilityReranker() if rerank else None,
+                                      scope_key=manifest.case_id)
+    searcher.add(evidence, approved_pdfs=visual_sources if visual else None)
+    indexed = time.perf_counter()
+    workbooks = [
+        WorkbookSource(manifest.case_id, name, content, document_sha256[name])
+        for name, content in sources.items() if Path(name).suffix.lower() == ".xlsx"
+    ]
+    tools = FinancialTools(manifest.case_id, workbooks, manifest.value_refs)
+    verifier = AtomicVerifier(searcher, judge=model, critic=model, financial_tools=tools,
+                              bindings=manifest.bindings, reflection=reflection)
+    results, by_id, times = [], {}, []
+    for claim in claims:
+        before = time.perf_counter()
+        candidate_ids = []
+        on_retrieved = candidate_ids.extend if retrieval_results is not None else None
+        result, located = verifier.verify(claim, on_retrieved=on_retrieved)
+        if router is not None:
+            result = router.apply(result)
+        if retrieval_results is not None:
+            retrieval_results.append({"query_id": claim.atomic_claim_id, "candidates": candidate_ids})
+        results.append(asdict(result))
+        for item in located:
+            evidence_id = item["evidence_id"]
+            if evidence_id not in result.evidence_ids:
+                continue
+            record = _index_record(item)
+            if by_id.setdefault(evidence_id, record) != record:
+                raise ValueError("Conflicting canonical evidence")
+        times.append(round((time.perf_counter() - before) * 1000, 3))
+    return {
+        "schema_version": "2.0", "case_id": manifest.case_id, "report": manifest.report,
+        "complete": not extraction_errors and (limit is None or limit >= input_count),
+        "terminology_version": TERM_VERSION, "document_sha256": document_sha256,
+        "pipeline_fingerprint": pipeline_fingerprint,
+        "calibration": {"supported": calibration_supported,
+                        "artifact_sha256": router.artifact_sha256 if router is not None else None},
+        "manifest_sha256": manifest.fingerprint(),
+        "results": results, "evidence": by_id, "extraction_errors": extraction_errors,
+        "metrics": {"evidence_index_units": len(evidence), "prepare_ms": round((indexed - started) * 1000, 3),
+                    "claim_ms": times, "usage": model.usage() if model else {"calls": 0}},
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest", type=Path)
+    parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--retrieval-output", type=Path, nargs="?", const=ROOT / ".local/atomic-retrieval.json",
+                        help="write initial ranked evidence IDs to a separate local JSON artifact")
+    parser.add_argument("--limit", type=int)
+    parser.add_argument("--paid-budget-cny", type=Decimal)
+    parser.add_argument("--max-paid-calls", type=int, default=12)
+    parser.add_argument("--visual-model", type=Path)
+    parser.add_argument("--visual-base-model", type=Path)
+    parser.add_argument("--visual-tokens", type=int, default=384)
+    parser.add_argument("--visual-revision")
+    parser.add_argument("--visual-query-prefix")
+    rerank_group = parser.add_mutually_exclusive_group()
+    rerank_group.add_argument("--rerank", action="store_true", help="enable experimental analytical-utility reranking")
+    rerank_group.add_argument("--no-rerank", dest="rerank", action="store_false")
+    parser.set_defaults(rerank=False)
+    parser.add_argument("--no-reflection", action="store_true")
+    parser.add_argument("--calibration-artifact", type=Path, help="activate a reviewed fit artifact for local evaluation")
+    parser.add_argument("--calibration-sha256", help="operator-approved SHA-256 of the calibration artifact")
+    args = parser.parse_args()
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be positive")
+    if args.visual_model is None and args.visual_base_model is not None:
+        parser.error("--visual-base-model requires --visual-model")
+    if bool(args.calibration_artifact) != bool(args.calibration_sha256):
+        parser.error("--calibration-artifact and --calibration-sha256 must be supplied together")
+    if args.calibration_artifact is not None and (args.paid_budget_cny is not None or args.visual_model is not None):
+        parser.error("Calibration release requires the local text-only case path")
+    if args.calibration_artifact is not None and args.calibration_artifact.resolve() == args.output.resolve():
+        parser.error("--output and --calibration-artifact must differ")
+    if args.retrieval_output is not None:
+        retrieval_path = args.retrieval_output.resolve()
+        if retrieval_path == args.output.resolve():
+            parser.error("--retrieval-output must differ from --output")
+        if any(retrieval_path.is_relative_to(path.resolve()) for path in (
+            ROOT / "report-generator/public", ROOT / "data/results",
+        )):
+            parser.error("--retrieval-output requires a local path outside the static report data")
+    manifest = CaseManifest.model_validate_json(args.manifest.read_text(encoding="utf-8"))
+    model_for = None
+    if args.paid_budget_cny is not None:
+        if manifest.data_classification != "public_or_synthetic":
+            parser.error("Paid evaluation requires a case classified public_or_synthetic")
+        load_dotenv(ROOT / ".env")
+        key = os.environ.get("DEEPSEEK_API_KEY")
+        if not key:
+            parser.error("Missing DeepSeek evaluation credential")
+
+        def model_for(policy):
+            return BudgetedModel(policy, api_key=key, budget_cny=args.paid_budget_cny, max_calls=args.max_paid_calls)
+
+    visual = None if args.visual_model is None else ColQwenEncoder(
+        args.visual_model, max_visual_tokens=args.visual_tokens, revision=args.visual_revision,
+        base_model_path=args.visual_base_model, query_prefix=args.visual_query_prefix,
+    )
+    retrieval_results = [] if args.retrieval_output is not None else None
+    try:
+        payload = run(manifest, args.source_root, model_for=model_for, visual=visual,
+                      rerank=args.rerank, reflection=not args.no_reflection, limit=args.limit,
+                      retrieval_results=retrieval_results, calibration_artifact=args.calibration_artifact,
+                      calibration_sha256=args.calibration_sha256)
+    except PolicyError as exc:
+        parser.exit(2, f"Case requires manual review ({exc.reason})\n")
+    except FinancialToolError as exc:
+        parser.exit(2, f"Case requires manual review ({exc.code})\n")
+    except CalibrationError as exc:
+        parser.exit(2, f"Calibration could not be enabled ({exc})\n")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.retrieval_output is not None:
+        diagnostics = {
+            "schema_version": payload["schema_version"], "case_id": manifest.case_id,
+            "complete": payload["complete"], "results": retrieval_results,
+        }
+        args.retrieval_output.parent.mkdir(parents=True, exist_ok=True)
+        args.retrieval_output.write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Processed {len(payload['results'])} atomic claims. Usage: {payload['metrics']['usage']}")
+    if payload["extraction_errors"]:
+        parser.exit(2, f"Claim extraction requires manual review ({len(payload['extraction_errors'])} failed segments)\n")
+
+
+if __name__ == "__main__":
+    main()

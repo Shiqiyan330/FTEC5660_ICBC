@@ -21,9 +21,12 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+layout = ["PyMuPDF>=1.24", "Pillow>=10"]
+visual = ["PyMuPDF>=1.24", "Pillow>=10", "sentence-transformers[image]>=6,<7"]
+visual-peft = ["PyMuPDF>=1.24", "Pillow>=10", "colpali-engine>=0.3.13,<0.4", "peft"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.setuptools.packages.find]
-include = ["provenance_search*", "query_extraction*", "claim_verification*"]
+include = ["provenance_search*", "query_extraction*", "claim_verification*", "case_security*"]

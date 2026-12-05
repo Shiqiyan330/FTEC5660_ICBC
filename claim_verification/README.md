@@ -44,6 +44,31 @@ conda run --no-capture-output -n FTEC5660_ICBC python scripts/evaluate_ground_tr
 
 `query_status_accuracy` 按 `query_id` 对比最终 `question_results`。缺少或重复的问题计为未匹配。`part_status_accuracy_proxy` 沿用 claim 聚合口径：同一 claim 的标签不一致时，预期状态设为 `needs_review`。这两个指标分别报告。`evidence_coverage` 计算预期证据 ID 的覆盖情况。
 
+## v2 置信校准验收
+
+v2 的校准器根据证据数量、是否含工具轨迹、反证检索和重算复验信号估计现有明确裁决的正确概率。校准器只能把已经通过证据硬门槛的 `Verified` 或 `Contradicted` 转为 `Abstain`。`Abstain` 保持交给人工。当前仓库没有通过独立盲测的校准工件。
+
+1. 按发行人预先冻结 `development`、`calibration`、`blind` 三组材料。使用同一核验配置输出完整 v2 JSON。预测必须具有相同 `pipeline_fingerprint`，且未启用校准器。
+2. 在查看盲测结果前冻结配置 JSON 和 SHA-256。配置需要填写 `pipeline_fingerprint` 和 `threshold`，其余门槛可保留默认值。标注文件顶层为 `{"source":"independent_human_review","labels":[...]}`。每条记录包含 `issuer_id`、`report_id`、`report_sha256`、`atomic_claim_id`、`split`、`ratings`。两名独立审阅者各提供 `reviewer_id`、`decision`（三种状态之一）和 `serious_if_wrong`。分歧以第三位审阅者填写相同结构的 `adjudication` 仲裁。ID 使用数据集内统一标识。标注者查阅原件，盲测时隐藏系统输出。标注文件不上模型接口。
+3. 用冻结配置及标注运行评估。每份报告传一个 `--run` 参数。
+
+   ```powershell
+   python scripts/evaluate_atomic_calibration.py --config .local/calibration-config.json `
+     --config-sha256 CONFIG_SHA256 --gold .local/calibration-gold.json `
+     --run .local/report-1.json --run .local/report-2.json --output .local/calibration-assessment.json
+   ```
+
+4. 只有盲测已保留声明达到门槛、明确裁决保留率至少 80%、Brier 优于使用校准样本平均正确率的对照、同保留量严重错误不增、发行人严重错误风险单侧 95% 上限不超过 1% 时，评估才将工件标记为可放行。严重事件以同一发行人有任一严重错误计。工件记录输入 SHA-256、风险与覆盖率、可靠性图分箱和 ECE。发布者独立核验后固定工件 SHA-256。用于测试的合成标注不作为发布证明。
+5. 通过后，在同一文本离线配置下附加工件及发布者提供的完整 SHA-256。校准器默认关闭，视觉模型或付费 API 模式无法启用。软件、依赖版本或影响裁决的参数变更后，重新核验工件。校准只改变裁决及原因码，原证据和工具轨迹仍可供审阅。
+
+   ```powershell
+   python scripts/run_atomic_verification.py .local/case.json --source-root data `
+     --output .local/atomic-reviewed.json --calibration-artifact .local/calibration-assessment.json `
+     --calibration-sha256 APPROVED_ARTIFACT_SHA256
+   ```
+
+方法参考 [概率校准的独立数据要求](https://scikit-learn.org/stable/modules/calibration.html)、[风险与覆盖率的选择性分类](https://arxiv.org/abs/1705.08500)。
+
 ## Todo
 
 - [x] 为三阶段提供输出结构、校验返回 ID，并对格式错误重试。

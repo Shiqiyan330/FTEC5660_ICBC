@@ -90,3 +90,38 @@ test('uses the original evidence bubble and source bar, with keyboard dismissal'
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(trigger).toHaveFocus();
 });
+
+test('opens an atomic table claim and shows the calculation and exact cell', () => {
+  const report = fixture();
+  report.schema_version = '2.0';
+  report.claims = [
+    { ...report.claims[0], status: 'Verified', question_results: [] },
+    {
+      ...report.claims[1], claim_id: 'table-claim', content: '30', status: 'Contradicted',
+      question_results: [],
+      calculation: {
+        observation: { expression: '=B2+B3', locator: { document_id: 'finance.xlsx', sheet: 'Balance Sheet', cell: 'B4' } },
+        comparison: { operator: '=', claim_value: '30', observed_value: '35', unit: 'HKD', difference: '5', tolerance: '0' },
+      },
+    },
+    { ...report.claims[2], status: 'Abstain', question_results: [], review: { reason: 'Missing source', required: true } },
+  ];
+  report.paragraphs = [
+    { paragraph: 1, content: 'The revenue 0.', claim_ids: ['p0'] },
+    { paragraph: 2, content: 'The revenue 2.', claim_ids: ['p2'] },
+  ];
+  report.blocks = [
+    { type: 'paragraph', paragraph: 1 },
+    { type: 'table', rows: [['Amount'], ['30']], claim_ids_by_cell: { '2:1': ['table-claim'] } },
+    { type: 'paragraph', paragraph: 2 },
+  ];
+  render(<ReportReader report={report} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Select claim p0' }));
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Next claim' }));
+  const calculation = within(screen.getByRole('dialog')).getByRole('region', { name: 'Calculation details' });
+  expect(calculation).toHaveTextContent('Observed 35 HKD');
+  expect(calculation).toHaveTextContent('Balance Sheet · Cell B4');
+  expect(within(screen.getByRole('cell')).getByRole('button', { name: 'View claim table-claim' })).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Next claim' }));
+  expect(within(screen.getByRole('dialog')).getByText('Human review required.')).toBeInTheDocument();
+});

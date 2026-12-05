@@ -41,7 +41,8 @@ def _normalize(value: Any) -> Any:
 
 
 def invoke_json(llm: Any, prompt: str, schema: type[T], *,
-                validate: Callable[[T], None] | None = None, max_attempts: int = 2) -> T:
+                validate: Callable[[T], None] | None = None, max_attempts: int = 2,
+                data: dict[str, Any] | None = None, purpose: str = "verification") -> T:
     """Call providers that do not implement OpenAI response_format JSON schema."""
     contract = (
         "\n输出协议：只返回一个符合以下 JSON Schema 的 JSON 对象。"
@@ -51,7 +52,12 @@ def invoke_json(llm: Any, prompt: str, schema: type[T], *,
     base_prompt = prompt + contract
     current_prompt = base_prompt
     for attempt in range(max_attempts):
-        response = llm.invoke(current_prompt)
+        if data is None:
+            response = llm.invoke(current_prompt)
+        elif hasattr(llm, "invoke_data"):
+            response = llm.invoke_data(current_prompt, data, purpose=purpose)
+        else:
+            response = llm.invoke(current_prompt + "\n" + json.dumps(data, ensure_ascii=False))
         content = getattr(response, "content", response)
         if isinstance(content, list):
             content = "".join(str(item.get("text", item)) if isinstance(item, dict) else str(item) for item in content)
@@ -59,14 +65,17 @@ def invoke_json(llm: Any, prompt: str, schema: type[T], *,
         if text.startswith("```"):
             text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
         try:
-            result = schema.model_validate(_normalize(json.loads(text)))
+            parsed = json.loads(text)
+            result = schema.model_validate(_normalize(parsed) if data is None else parsed)
             if validate:
                 validate(result)
             return result
         except (json.JSONDecodeError, ValueError) as exc:
             if attempt + 1 == max_attempts:
                 raise
-            current_prompt = base_prompt + "\n上次输出未通过校验，请重新生成。校验错误：" + str(exc)[:1500]
+            current_prompt = base_prompt + "\n上次输出未通过校验，请按协议重新生成。"
+            if data is None:
+                current_prompt += "校验错误：" + str(exc)[:1500]
     raise ValueError("max_attempts must be positive")
 
 
