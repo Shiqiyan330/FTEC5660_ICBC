@@ -1,4 +1,7 @@
+import pytest
+
 from provenance_search.hybrid import LayoutEvidenceSearcher
+from provenance_search.layout import load_layout_file
 from provenance_search.models import Evidence
 
 
@@ -52,3 +55,29 @@ def test_pdf_page_bm25_keeps_table_rows_and_inherited_headings_as_fallbacks():
     assert {item["evidence_id"] for item in candidates[1:]} == {"table-only", "carried-heading"}
     assert candidates[0]["location"]["retrieval"]["channel_ranks"]["bm25"] == 1
     assert all(item["location"]["retrieval"]["channel_ranks"]["bm25"] > 1 for item in candidates[1:])
+
+
+def test_pdf_table_rows_follow_a_printed_numbered_bookmark_on_the_same_page():
+    pymupdf = pytest.importorskip("pymupdf")
+    with pymupdf.open() as document:
+        first = document.new_page()
+        first.insert_text((50, 110), "29. Debt securities issued", fontsize=16)
+        first.insert_text((50, 150), "Amounts at nominal value and proceeds", fontsize=10)
+        page = document.new_page()
+        page.insert_text((50, 245), "30. Share capital", fontsize=16)
+        page.insert_text((50, 410), "31. Unbookmarked numbered text", fontsize=16)
+        for y, label in ((125, "Bonds issued"), (305, "Capital injection"), (470, "Ending share capital")):
+            for x, text in ((50, label), (415, "12,000"), (515, "2,500")):
+                page.insert_text((x, y), text, fontsize=10)
+            for x in (425, 525):
+                page.insert_text((x, y - 40), "2024" if x == 425 else "2023", fontsize=10)
+        document.set_toc([[1, "29. Debt securities issued", 1], [1, "30. Share capital", 2]])
+        data = document.tobytes()
+
+    rows = [item for item in load_layout_file("annual.pdf", approved_bytes=data)
+            if item.location["layout_type"] == "table_row"]
+    assert [row.location["heading"] for row in rows] == [
+        "29. Debt securities issued", "30. Share capital", "30. Share capital",
+    ]
+    assert rows[1].content.startswith("30. Share capital\nCapital injection;")
+    assert [cell["value"] for cell in rows[1].location["cells"]] == ["12,000", "2,500"]

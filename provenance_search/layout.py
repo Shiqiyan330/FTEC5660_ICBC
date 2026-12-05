@@ -15,6 +15,7 @@ _UNIT = re.compile(
     re.I,
 )
 _NOTE = re.compile(r"^(?:notes?\s*[：:]|\*\s*|附註[：:]|\(?\d+\)?[.、]\s+)", re.I)
+_NUMBERED_HEADING = re.compile(r"^\d{1,3}\.\s+\S")
 _CONTINUED = re.compile(r"(?:continued|cont[’']?d|續)[.)）]?$", re.I)
 _SCOPE = re.compile(r"(?:consolidated|group|company|合併|集團|本公司)", re.I)
 
@@ -205,6 +206,10 @@ def _table_rows(rows, previous_table, continued):
     return result, (header, active_unit, section, scopes, column_units)
 
 
+def _heading_at(page_heading, sections, top):
+    return next((title for y, title in reversed(sections) if y <= top), page_heading)
+
+
 def _load_pdf(path, fingerprint, approved_bytes):
     try:
         import pymupdf
@@ -218,6 +223,11 @@ def _load_pdf(path, fingerprint, approved_bytes):
     previous_table = ([], "", "", [], {})
     source = pymupdf.open(stream=approved_bytes, filetype="pdf") if approved_bytes is not None else pymupdf.open(path)
     with source as document:
+        bookmarks = {}
+        for _, title, page_number in document.get_toc():
+            title = " ".join(title.split())
+            if _NUMBERED_HEADING.match(title):
+                bookmarks.setdefault(page_number, set()).add(title)
         for page in document:
             page_number = page.number + 1
             flags = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES
@@ -231,10 +241,14 @@ def _load_pdf(path, fingerprint, approved_bytes):
                 "page_height": page.cropbox.height,
                 "display_transform": list(page.rotation_matrix),
             }
+            headings = [(span["bbox"][1], span["text"].strip()) for span in spans
+                        if len(span["text"].strip()) >= 8 and span["size"] >= font_size + 1.5]
+            page_bookmarks = bookmarks.get(page_number, ())
+            sections = sorted((round(y, 3), " ".join(title.split())) for y, title in headings
+                              if " ".join(title.split()) in page_bookmarks)
             page_heading = next(
-                (span["text"].strip() for span in spans
-                 if span["bbox"][1] < page.cropbox.height * 0.22
-                 and len(span["text"].strip()) >= 8 and span["size"] >= font_size + 1.5),
+                (title for y, title in headings
+                 if y < page.cropbox.height * 0.22 and " ".join(title.split()) not in page_bookmarks),
                 "",
             )
             continued = bool(_CONTINUED.search(page_heading))
@@ -256,20 +270,24 @@ def _load_pdf(path, fingerprint, approved_bytes):
                 evidence_id = f"{path.stem}-p{page_number}-b{index}"
                 if block_type == "footnote":
                     footnotes.append(evidence_id)
+                block_heading = _heading_at(heading, sections, bbox[1])
                 evidence.append(Evidence(
                     evidence_id, text, path.name, "pdf",
-                    {**location, "bbox": bbox, "layout_type": block_type, "heading": heading, **related_page},
+                    {**location, "bbox": bbox, "layout_type": block_type, "heading": block_heading, **related_page},
                 ))
                 first_bbox = first_bbox or bbox
             rows = _grid_rows(page.get_text("words"))
             table_rows, previous_table = _table_rows(rows, previous_table, continued)
             for row_number, bbox, text, cells, section in table_rows:
+                row_heading = _heading_at(heading, sections, bbox[1])
                 evidence.append(Evidence(
-                    f"{path.stem}-p{page_number}-r{row_number}", f"{heading}\n{text}".strip(), path.name, "pdf",
+                    f"{path.stem}-p{page_number}-r{row_number}", f"{row_heading}\n{text}".strip(), path.name, "pdf",
                     {**location, "bbox": bbox, "layout_type": "table_row",
-                     "heading": heading, "section": section, "cells": cells,
+                     "heading": row_heading, "section": section, "cells": cells,
                      "page_footnote_ids": footnotes, **related_page},
                 ))
+            if sections:
+                heading = sections[-1][1]
             evidence.append(Evidence(
                 f"{path.stem}-p{page_number}-image", "", path.name, "pdf",
                 {**location, "bbox": _box([(0, 0, page.cropbox.width, page.cropbox.height)]),
