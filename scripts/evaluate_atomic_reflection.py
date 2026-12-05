@@ -31,6 +31,11 @@ class Pair(Record):
     first_pass: Pass
     counter_evidence_ids: list[str]
     new_ids: list[str]
+    review_ids: list[str] | None = None
+    review_status: Literal[
+        "retrieval_degraded", "no_additional_evidence", "model_unavailable", "assessment_failed", "assessed",
+        "tools_replayed",
+    ] | None = None
     first_pass_elapsed_ns: int = Field(ge=0, strict=True)
     reflection_elapsed_ns: int = Field(ge=0, strict=True)
 
@@ -41,6 +46,9 @@ class Prediction(Record):
     final: Pass
     reflection: Pair | None
     final_cites_new_evidence: bool
+    final_cites_review_evidence: bool = False
+    high_materiality: bool | None = None
+    review_exempt: bool = False
 
 
 def _predictions(runs):
@@ -61,9 +69,16 @@ def _predictions(runs):
             if result["reason_code"] in {"calibration_veto", "mandatory_reflection_disabled"}:
                 raise ValueError("Reflection-only evaluation requires enabled reflection and no calibration")
             pair = result["reflection"]
-            parsed = Pair.model_validate({key: pair[key] for key in Pair.model_fields}) if pair is not None else None
-            if parsed and not set(parsed.new_ids) <= set(parsed.counter_evidence_ids):
-                raise ValueError("New evidence must come from counter-evidence retrieval")
+            parsed = None if pair is None else Pair.model_validate(
+                {key: pair[key] for key in Pair.model_fields if key in pair}
+            )
+            if parsed and not set([*parsed.new_ids, *(parsed.review_ids or [])]) <= set(parsed.counter_evidence_ids):
+                raise ValueError("Reviewed evidence must come from counter-evidence retrieval")
+            high_materiality = result.get("high_materiality")
+            exempt = result["reason_code"] in {"prospective", "framework_or_term_unmapped"}
+            if high_materiality is True and not exempt and (not parsed or parsed.trigger != "high_materiality"
+                                                            or parsed.review_status is None):
+                raise ValueError("Applicable high materiality requires an audited review")
             cited = set(result["evidence_ids"])
             located = {identifier for identifier in cited if _locatable(run["evidence"].get(identifier, {}))}
             if located != cited:
@@ -73,6 +88,8 @@ def _predictions(runs):
                 final=Pass(decision=result["decision"], located_evidence_count=len(located),
                            calculation_trace_count=len(set(result["calculation_trace_ids"]))),
                 final_cites_new_evidence=bool(parsed and located.intersection(parsed.new_ids)),
+                final_cites_review_evidence=bool(parsed and located.intersection(parsed.review_ids or [])),
+                high_materiality=high_materiality, review_exempt=exempt,
             ))
     return fingerprint, predictions
 
@@ -140,8 +157,11 @@ def evaluate(runs, gold_bytes, expected_gold_sha256):
             changes["correct_explicit_to_human"] += 1
         if after != "Abstain" and result.final_cites_new_evidence:
             changes["final_explicit_citing_new_evidence"] += 1
+        if after != "Abstain" and result.final_cites_review_evidence:
+            changes["final_explicit_citing_review_evidence"] += 1
         changes["triggered_with_new_evidence"] += bool(pair.new_ids)
     first, final = _stage(cohort, "first"), _stage(cohort, "final")
+    material = [result for _, _, _, result in blind if result.high_materiality is True]
     return {
         "schema_version": 1,
         "pipeline_fingerprint": fingerprint,
@@ -151,6 +171,12 @@ def evaluate(runs, gold_bytes, expected_gold_sha256):
         "triggered_count": len(cohort),
         "trigger_rate": _rate(len(cohort), len(blind)),
         "trigger_counts": dict(triggers),
+        "claims_with_materiality_recorded": sum(result.high_materiality is not None for _, _, _, result in blind),
+        "high_materiality_count": len(material),
+        "high_materiality_review_exempt_count": sum(result.review_exempt for result in material),
+        "high_materiality_review_status_counts": dict(Counter(
+            result.reflection.review_status for result in material if not result.review_exempt
+        )),
         "first_pass": first,
         "final_pass": final,
         "corrected_count": changes["corrected"],
@@ -163,6 +189,7 @@ def evaluate(runs, gold_bytes, expected_gold_sha256):
         "initially_correct_regression_rate": _rate(changes["regressed"], first["correct"]),
         "triggered_with_new_evidence_count": changes["triggered_with_new_evidence"],
         "final_explicit_citing_new_evidence_count": changes["final_explicit_citing_new_evidence"],
+        "final_explicit_citing_review_evidence_count": changes["final_explicit_citing_review_evidence"],
         "first_pass_p95_ms": _p95_ms(row[3].reflection.first_pass_elapsed_ns for row in cohort),
         "reflection_added_p95_ms": _p95_ms(row[3].reflection.reflection_elapsed_ns for row in cohort),
         "paired_total_p95_ms": _p95_ms(

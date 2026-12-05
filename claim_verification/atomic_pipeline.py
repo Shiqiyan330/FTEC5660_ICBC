@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from case_security import PolicyError
 from case_security.budgeted_model import BudgetError, ModelRequestError
 
-from .atomic import AtomicClaim
+from .atomic import AtomicClaim, numeric_literal_matches
 from .financial_tools import FinancialToolError, FinancialTools
 from .llm_utils import invoke_json
 
@@ -59,6 +59,7 @@ class AtomicResult:
     reflection: dict | None = None
     anchor: dict = field(default_factory=dict)
     quote: str = ""
+    high_materiality: bool = False
 
 
 TERM_ALIASES = {
@@ -143,12 +144,12 @@ class AtomicVerifier:
         self.bindings = bindings or {}
         self.reflection = reflection
 
-    def _retrieve(self, claim: AtomicClaim, query: str, query_type: str) -> list[dict]:
+    def _retrieve(self, claim: AtomicClaim, query: str, query_type: str) -> tuple[list[dict], dict]:
         result = self.searcher.search(query, top_k=20, query_type=query_type)
         candidates = result.get(query_type, result.get("supporting", []))
         if hasattr(self.searcher, "rerank"):
             candidates = self.searcher.rerank(claim.quote, query, candidates)
-        return candidates[:20]
+        return candidates[:20], result.get("channel_failures", {})
 
     def _numeric(self, claim: AtomicClaim, evidence: dict[str, dict]):
         binding = self.bindings.get(claim.atomic_claim_id)
@@ -156,6 +157,8 @@ class AtomicVerifier:
             return None, "numeric_binding_missing"
         if not claim.operator or claim.threshold is None or not claim.entity or not claim.period or not claim.reporting_basis:
             return None, "claim_numeric_scope_missing"
+        if not numeric_literal_matches(claim, unit=binding.unit, currency=binding.currency, scale=binding.scale):
+            return None, "numeric_claim_literal_mismatch"
         if any(identifier not in evidence or not _locatable(evidence[identifier]) for identifier in binding.evidence_ids):
             return None, "numeric_sources_missing"
         try:
@@ -204,7 +207,8 @@ class AtomicVerifier:
                 reflection["reflection_elapsed_ns"] = perf_counter_ns() - reflection_started
             return AtomicResult(claim.atomic_claim_id, claim.parent_claim_id, decision, code, reason,
                                 tuple(ids), traces, calculation, reflection,
-                                anchor=claim.anchor.model_dump(mode="json"), quote=claim.quote)
+                                anchor=claim.anchor.model_dump(mode="json"), quote=claim.quote,
+                                high_materiality=claim.high_materiality)
 
         def resolve(assessment, model_error, reflection=None):
             if numeric:
@@ -230,12 +234,13 @@ class AtomicVerifier:
             return result("Abstain", "framework_or_term_unmapped", "Accounting or legal mapping needs confirmation"), []
         aliases = TERM_ALIASES.get(claim.term_id, ())
         query = " ".join((claim.question, *aliases))
-        candidates = self._retrieve(claim, query, "supporting")
+        candidates, supporting_faults = self._retrieve(claim, query, "supporting")
         if on_retrieved is not None:
             on_retrieved([item["evidence_id"] for item in candidates])
         evidence = {item["evidence_id"]: item for item in candidates}
-        numeric = claim.numeric_claim or claim.claim_type == "derived_ratio" or bool(re.search(r"\d", claim.quote)
-                   and claim.claim_type in {"financial_history", "cash_flow", "customer_concentration"})
+        numeric = (claim.numeric_claim or claim.operator is not None or claim.threshold is not None
+                   or claim.claim_type == "derived_ratio" or bool(re.search(r"\d", claim.quote)
+                   and claim.claim_type in {"financial_history", "cash_flow", "customer_concentration"}))
         calculation = error = None
         initial = EvidenceJudgement(relation="insufficient", reason="Awaiting source evidence")
         judgement_error = None
@@ -252,14 +257,22 @@ class AtomicVerifier:
         if self.reflection and (claim.high_materiality or anomaly):
             first = resolve(initial, judgement_error)
             reflection_started = perf_counter_ns()
-            counter = self._retrieve(claim, _targeted_query(claim), "refuting")
+            counter, counter_faults = self._retrieve(claim, _targeted_query(claim), "refuting")
             new_ids = [item["evidence_id"] for item in counter if item["evidence_id"] not in evidence]
-            evidence.update({item["evidence_id"]: item for item in counter})
+            for item in counter:
+                evidence.setdefault(item["evidence_id"], item)
+            comparison_ids = self.bindings[claim.atomic_claim_id].evidence_ids if calculation is not None else ()
+            reviewed_ids = set(comparison_ids if numeric else initial.citations)
+            review_ids = [item["evidence_id"] for item in counter
+                          if item["evidence_id"] not in reviewed_ids and _locatable(item) and item.get("content")]
+            review_ids = review_ids if claim.high_materiality else [key for key in review_ids if key in new_ids]
             reflection = {
                 "round": 1,
                 "trigger": "high_materiality" if claim.high_materiality else "anomaly",
                 "counter_evidence_ids": [item["evidence_id"] for item in counter],
                 "new_ids": new_ids,
+                "review_ids": review_ids,
+                "retrieval_failures": {"supporting": supporting_faults, "counter": counter_faults},
                 "pair_version": 1,
                 "first_pass": {
                     "decision": first.decision,
@@ -268,6 +281,12 @@ class AtomicVerifier:
                 },
                 "first_pass_elapsed_ns": reflection_started - started,
             }
+            if claim.high_materiality and (supporting_faults or counter_faults):
+                reflection["review_status"] = "retrieval_degraded"
+                return result("Abstain", "mandatory_retrieval_degraded", "High materiality retrieval was incomplete",
+                              reflection=reflection), list(evidence.values())
+            review_model = self.critic or self.judge
+            reflection["review_status"] = "no_additional_evidence" if not review_ids else "model_unavailable"
             if numeric:
                 checked, new_error = self._numeric(claim, evidence)
                 reflection["tool_replay_matches"] = calculation is not None and checked == calculation
@@ -275,27 +294,36 @@ class AtomicVerifier:
                     calculation, error = None, "tool_replay_mismatch"
                 else:
                     calculation, error = checked, new_error
-                if calculation is not None and new_ids:
-                    counter_check = _quoted_judgement(self.critic or self.judge, claim, counter)
+                if calculation is not None and review_ids and review_model is not None:
+                    counter_check = _quoted_judgement(review_model, claim, [evidence[key] for key in review_ids])
                     objection = counter_check.assessment
                     reflection["counter_assessment"] = objection.relation
+                    reflection["review_status"] = "assessment_failed" if counter_check.error else "assessed"
                     if counter_check.error:
                         return result("Abstain", counter_check.error, objection.reason,
                                       calculation=calculation, reflection=reflection), list(evidence.values())
                     if objection.relation in {"refutes", "conflicts"}:
                         return result("Abstain", "numeric_counter_evidence", objection.reason,
                                       objection.citations, calculation, reflection), list(evidence.values())
-            elif new_ids and (self.critic or self.judge):
-                recheck = _quoted_judgement(self.critic or self.judge, claim, list(evidence.values()))
+                elif calculation is not None and claim.high_materiality and review_model is None and any(
+                    evidence[key].get("source_type") != "table" for key in review_ids
+                ):
+                    return result("Abstain", "mandatory_review_unavailable", "Additional evidence needs review",
+                                  calculation=calculation, reflection=reflection), list(evidence.values())
+                elif calculation is not None and review_model is None:
+                    reflection["review_status"] = "tools_replayed"
+            elif review_ids and review_model is not None:
+                recheck = _quoted_judgement(review_model, claim, list(evidence.values()))
                 reconsidered = recheck.assessment
                 reflection["initial_relation"] = initial.relation
                 reflection["review_relation"] = reconsidered.relation
+                reflection["review_status"] = "assessment_failed" if recheck.error else "assessed"
                 if recheck.error:
                     judgement_error = recheck.error
                     final = reconsidered
                 elif (reconsidered.relation != initial.relation
                       or resolve(reconsidered, None).decision != first.decision):
-                    if set(reconsidered.citations).intersection(new_ids):
+                    if set(reconsidered.citations).intersection(review_ids):
                         final = reconsidered
                         judgement_error = None
                     else:

@@ -269,7 +269,8 @@ def main():
     except CalibrationError as exc:
         parser.exit(2, f"Calibration could not be enabled ({exc})\n")
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    args.output.write_bytes(output)
     if args.retrieval_output is not None:
         diagnostics = {
             "schema_version": payload["schema_version"], "case_id": manifest.case_id,
@@ -278,6 +279,7 @@ def main():
         args.retrieval_output.parent.mkdir(parents=True, exist_ok=True)
         args.retrieval_output.write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Processed {len(payload['results'])} atomic claims. Usage: {payload['metrics']['usage']}")
+    print(f"Prediction SHA-256: {sha256(output).hexdigest()}")
     if payload["extraction_errors"]:
         parser.exit(2, f"Claim extraction requires manual review ({len(payload['extraction_errors'])} failed segments)\n")
 

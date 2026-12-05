@@ -1,6 +1,8 @@
 """Anchored atomic claims used by the second-generation verifier."""
 
 import hashlib
+import re
+import unicodedata
 from decimal import Decimal
 from io import BytesIO
 from typing import Literal
@@ -15,6 +17,44 @@ CLAIM_TYPES = Literal[
     "cash_flow", "customer_concentration", "forecast_or_recommendation",
 ]
 OPERATORS = Literal["=", ">", ">=", "<", "<="]
+
+_REPORT_PERIOD = re.compile(
+    r"(?<![a-z0-9])(?:(?:(?:in|for)\s+)?(?:fy|cy)\s*\d{4}|(?:in|for)\s+\d{4}|\d{4}-\d\d-\d\d)(?![a-z0-9])"
+    r"|(?<!\d)\d{4}年(?:\d{1,2}月(?:\d{1,2}日)?)?"
+)
+_NUMBER = re.compile(r"(?<![\d.,])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d|[.,]\d)", re.ASCII)
+_COMPARATORS = {
+    ">=": r">=|at least|not less than|不少於|不低於|至少",
+    "<=": r"<=|at most|no more than|not more than|up to|不超過|不高於|至多",
+    ">": r">|more than|greater than|above|exceed(?:s|ed)?|超過|高於|大於",
+    "<": r"<|less than|below|under|低於|小於|少於",
+    "=": r"=|was|is|were|are|had|has|equals?|amounted to|stood at|total(?:l)?ed|等於|為",
+}
+_TRAILING_COMPARATORS = {">=": r"or (?:more|above)|或以上|以上", "<=": r"or (?:less|below)|或以下|以下"}
+_UNSUPPORTED_COMPARISON = re.compile(
+    r"\b(?:not|never|no|or|between|approximately|about|around|roughly|nearly|estimated|"
+    r"expected|projected|forecast|target|minimum|maximum)\b|約|預計|預期|目標|並非|未達|不等於"
+)
+_CURRENCIES = {
+    "HKD": r"\bhkd\b|\bhk\$|港元|港幣",
+    "USD": r"\busd\b|\bus\$|美元|美金",
+    "CNY": r"\b(?:cny|rmb)\b|人民幣",
+    "EUR": r"\beur\b|€|歐元",
+    "GBP": r"\bgbp\b|£|英鎊",
+}
+_SCALES = (
+    (1_000_000_000, r"billions?\b|bn\b|十億"),
+    (100_000_000, r"億"),
+    (1_000_000, r"millions?\b|m\b|百萬"),
+    (10_000, r"萬"),
+    (1_000, r"thousands?\b|k\b|千"),
+)
+_COUNTS = {
+    "employees": r"employees?\b|staff\b|員工",
+    "customers": r"customers?\b|clients?\b|客戶",
+    "shares": r"shares?\b|股",
+    "days": r"days?\b|天|日",
+}
 
 
 class Anchor(BaseModel):
@@ -71,6 +111,94 @@ class AtomicClaim(ClaimDraft):
     atomic_claim_id: str
     parent_claim_id: str
     anchor: Anchor
+
+
+def numeric_literal_matches(claim: AtomicClaim, *, unit: str, currency: str | None, scale: Decimal) -> bool:
+    """Allow a comparison only when the quote identifies one unambiguous numeric operand."""
+    if claim.operator is None or claim.threshold is None:
+        return False
+    text = unicodedata.normalize("NFKC", claim.quote).casefold().replace("≥", ">=").replace("≤", "<=").replace("−", "-")
+    text = _REPORT_PERIOD.sub("", text).strip().rstrip(".,;。；")
+    accounting_negative = text.startswith("(") and text.endswith(")")
+    if accounting_negative:
+        text = text[1:-1].strip()
+    digits = list(_NUMBER.finditer(text))
+    if len(digits) != 1:
+        return False
+    number = digits[0]
+    value = Decimal(number[0].replace(",", ""))
+    if accounting_negative and number[0].startswith(("-", "+")):
+        return False
+    if (value.copy_negate() if accounting_negative else value) != claim.threshold:
+        return False
+
+    before, after = text[:number.start()].rstrip(), text[number.end():].lstrip()
+    literal_currency = None
+    for code, pattern in _CURRENCIES.items():
+        marker = re.search(rf"(?:{pattern})$", before)
+        if marker:
+            before, literal_currency = before[:marker.start()].rstrip(), code
+            break
+    multiplier = 1
+    for factor, pattern in _SCALES:
+        marker = re.match(pattern, after)
+        if marker:
+            after, multiplier = after[marker.end():].lstrip(), factor
+            break
+    for code, pattern in _CURRENCIES.items():
+        marker = re.match(pattern, after)
+        if marker:
+            if literal_currency and literal_currency != code:
+                return False
+            after, literal_currency = after[marker.end():].lstrip(), code
+            break
+
+    normalized_unit = unit.strip().casefold()
+    if literal_currency:
+        if ((currency or "").upper() != literal_currency
+                or normalized_unit not in {"currency", "amount", "money", literal_currency.casefold()}
+                or scale != multiplier):
+            return False
+        if after.startswith("元"):
+            after = after[1:].lstrip()
+    elif currency is not None:
+        return False
+    else:
+        percent = re.match(r"%|per\s*cent\b|percent\b", after)
+        ratio = re.match(r"x\b|×|times?\b|倍", after)
+        count = next(((kind, marker) for kind, pattern in _COUNTS.items()
+                      if (marker := re.match(pattern, after))), None)
+        ratio_subject = re.search(r"\bcurrent ratio\b|流動比率", before)
+        if percent and multiplier == 1:
+            if not ((normalized_unit in {"percent", "percentage", "%"} and scale == 1)
+                    or (normalized_unit == "ratio" and scale == Decimal("0.01"))):
+                return False
+            after = after[percent.end():].lstrip()
+        elif (ratio or ratio_subject) and normalized_unit == "ratio" and scale == multiplier == 1:
+            if ratio:
+                after = after[ratio.end():].lstrip()
+        elif count and normalized_unit in {"count", count[0]} and scale == multiplier:
+            after = after[count[1].end():].lstrip()
+        else:
+            return False
+
+    leading = None
+    for operator, pattern in _COMPARATORS.items():
+        marker = re.search(rf"(?:\b|(?=[<>=\u3400-\u9fff]))(?:{pattern})$", before)
+        if marker:
+            before, leading = before[:marker.start()].rstrip(), operator
+            break
+    trailing = next((operator for operator, pattern in _TRAILING_COMPARATORS.items()
+                     if re.fullmatch(pattern, after)), None)
+    if (after and trailing is None) or (leading not in {None, "=", trailing} and trailing):
+        return False
+    claim_context = before.replace("expected credit loss", "").replace("預期信用損失", "")
+    if _UNSUPPORTED_COMPARISON.search(claim_context):
+        return False
+    if (leading is None and trailing is None and not before.endswith(":")
+            and (before or claim.anchor.table is None)):
+        return False
+    return claim.operator == (trailing or leading or "=")
 
 
 def report_segments(payload: bytes, filename: str) -> list[ReportSegment]:

@@ -20,6 +20,7 @@ if str(ROOT) not in sys.path:
 
 from case_security import CasePolicy, PolicyError
 from claim_verification.atomic import Anchor, report_segments
+from claim_verification.calibration import _digest
 from scripts.run_atomic_verification import CaseManifest, _case_evidence
 
 
@@ -37,6 +38,7 @@ class _ExportResult(BaseModel):
     calculation_trace_ids: list[str] = Field(default_factory=list)
     calculation: dict | None = None
     reflection: dict | None = None
+    high_materiality: bool = False
 
 
 class _PublicExportPolicy(CasePolicy):
@@ -143,7 +145,6 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
 
     claim_ids_by_cell = defaultdict(dict)
     claims = []
-    relations = {"Verified": "supports", "Contradicted": "refutes", "Abstain": "uncertain"}
     for result in results:
         anchor = result.anchor
         if result.quote not in segment_text.get(anchor, ""):
@@ -170,7 +171,8 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
             "claim_id": result.atomic_claim_id, "parent_claim_id": result.parent_claim_id,
             "content": result.quote, "status": result.decision, "reason_code": result.reason_code,
             "evidence": [
-                {"evidence_id": identifier, "support_relation": relations[result.decision]}
+                {"evidence_id": identifier, "support_relation":
+                    "calculation_input" if result.reason_code == "tool_comparison" else "review_evidence"}
                 for identifier in result.evidence_ids
             ],
             "question_results": [], "review": {"reason": result.reason, "required": result.decision == "Abstain"},
@@ -201,14 +203,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("prediction", type=Path)
+    parser.add_argument("--prediction-sha256", required=True, help="SHA-256 approved by the reviewer")
     parser.add_argument("--source-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=ROOT / ".local/atomic-verification-report.json")
     args = parser.parse_args()
     if args.output.resolve() == (ROOT / "data/results/verification_web.json").resolve():
         parser.error("The legacy report payload must remain intact")
+    if args.output.resolve() in {args.manifest.resolve(), args.prediction.resolve()}:
+        parser.error("--output cannot overwrite an input")
     manifest = CaseManifest.model_validate_json(args.manifest.read_text(encoding="utf-8"))
-    prediction = json.loads(args.prediction.read_text(encoding="utf-8"))
     try:
+        reviewed_digest = _digest(args.prediction_sha256)
+        data = args.prediction.read_bytes()
+        if sha256(data).hexdigest() != reviewed_digest:
+            raise ValueError("The prediction file does not match the approved SHA-256")
+        prediction = json.loads(data)
         payload = build_web_payload(manifest, prediction, args.source_root)
     except PolicyError as exc:
         parser.exit(2, f"Case requires manual review ({exc.reason})\n")

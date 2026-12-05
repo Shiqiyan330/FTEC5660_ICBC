@@ -15,7 +15,7 @@ npm start
 
 打开 `http://localhost:3002`。`npm start` 和 `npm run build` 会先同步网页 JSON 与原始材料；启动脚本支持 Windows。可以通过环境变量 `PORT` 更换端口。
 
-v2 阅读器支持 `Verified`、`Contradicted`、`Abstain`，可打开表格单元格中的声明和展开重算明细。使用 `python scripts/export_atomic_verification_web.py CASE_MANIFEST ATOMIC_RESULT --source-root APPROVED_SOURCE_DIR` 可将公开或合成案件导出为 `.local/atomic-verification-report.json`。导出会比对案件清单、文档指纹、报告位置和证据原文。默认网站仍使用历史 Demo，v2 输出供本地验收。
+v2 阅读器支持 `Verified`、`Contradicted`、`Abstain`，可打开表格单元格中的声明和展开重算明细。核验运行器会输出结果文件的 SHA-256。审阅者确认该版本后，用 `python scripts/export_atomic_verification_web.py CASE_MANIFEST ATOMIC_RESULT --prediction-sha256 APPROVED_PREDICTION_SHA256 --source-root APPROVED_SOURCE_DIR` 导出公开或合成案件至 `.local/atomic-verification-report.json`。导出核对结果字节、案件清单、文档指纹、报告位置和证据原文。证据卡区分复算输入与供审阅的引文。默认网站使用历史 Demo。v2 导出用于本地验收，公开原件需完成单独的页图、元数据和分发审阅。
 
 更新第四步结果后，先运行 `python scripts/translate_verification_web.py --input data/results/verification_web.json` 补齐新增中文解释的英文翻译，再使用 `--translations` 重新导出并启动或构建网页。翻译脚本按批次调用 DeepSeek，缓存已完成翻译；导出脚本本身不调用模型。新一轮结果需先不带 `--translations` 导出一次，供翻译脚本读取。原始核验结果保留原文，网页数据只替换解释文字。
 

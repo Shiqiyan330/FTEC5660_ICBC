@@ -9,7 +9,11 @@ const ATOMIC_STATUS = {
   Verified: 'Verified', Contradicted: 'Contradicted', Abstain: 'Abstain / Needs Human Follow-Up',
 };
 const statusLabel = status => ATOMIC_STATUS[status] || STATUS[status] || status;
-const RELATION = { supports: 'Supports', refutes: 'Refutes', relevant_but_insufficient: 'Relevant but insufficient', irrelevant: 'Irrelevant', conflict: 'Conflicting' };
+const RELATION = {
+  supports: 'Supports', refutes: 'Refutes', relevant_but_insufficient: 'Relevant but insufficient',
+  irrelevant: 'Irrelevant', conflict: 'Conflicting', calculation_input: 'Calculation input',
+  review_evidence: 'Review evidence',
+};
 const asset = path => `${process.env.PUBLIC_URL || ''}/${path}`;
 
 function Badge({ status }) {
