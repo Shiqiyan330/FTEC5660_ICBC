@@ -221,15 +221,18 @@ class LayoutEvidenceSearcher:
 
     def __init__(self, embedder=None, *, visual_encoder=None, utility_reranker=None,
                  planner=None, rrf_k=60, visual_cache=None, scope_key=None, channel_timeout=20,
-                 pdf_page_bm25=False):
+                 pdf_page_bm25=False, primary_statement=None):
         if rrf_k < 1 or channel_timeout <= 0:
             raise ValueError("rrf_k and channel_timeout must be positive")
+        if primary_statement is not None and primary_statement.case_id != scope_key:
+            raise ValueError("statement_scope_case_mismatch")
         self.embedder = embedder
         self.utility_reranker = utility_reranker
         self.planner = planner or QueryPlanner()
         self.rrf_k = rrf_k
         self.channel_timeout = channel_timeout
         self.pdf_page_bm25 = pdf_page_bm25
+        self.primary_statement = primary_statement
         self.visual = (
             VisualPageIndex(visual_encoder, cache_dir=visual_cache, scope_key=scope_key)
             if visual_encoder is not None else None
@@ -373,6 +376,8 @@ class LayoutEvidenceSearcher:
             text = " ".join(query.split())
             if _AUDIT_OPINION_QUESTION.search(text) or _ZH_AUDIT_OPINION_QUESTION.search(text):
                 selected = self._include_opinion_body(selected, top_k, lexical, dense)
+        if self.primary_statement is not None and query_type == "supporting":
+            selected = self.primary_statement.supplement(selected, self.evidence, query, top_k)
         return {
             "query": query, "query_type": query_type, "planned_queries": planned, "channel_failures": faults,
             "supporting": [{**item, "rank": rank} for rank, item in enumerate(selected, 1)],

@@ -113,6 +113,10 @@ v2 的 `--pdf-page-bm25` 启用整页原生文字 BM25，供消融使用。页�
 
 对明确询问意见类型的查询，若候选命中独立核数师报告的意见标题，系统可在同一原件、页和栏内补入紧邻标题且唯一匹配的意见正文。保留原始块坐标、候选上限和 Excel 配额。该规则覆盖可识别的原生文本结构，跨页、分段或歧义版式仍按原检索路径处理。参见[架构验收](../research/Agent架构验收.md)中的开发样本测试。
 
+`--primary-statement-scope` 和 `--primary-statement-scope-sha256` 可一起启用合并损益表候选补位。运营方在查看系统排名之前批准本地 JSON，保存 `case_id` 及 `reports`。每份报告写入 `source_file`、`document_sha256`、`issuer_id`、`audited_name`、`issuer_aliases`、`fiscal_year`、`page`、`title_bbox` 和 `periods`，年度列分别记录 `year` 与 `bbox`。页码从 1 开始，坐标使用 PyMuPDF 原始点坐标并保留三位小数。范围清单只标记原件中的主表位置及年度列。
+
+加载时校验案件、文件指纹、书签、核数师报告中的发行人、主表标题与年度单位框。试点限 12 月 31 日年结且主表用 `HK$M` 的损益表。查询须明确只问一个发行人、年度和四类直接披露之一，即收入、销售成本、毛利或经营溢利。唯一匹配的原表行可补入一个支持候选位置；出现歧义时沿用已有排名。货币、口径与金额继续由独立的核验规则处理。
+
 ### 本地多语文本向量
 
 安装 `[dense]` 可选依赖后，可用 `--dense-model .local/models/multilingual-e5-small` 启用 v2 文本向量。模型目录需要 `model_quantized.onnx` 和 `tokenizer.json`。本地 ONNX CPU 会话只读取显式提供的模型目录。默认每批 24 段，每段最多 384 Token。运行 JSON 记录模型文件的 SHA-256 和编码依赖版本。

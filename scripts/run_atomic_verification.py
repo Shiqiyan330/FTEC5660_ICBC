@@ -25,6 +25,7 @@ from claim_verification.calibration import CalibrationError, CalibrationRouter, 
 from claim_verification.financial_tools import FinancialToolError, FinancialTools, NumericLocator, PdfValueRef, WorkbookSource
 from provenance_search import ColQwenEncoder, LayoutEvidenceSearcher, UtilityReranker, load_layout_file
 from provenance_search.dense import LocalE5Embedder
+from provenance_search.statement_scope import MAX_STATEMENT_SCOPE_BYTES, PrimaryStatementScope, StatementScopeError
 
 
 class CaseManifest(BaseModel):
@@ -76,7 +77,8 @@ def _case_evidence(sources, policy):
 
 def run(manifest, source_root, *, model_for=None, visual=None, dense=None, rerank=False, reflection=True,
         limit=None, retrieval_results=None, calibration_artifact=None, calibration_sha256=None,
-        approved_pdf_manifest_sha256=None, pdf_page_bm25=False):
+        approved_pdf_manifest_sha256=None, pdf_page_bm25=False, statement_scope_bytes=None,
+        approved_statement_scope_sha256=None):
     manifest_sha256 = manifest.fingerprint()
     pdf_refs = [ref for ref in manifest.value_refs.values() if isinstance(ref, PdfValueRef)]
     if pdf_refs and (not manifest.claims or not approved_pdf_manifest_sha256
@@ -96,6 +98,10 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
     }
     if pdf_page_bm25:
         pipeline_settings["pdf_page_bm25"] = True
+    if (statement_scope_bytes is None) != (approved_statement_scope_sha256 is None):
+        raise ValueError("A primary statement scope requires its operator-approved SHA-256")
+    if approved_statement_scope_sha256 is not None:
+        pipeline_settings["statement_scope_sha256"] = approved_statement_scope_sha256
     pipeline_fingerprint = runtime_fingerprint(pipeline_settings)
     router = None
     if calibration_artifact is not None or calibration_sha256 is not None:
@@ -117,6 +123,11 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
     started = time.perf_counter()
     report = policy.read_file(manifest.report)
     sources = {name: policy.read_file(name) for name in manifest.sources}
+    primary_statement = (
+        PrimaryStatementScope.load(policy, statement_scope_bytes, approved_sha256=approved_statement_scope_sha256,
+                                   approved_sources=sources)
+        if statement_scope_bytes is not None else None
+    )
     document_sha256 = {name: sha256(content).hexdigest()
                        for name, content in {manifest.report: report, **sources}.items()}
     segments = report_segments(report, manifest.report)
@@ -165,7 +176,8 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
     pdf_sources = {name: content for name, content in sources.items() if Path(name).suffix.lower() == ".pdf"}
     searcher = LayoutEvidenceSearcher(embedder=dense, visual_encoder=visual,
                                       utility_reranker=UtilityReranker() if rerank else None,
-                                      scope_key=manifest.case_id, pdf_page_bm25=pdf_page_bm25)
+                                      scope_key=manifest.case_id, pdf_page_bm25=pdf_page_bm25,
+                                      primary_statement=primary_statement)
     searcher.add(evidence, approved_pdfs=pdf_sources if visual else None)
     indexed = time.perf_counter()
     workbooks = [
@@ -233,6 +245,9 @@ def main():
     parser.add_argument("--dense-model", type=Path, help="directory containing verified local E5 ONNX assets")
     parser.add_argument("--pdf-page-bm25", action="store_true",
                         help="rank native PDF pages with BM25 before selecting located evidence")
+    parser.add_argument("--primary-statement-scope", type=Path,
+                        help="experimental, reviewed primary statement page scopes")
+    parser.add_argument("--primary-statement-scope-sha256", help="operator-approved SHA-256 for the scope file")
     parser.add_argument("--visual-base-model", type=Path)
     parser.add_argument("--visual-tokens", type=int, default=384)
     parser.add_argument("--visual-revision")
@@ -250,6 +265,13 @@ def main():
         parser.error("--limit must be positive")
     if args.visual_model is None and args.visual_base_model is not None:
         parser.error("--visual-base-model requires --visual-model")
+    if (args.primary_statement_scope is None) != (args.primary_statement_scope_sha256 is None):
+        parser.error("--primary-statement-scope and --primary-statement-scope-sha256 must be supplied together")
+    if args.primary_statement_scope is not None:
+        if args.primary_statement_scope.resolve() == args.output.resolve():
+            parser.error("--primary-statement-scope and --output must differ")
+        if args.retrieval_output is not None and args.primary_statement_scope.resolve() == args.retrieval_output.resolve():
+            parser.error("--primary-statement-scope and --retrieval-output must differ")
     if bool(args.calibration_artifact) != bool(args.calibration_sha256):
         parser.error("--calibration-artifact and --calibration-sha256 must be supplied together")
     if args.calibration_artifact is not None and (args.paid_budget_cny is not None or args.visual_model is not None):
@@ -283,19 +305,29 @@ def main():
     )
     dense = None if args.dense_model is None else LocalE5Embedder(args.dense_model)
     retrieval_results = [] if args.retrieval_output is not None else None
+    statement_scope_bytes = None
+    if args.primary_statement_scope is not None:
+        try:
+            with args.primary_statement_scope.open("rb") as handle:
+                statement_scope_bytes = handle.read(MAX_STATEMENT_SCOPE_BYTES + 1)
+        except OSError:
+            parser.error("Approved primary statement scope file could not be read.")
     try:
         payload = run(manifest, args.source_root, model_for=model_for, visual=visual, dense=dense,
                       rerank=args.rerank, reflection=not args.no_reflection, limit=args.limit,
                       retrieval_results=retrieval_results, calibration_artifact=args.calibration_artifact,
                       calibration_sha256=args.calibration_sha256,
                       approved_pdf_manifest_sha256=args.approved_pdf_manifest_sha256,
-                      pdf_page_bm25=args.pdf_page_bm25)
+                      pdf_page_bm25=args.pdf_page_bm25, statement_scope_bytes=statement_scope_bytes,
+                      approved_statement_scope_sha256=args.primary_statement_scope_sha256)
     except PolicyError as exc:
         parser.exit(2, f"Case requires manual review ({exc.reason})\n")
     except FinancialToolError as exc:
         parser.exit(2, f"Case requires manual review ({exc.code})\n")
     except CalibrationError as exc:
         parser.exit(2, f"Calibration could not be enabled ({exc})\n")
+    except StatementScopeError as exc:
+        parser.exit(2, f"Primary statement scope requires manual review ({exc})\n")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     output = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     args.output.write_bytes(output)
