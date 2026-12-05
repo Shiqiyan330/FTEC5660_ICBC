@@ -13,7 +13,7 @@ from case_security import PolicyError
 from case_security.budgeted_model import BudgetError, ModelRequestError
 
 from .atomic import AtomicClaim, numeric_literal_matches
-from .financial_tools import FinancialToolError, FinancialTools
+from .financial_tools import FinancialToolError, FinancialTools, PdfValueRef
 from .llm_utils import EmptyModelOutput, invoke_json
 
 
@@ -49,6 +49,50 @@ class NumericBinding(BaseModel):
     currency: str | None = None
     scale: Decimal = Field(default=Decimal(1), gt=0, allow_inf_nan=False)
     tolerance: Decimal = Field(default=Decimal(0), ge=0, allow_inf_nan=False)
+
+
+_CONSOLIDATED = re.compile(r"\b(?:consolidated|group)\b|綜合|合併|集團", re.I)
+_STANDALONE = re.compile(r"\b(?:standalone|separate|company[- ]only)\b|本公司|個別", re.I)
+_PDF_VERSION_CHANGE = re.compile(r"\b(?:restat\w*|reclassif\w*|revis\w*)\b|重列|重分類|經修訂", re.I)
+_PDF_PERIOD = re.compile(
+    r"\bfy\s*((?:19|20)\d{2})(?!\d)|(?<!\d)((?:19|20)\d{2})年"
+    r"|\b(?:for|in|ended)\s+((?:19|20)\d{2})(?!\d)", re.I,
+)
+
+
+def _pdf_scope_matches(claim: AtomicClaim, ref: PdfValueRef) -> bool:
+    quote = " ".join(claim.quote.casefold().split())
+    metric = " ".join(ref.metric.casefold().split())
+    entity = " ".join(ref.entity.casefold().split())
+    if (claim.claim_type not in {"financial_history", "cash_flow"} or claim.absence_claim
+            or ref.statement_version != "as_reported" or _PDF_VERSION_CHANGE.search(quote)
+            or metric != " ".join(ref.row_label.text.casefold().split())
+            or not all(re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", quote)
+                       for term in (entity, metric))):
+        return False
+    year = re.fullmatch(r"(?:FY\s*)?((?:19|20)\d{2})(?:年)?", ref.period, re.I)
+    explicit_years = {value for matches in _PDF_PERIOD.findall(quote) for value in matches if value}
+    basis = ref.reporting_basis.casefold()
+    return year is not None and explicit_years == {year[1]} and (
+        (basis == "consolidated" and _CONSOLIDATED.search(quote) and not _STANDALONE.search(quote))
+        or (basis == "standalone" and _STANDALONE.search(quote) and not _CONSOLIDATED.search(quote))
+    )
+
+
+def _numeric_locator_matches(ref, evidence: dict) -> bool:
+    location = evidence["location"]
+    if evidence.get("source_file") != ref.document_id or location.get("document_id") != ref.document_sha256:
+        return False
+    if isinstance(ref, PdfValueRef):
+        return (evidence["evidence_id"] == ref.evidence_id and evidence.get("source_type") == "pdf"
+                and location.get("layout_type") == "table_row" and location.get("page") == ref.page
+                and location.get("coordinate_system") == ref.coordinate_system
+                and any(tuple(cell.get("bbox", ())) == ref.bbox and cell.get("value") == ref.raw_value
+                        and cell.get("period", "").casefold() == ref.period_header.text.casefold()
+                        for cell in location.get("cells", ())))
+    return location.get("sheet") == ref.sheet and (
+        location.get("cell") == ref.cell or any(cell.get("cell") == ref.cell for cell in location.get("cells", ()))
+    )
 
 
 @dataclass(frozen=True)
@@ -172,12 +216,14 @@ def _targeted_query(claim: AtomicClaim) -> str:
 
 class AtomicVerifier:
     def __init__(self, searcher, *, judge=None, critic=None, financial_tools: FinancialTools | None = None,
-                 bindings: dict[str, NumericBinding] | None = None, reflection: bool = True):
+                 bindings: dict[str, NumericBinding] | None = None, reflection: bool = True,
+                 approved_pdf_rows: dict[str, dict] | None = None):
         self.searcher = searcher
         self.judge = judge
         self.critic = critic
         self.financial_tools = financial_tools
         self.bindings = bindings or {}
+        self.approved_pdf_rows = approved_pdf_rows or {}
         self.reflection = reflection
 
     def _retrieve(self, claim: AtomicClaim, query: str, query_type: str) -> tuple[list[dict], dict]:
@@ -187,7 +233,7 @@ class AtomicVerifier:
             candidates = self.searcher.rerank(claim.quote, query, candidates)
         return candidates[:20], result.get("channel_failures", {})
 
-    def _numeric(self, claim: AtomicClaim, evidence: dict[str, dict]):
+    def compare_numeric_claim(self, claim: AtomicClaim, evidence: dict[str, dict]):
         binding = self.bindings.get(claim.atomic_claim_id)
         if not binding or not self.financial_tools:
             return None, "numeric_binding_missing"
@@ -211,14 +257,14 @@ class AtomicVerifier:
             if not source_refs or any((ref.entity, ref.period, ref.reporting_basis) !=
                                       (claim.entity, claim.period, claim.reporting_basis) for ref in source_refs):
                 return None, "numeric_scope_mismatch"
+            if isinstance(observed.locator, PdfValueRef):
+                ref = observed.locator
+                if binding.evidence_ids != [ref.evidence_id] or ref.evidence_id not in self.approved_pdf_rows:
+                    return None, "pdf_binding_unapproved"
+                if binding.tolerance != 0 or binding.currency != ref.currency or not _pdf_scope_matches(claim, ref):
+                    return None, "pdf_claim_scope_mismatch"
             for ref in source_refs:
-                if not any(evidence[identifier].get("source_file") == ref.document_id
-                           and evidence[identifier]["location"].get("document_id") == ref.document_sha256
-                           and evidence[identifier]["location"].get("sheet") == ref.sheet
-                           and (evidence[identifier]["location"].get("cell") == ref.cell
-                                or any(cell.get("cell") == ref.cell
-                                       for cell in evidence[identifier]["location"].get("cells", ())))
-                           for identifier in binding.evidence_ids):
+                if not any(_numeric_locator_matches(ref, evidence[identifier]) for identifier in binding.evidence_ids):
                     return None, "numeric_locator_mismatch"
             comparison = self.financial_tools.compare_values(
                 observed, claim.threshold, operator=claim.operator, tolerance=binding.tolerance,
@@ -275,6 +321,11 @@ class AtomicVerifier:
         if on_retrieved is not None:
             on_retrieved([item["evidence_id"] for item in candidates])
         evidence = {item["evidence_id"]: item for item in candidates}
+        binding = self.bindings.get(claim.atomic_claim_id)
+        if binding and len(binding.evidence_ids) == 1:
+            identifier = binding.evidence_ids[0]
+            if identifier in self.approved_pdf_rows:
+                evidence[identifier] = self.approved_pdf_rows[identifier]
         numeric = (claim.numeric_claim or claim.operator is not None or claim.threshold is not None
                    or claim.claim_type == "derived_ratio" or bool(re.search(r"\d", claim.quote)
                    and claim.claim_type in {"financial_history", "cash_flow", "customer_concentration"}))
@@ -282,7 +333,7 @@ class AtomicVerifier:
         initial = EvidenceJudgement(relation="insufficient", reason="Awaiting source evidence")
         judgement_error = None
         if numeric:
-            calculation, error = self._numeric(claim, evidence)
+            calculation, error = self.compare_numeric_claim(claim, evidence)
         else:
             first_pass = _quoted_judgement(self.judge, claim, list(evidence.values()))
             initial, judgement_error = first_pass.assessment, first_pass.error
@@ -325,7 +376,7 @@ class AtomicVerifier:
             review_model = self.critic or self.judge
             reflection["review_status"] = "no_additional_evidence" if not review_ids else "model_unavailable"
             if numeric:
-                checked, new_error = self._numeric(claim, evidence)
+                checked, new_error = self.compare_numeric_claim(claim, evidence)
                 reflection["tool_replay_matches"] = calculation is not None and checked == calculation
                 if calculation is not None and checked != calculation:
                     calculation, error = None, "tool_replay_mismatch"

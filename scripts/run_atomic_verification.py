@@ -1,6 +1,7 @@
 """Verify atomic claims supplied in an approved case file or extracted from its report."""
 
 import argparse
+from hmac import compare_digest
 import json
 import os
 import sys
@@ -21,7 +22,7 @@ from case_security.budgeted_model import ENDPOINT, BudgetedModel, BudgetError, M
 from claim_verification.atomic import AtomicClaim, decompose_segment, report_segments
 from claim_verification.atomic_pipeline import AtomicVerifier, NumericBinding, TERM_VERSION
 from claim_verification.calibration import CalibrationError, CalibrationRouter, runtime_fingerprint
-from claim_verification.financial_tools import FinancialToolError, FinancialTools, ValueRef, WorkbookSource
+from claim_verification.financial_tools import FinancialToolError, FinancialTools, NumericLocator, PdfValueRef, WorkbookSource
 from provenance_search import ColQwenEncoder, LayoutEvidenceSearcher, UtilityReranker, load_layout_file
 from provenance_search.dense import LocalE5Embedder
 
@@ -34,7 +35,7 @@ class CaseManifest(BaseModel):
     sources: list[str] = Field(min_length=1, max_length=20)
     data_classification: str = "restricted"
     claims: list[AtomicClaim] = Field(default_factory=list)
-    value_refs: dict[str, ValueRef] = Field(default_factory=dict)
+    value_refs: dict[str, NumericLocator] = Field(default_factory=dict)
     bindings: dict[str, NumericBinding] = Field(default_factory=dict)
 
     def fingerprint(self) -> str:
@@ -74,7 +75,13 @@ def _case_evidence(sources, policy):
 
 
 def run(manifest, source_root, *, model_for=None, visual=None, dense=None, rerank=False, reflection=True,
-        limit=None, retrieval_results=None, calibration_artifact=None, calibration_sha256=None):
+        limit=None, retrieval_results=None, calibration_artifact=None, calibration_sha256=None,
+        approved_pdf_manifest_sha256=None):
+    manifest_sha256 = manifest.fingerprint()
+    pdf_refs = [ref for ref in manifest.value_refs.values() if isinstance(ref, PdfValueRef)]
+    if pdf_refs and (not manifest.claims or not approved_pdf_manifest_sha256
+                     or not compare_digest(approved_pdf_manifest_sha256, manifest_sha256)):
+        raise ValueError("PDF disclosure bindings require approved anchored claims and the approved manifest SHA-256")
     if manifest.data_classification != "public_or_synthetic":
         if model_for is not None:
             raise PolicyError("paid_evaluation_not_authorized")
@@ -98,6 +105,11 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
     # Model access is scoped independently from the directory in which case artifacts live.
     policy = CasePolicy(manifest.case_id, source_root, [manifest.report, *manifest.sources],
                         allowed_endpoints=(ENDPOINT,) if model_for else ())
+    for ref in pdf_refs:
+        metadata = (ref.entity, ref.metric, ref.raw_value, ref.row_label.text, ref.period_header.text,
+                    ref.unit_header.text, ref.scope_header.text)
+        if any(policy.review_text(value).text != value for value in metadata):
+            raise PolicyError("pdf_value_ref_requires_review")
     model = None if model_for is None else model_for(policy)
     started = time.perf_counter()
     report = policy.read_file(manifest.report)
@@ -147,19 +159,24 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
         raise ValueError("No atomic claims were found")
 
     evidence = list(_case_evidence(sources, policy))
-    visual_sources = {name: content for name, content in sources.items() if Path(name).suffix.lower() == ".pdf"}
+    pdf_sources = {name: content for name, content in sources.items() if Path(name).suffix.lower() == ".pdf"}
     searcher = LayoutEvidenceSearcher(embedder=dense, visual_encoder=visual,
                                       utility_reranker=UtilityReranker() if rerank else None,
                                       scope_key=manifest.case_id)
-    searcher.add(evidence, approved_pdfs=visual_sources if visual else None)
+    searcher.add(evidence, approved_pdfs=pdf_sources if visual else None)
     indexed = time.perf_counter()
     workbooks = [
         WorkbookSource(manifest.case_id, name, content, document_sha256[name])
         for name, content in sources.items() if Path(name).suffix.lower() == ".xlsx"
     ]
-    tools = FinancialTools(manifest.case_id, workbooks, manifest.value_refs)
+    pdf_ids = {ref.evidence_id for ref in pdf_refs}
+    approved_pdf_rows = {
+        entry.evidence_id: _index_record(entry.to_dict()) for entry in evidence
+        if entry.evidence_id in pdf_ids and entry.source_type == "pdf" and entry.location.get("layout_type") == "table_row"
+    }
+    tools = FinancialTools(manifest.case_id, workbooks, manifest.value_refs, pdf_sources=pdf_sources)
     verifier = AtomicVerifier(searcher, judge=model, critic=model, financial_tools=tools,
-                              bindings=manifest.bindings, reflection=reflection)
+                              bindings=manifest.bindings, reflection=reflection, approved_pdf_rows=approved_pdf_rows)
     results, by_id, times = [], {}, []
     for claim in claims:
         before = time.perf_counter()
@@ -186,7 +203,7 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
         "pipeline_fingerprint": pipeline_fingerprint,
         "calibration": {"supported": calibration_supported,
                         "artifact_sha256": router.artifact_sha256 if router is not None else None},
-        "manifest_sha256": manifest.fingerprint(),
+        "manifest_sha256": manifest_sha256,
         "results": results, "evidence": by_id, "extraction_errors": extraction_errors,
         "metrics": {"evidence_index_units": len(evidence), "prepare_ms": round((indexed - started) * 1000, 3),
                     "dense": dense.identity if dense is not None else None,
@@ -219,6 +236,7 @@ def main():
     parser.add_argument("--no-reflection", action="store_true")
     parser.add_argument("--calibration-artifact", type=Path, help="activate a reviewed fit artifact for local evaluation")
     parser.add_argument("--calibration-sha256", help="operator-approved SHA-256 of the calibration artifact")
+    parser.add_argument("--approved-pdf-manifest-sha256", help="operator-approved canonical SHA-256 for PDF bindings")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
@@ -261,7 +279,8 @@ def main():
         payload = run(manifest, args.source_root, model_for=model_for, visual=visual, dense=dense,
                       rerank=args.rerank, reflection=not args.no_reflection, limit=args.limit,
                       retrieval_results=retrieval_results, calibration_artifact=args.calibration_artifact,
-                      calibration_sha256=args.calibration_sha256)
+                      calibration_sha256=args.calibration_sha256,
+                      approved_pdf_manifest_sha256=args.approved_pdf_manifest_sha256)
     except PolicyError as exc:
         parser.exit(2, f"Case requires manual review ({exc.reason})\n")
     except FinancialToolError as exc:

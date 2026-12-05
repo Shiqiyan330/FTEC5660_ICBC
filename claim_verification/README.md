@@ -44,6 +44,14 @@ conda run --no-capture-output -n FTEC5660_ICBC python scripts/evaluate_ground_tr
 
 `query_status_accuracy` 按 `query_id` 对比最终 `question_results`。缺少或重复的问题计为未匹配。`part_status_accuracy_proxy` 沿用 claim 聚合口径：同一 claim 的标签不一致时，预期状态设为 `needs_review`。这两个指标分别报告。`evidence_coverage` 计算预期证据 ID 的覆盖情况。
 
+## 原生 PDF 披露值核验
+
+`CaseManifest.value_refs` 可登记人工确认的 PDF 货币单元格。每条引用包含案件、原件文件名及 SHA-256、物理页、证据 ID、未旋转页坐标、原始金额，以及同页行名、期间、单位和报表口径的文字与坐标。审阅者确认主体、科目、期间、`as_reported` 版本和 Word 原句后，冻结 manifest。运行时通过 `--approved-pdf-manifest-sha256` 传入审阅通过的 `CaseManifest.fingerprint()`。
+
+每条原子声明使用一个 `value_id` 及其对应 `evidence_id`。工具从已授权的原始 PDF 字节重读金额和表头，用 `Decimal` 按币种和倍率归一后以零容差比较。坐标越界、符号歧义、期间错列、跨页表头、扫图和未批准的范围进入人工复核。已批准的单元格可直接核验，检索评测继续使用补入前的候选。公式依赖和派生指标沿用 Excel 工具。
+
+采用 [FinQA §5–6](https://aclanthology.org/2021.emnlp-main.300.pdf) 分开取证和程序执行的做法，审阅者选定原件单元格，执行器重读与比较，记录原始金额、倍率、差异和轨迹 ID。按照 [PyMuPDF 原生文字与页坐标说明](https://pymupdf.readthedocs.io/en/latest/page.html#Page.get_text)，以未旋转页坐标匹配完整词框，避开紧裁剪时的字符边界误差。
+
 ## v2 置信校准验收
 
 v2 的校准器根据证据数量、是否含工具轨迹、反证检索和重算复验信号估计现有明确裁决的正确概率。校准器只能把已经通过证据硬门槛的 `Verified` 或 `Contradicted` 转为 `Abstain`。`Abstain` 保持交给人工。当前仓库没有通过独立盲测的校准工件。
@@ -88,4 +96,6 @@ python scripts/evaluate_atomic_reflection.py --gold .local/reflection-gold.json 
 - [x] 为三阶段提供输出结构、校验返回 ID，并对格式错误重试。
 - [x] 将复核后的问题状态写入最终结果，分别评估 question 和 claim 匹配率。
 - [x] 在调用数值工具前校验报告锚点中明确写出的数值、比较符、币种、单位和倍率。无法唯一对应时交人工。
+- [x] 支持已批准的原生 PDF 直接货币披露，静态阅读器显示可回放的表值、倍率及页坐标。
+- [ ] 验证更多发行人的版式和币种、跨页表头及 PDF 派生指标。
 - [ ] 扩大人工标注样本，增加明确反驳和同口径证据冲突案例。

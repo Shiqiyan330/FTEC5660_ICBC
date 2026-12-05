@@ -1,4 +1,4 @@
-"""Read case-bound XLSX evidence and evaluate a fixed set of financial formulas."""
+"""Read case-bound numeric evidence and evaluate a fixed set of financial formulas."""
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -67,7 +67,7 @@ class CellLocator(_Record):
         return _coordinate(value)
 
 
-class ValueRef(CellLocator):
+class ValueScope(_Record):
     entity: Text
     period: Text
     reporting_basis: Text
@@ -76,6 +76,39 @@ class ValueRef(CellLocator):
     currency: Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")] | None = None
     scale: Decimal = Field(default=Decimal("1"), gt=0, allow_inf_nan=False)
     metric: Text | None = None
+
+
+class ValueRef(ValueScope, CellLocator):
+    pass
+
+
+PdfBox = tuple[float, float, float, float]
+
+
+class PdfTextAnchor(_Record):
+    bbox: PdfBox
+    text: Text
+
+
+class PdfValueRef(ValueScope):
+    case_id: Text
+    document_id: Text
+    document_sha256: Fingerprint
+    evidence_id: Text
+    page: int = Field(ge=1)
+    coordinate_system: Literal["pymupdf_unrotated_points_top_left"]
+    bbox: PdfBox
+    raw_value: Text
+    row_label: PdfTextAnchor
+    period_header: PdfTextAnchor
+    unit_header: PdfTextAnchor
+    scope_header: PdfTextAnchor
+    metric: Text
+    unit: Literal["currency"]
+    currency: Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")]
+
+
+NumericLocator = ValueRef | PdfValueRef
 
 
 @dataclass(frozen=True)
@@ -88,7 +121,7 @@ class WorkbookSource:
 
 class SourceValue(_Record):
     value_id: Text
-    locator: ValueRef
+    locator: NumericLocator
     origin: Literal["source_value", "workbook_formula"]
     raw_value: str | None = None
     value: Decimal | None = None
@@ -139,14 +172,14 @@ class ComparisonTrace(_Record):
     currency: str | None
     claim_scale: Decimal
     observed_scale: Decimal
-    locator: ValueRef | None = None
+    locator: NumericLocator | None = None
     calculation_run_id: Fingerprint | None = None
 
 
 class FinancialToolError(ValueError):
     """Stable failure code for routing to human follow-up."""
 
-    def __init__(self, code: str, locator: CellLocator | None = None):
+    def __init__(self, code: str, locator: CellLocator | PdfValueRef | None = None):
         super().__init__(code)
         self.code = code
         self.locator = locator
@@ -160,7 +193,7 @@ class _StoredCell:
     formula_type: str | None
 
 
-def _number(value: str | Decimal | int | None, locator: CellLocator | None = None) -> Decimal:
+def _number(value: str | Decimal | int | None, locator: CellLocator | PdfValueRef | None = None) -> Decimal:
     if value is None:
         raise FinancialToolError("missing_value", locator)
     text = str(value).strip()
@@ -484,9 +517,11 @@ class _Evaluator:
 class FinancialTools:
     """Deterministic tools called by the authorized verifier, using trusted catalog IDs."""
 
-    def __init__(self, case_id: str, workbooks: Sequence[WorkbookSource], value_refs: Mapping[str, ValueRef]):
+    def __init__(self, case_id: str, workbooks: Sequence[WorkbookSource], value_refs: Mapping[str, NumericLocator],
+                 *, pdf_sources: Mapping[str, bytes] | None = None):
         self.case_id = case_id
         self._value_refs = dict(value_refs)
+        self._pdf_sources = dict(pdf_sources or {})
         self._workbooks: dict[str, _Workbook] = {}
         for source in workbooks:
             if source.case_id != case_id:
@@ -505,6 +540,8 @@ class FinancialTools:
             raise FinancialToolError("unknown_value_ref")
         if ref.case_id != self.case_id:
             raise FinancialToolError("foreign_case", ref)
+        if isinstance(ref, PdfValueRef):
+            raise FinancialToolError("pdf_disclosure_only", ref)
         workbook = self._workbooks.get(ref.document_id)
         if workbook is None:
             raise FinancialToolError("unknown_document", ref)
@@ -519,6 +556,17 @@ class FinancialTools:
         return tuple(self._read_value(value_id) for value_id in value_ids)
 
     def _read_value(self, value_id: str) -> SourceValue:
+        ref = self._value_refs.get(value_id)
+        if isinstance(ref, PdfValueRef):
+            from .pdf_values import read_pdf_value
+
+            if ref.case_id != self.case_id:
+                raise FinancialToolError("foreign_case", ref)
+            content = self._pdf_sources.get(ref.document_id)
+            if content is None:
+                raise FinancialToolError("unknown_document", ref)
+            return SourceValue(value_id=value_id, locator=ref, origin="source_value", raw_value=ref.raw_value,
+                               value=read_pdf_value(ref, content))
         ref, workbook = self._resolve(value_id)
         cell = workbook.read(ref)
         if cell.formula is not None:
@@ -560,6 +608,8 @@ class FinancialTools:
         if inputs.keys() != set(roles) or len(set(inputs.values())) != len(roles):
             raise FinancialToolError("invalid_metric_inputs")
         sources = {role: self._read_value(inputs[role]) for role in roles}
+        if any(isinstance(source.locator, PdfValueRef) for source in sources.values()):
+            raise FinancialToolError("pdf_disclosure_only")
         numerator, denominator = (source.locator for source in sources.values())
         for role, source in sources.items():
             if source.locator.metric not in {None, role}:

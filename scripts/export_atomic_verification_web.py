@@ -20,8 +20,10 @@ if str(ROOT) not in sys.path:
 
 from case_security import CasePolicy, PolicyError
 from claim_verification.atomic import Anchor, report_segments
+from claim_verification.atomic_pipeline import AtomicVerifier
 from claim_verification.calibration import _digest
-from scripts.run_atomic_verification import CaseManifest, _case_evidence
+from claim_verification.financial_tools import FinancialTools, PdfValueRef
+from scripts.run_atomic_verification import CaseManifest, _case_evidence, _index_record
 
 
 class _ExportResult(BaseModel):
@@ -127,6 +129,15 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
         if item.evidence_id in original_evidence:
             raise ValueError("Duplicate source evidence ID")
         original_evidence[item.evidence_id] = item
+    pdf_refs = {value_id: ref for value_id, ref in manifest.value_refs.items() if isinstance(ref, PdfValueRef)}
+    approved_pdf_rows = {
+        ref.evidence_id: _index_record(original_evidence[ref.evidence_id].to_dict())
+        for ref in pdf_refs.values() if ref.evidence_id in original_evidence
+    }
+    pdf_verifier = AtomicVerifier(
+        None, bindings=manifest.bindings, approved_pdf_rows=approved_pdf_rows,
+        financial_tools=FinancialTools(manifest.case_id, [], pdf_refs, pdf_sources=inputs),
+    ) if pdf_refs else None
     cited = {ref for item in results for ref in item.evidence_ids}
     recorded = prediction["evidence"]
     if set(recorded) != cited or not cited <= original_evidence.keys():
@@ -157,6 +168,27 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
             raise ValueError("A result does not match its approved report claim")
         if result.decision != "Abstain" and not result.evidence_ids:
             raise ValueError("A decided claim requires original evidence")
+        binding = manifest.bindings.get(result.atomic_claim_id)
+        pdf_ref = pdf_refs.get(binding.value_id) if binding is not None else None
+        pdf_comparison = False
+        if pdf_ref is not None and (result.calculation is not None or result.decision != "Abstain"):
+            expected, _ = (
+                pdf_verifier.compare_numeric_claim(approved, approved_pdf_rows) if approved is not None else (None, None)
+            )
+            if expected is None or expected != result.calculation:
+                raise ValueError("A PDF comparison must replay against the approved manifest and original document")
+            if result.decision != "Abstain":
+                expected_decision = "Verified" if expected["comparison"]["status"] == "pass" else "Contradicted"
+                if (result.decision != expected_decision or result.evidence_ids != [pdf_ref.evidence_id]
+                        or result.calculation_trace_ids != [expected["comparison"]["tool_run_id"]]):
+                    raise ValueError("A decided PDF comparison must cite its approved source and comparison trace")
+            pdf_comparison = True
+        elif isinstance(result.calculation, dict) and (
+            isinstance(result.calculation.get("observation"), dict)
+            and isinstance(result.calculation["observation"].get("locator"), dict)
+            and "page" in result.calculation["observation"]["locator"]
+        ):
+            raise ValueError("A PDF comparison requires a reviewed value binding")
         if any(identifier not in result.evidence_ids or not excerpt.strip()
                or excerpt not in evidence[identifier]["content"]
                for identifier, excerpt in result.citation_quotes.items()):
@@ -178,7 +210,9 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
             "evidence": [
                 {
                     "evidence_id": identifier, "support_relation":
-                        "calculation_input" if result.reason_code == "tool_comparison" else "review_evidence",
+                        "disclosed_value" if pdf_comparison and identifier == pdf_ref.evidence_id else (
+                            "calculation_input" if result.reason_code == "tool_comparison" else "review_evidence"
+                        ),
                     **({"quote": result.citation_quotes[identifier]} if identifier in result.citation_quotes else {}),
                 }
                 for identifier in result.evidence_ids

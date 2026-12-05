@@ -125,3 +125,29 @@ test('opens an atomic table claim and shows the calculation and exact cell', () 
   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Next claim' }));
   expect(within(screen.getByRole('dialog')).getByText('Human review required.')).toBeInTheDocument();
 });
+
+test('shows a direct PDF disclosure with the original unit and cell location', () => {
+  const report = fixture();
+  report.claims[0].calculation = {
+    observation: {
+      raw_value: '1,250',
+      locator: {
+        document_id: 'annual.pdf', page: 8, bbox: [10, 20, 30, 40],
+        row_label: { text: 'Revenue' }, period_header: { text: '2024' },
+        scope_header: { text: 'Consolidated' }, unit_header: { text: 'HK$M' },
+      },
+    },
+    comparison: {
+      operator: '=', claim_value: '1249', claim_scale: '1000000', observed_scale: '1000000',
+      currency: 'HKD', difference: '1000000', tolerance: '0',
+    },
+  };
+  render(<ReportReader report={report} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Select claim p0' }));
+  const calculation = within(screen.getByRole('dialog')).getByRole('region', { name: 'Calculation details' });
+  expect(calculation).toHaveTextContent('Observed 1,250 × 1000000 HKD');
+  expect(calculation).toHaveTextContent('Difference 1000000 HKD');
+  expect(calculation).toHaveTextContent('Revenue · 2024 · Consolidated · HK$M');
+  expect(calculation).toHaveTextContent('Cell bounds in PDF points 10, 20, 30, 40');
+  expect(calculation).toHaveTextContent('annual.pdf · Page 8');
+});

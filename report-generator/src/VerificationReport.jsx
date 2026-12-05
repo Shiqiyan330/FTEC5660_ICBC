@@ -12,7 +12,7 @@ const statusLabel = status => ATOMIC_STATUS[status] || STATUS[status] || status;
 const RELATION = {
   supports: 'Supports', refutes: 'Refutes', relevant_but_insufficient: 'Relevant but insufficient',
   irrelevant: 'Irrelevant', conflict: 'Conflicting', calculation_input: 'Calculation input',
-  review_evidence: 'Review evidence',
+  disclosed_value: 'Disclosed value', review_evidence: 'Review evidence',
 };
 const asset = path => `${process.env.PUBLIC_URL || ''}/${path}`;
 
@@ -60,6 +60,7 @@ function sourceLocation(location) {
 
 function CalculationDetails({ calculation }) {
   const { observation, comparison } = calculation;
+  const pdf = observation.locator?.page ? observation.locator : null;
   const references = [
     ...Object.values(observation.inputs || {}).map(({ locator, value }) => ({ locator, value })),
     ...(observation.dependencies || []),
@@ -67,8 +68,16 @@ function CalculationDetails({ calculation }) {
   return (
     <section aria-label="Calculation details">
       <h2>Calculation details</h2>
-      <p>Claimed {comparison.operator} {comparison.claim_value} · Observed {comparison.observed_value} {comparison.unit}</p>
-      <p>Difference {comparison.difference} · Tolerance {comparison.tolerance}</p>
+      {pdf ? <>
+        <p>Claimed {comparison.operator} {comparison.claim_value} × {comparison.claim_scale} {comparison.currency}</p>
+        <p>Observed {observation.raw_value} × {comparison.observed_scale} {comparison.currency}</p>
+        <p>Difference {comparison.difference} {comparison.currency} · Tolerance {comparison.tolerance}</p>
+        <p>{pdf.row_label.text} · {pdf.period_header.text} · {pdf.scope_header.text} · {pdf.unit_header.text}</p>
+        <p>Cell bounds in PDF points <code>{pdf.bbox.join(', ')}</code></p>
+      </> : <>
+        <p>Claimed {comparison.operator} {comparison.claim_value} · Observed {comparison.observed_value} {comparison.unit}</p>
+        <p>Difference {comparison.difference} · Tolerance {comparison.tolerance}</p>
+      </>}
       {observation.expression && <p>Formula <code>{observation.expression}</code></p>}
       {observation.locator && <p>{observation.locator.document_id} · {sourceLocation(observation.locator)}</p>}
       {!!references.length && <details><summary>Calculation inputs</summary><ul>
