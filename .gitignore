@@ -12,3 +12,8 @@
 # Local test directories
 /test/
 /tests/
+
+# Local project reports, private inputs and ad hoc run artifacts
+/.local/
+fintech_planing_v1.1.docx
+/research/Agent架构升级计划.pdf

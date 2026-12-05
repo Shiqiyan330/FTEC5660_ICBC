@@ -105,6 +105,8 @@ flowchart TD
 
 `data/results/` 只保留当前全量流程的真实输入、最终核验结果、ground truth 评估和网页数据，文件职责见 [结果目录说明](data/results/README.md)。本地 `test/` 与 `tests/` 目录由 `.gitignore` 排除；已有测试代码保留在本地。
 
+项目报告定稿、外部参考附件、真实案件材料和临时验收产物放在 `.local/`。架构计划使用 `research/Agent架构升级计划.md` 作为协作文档，导出的同名 PDF 留在本地。`data/` 中的三份 Demo 输入与 `data/results/` 中的完整历史结果用于回归，正式验收时随版本记录。网页同步生成的原件副本和核验 JSON 由 `report-generator/.gitignore` 排除。
+
 交互形式参考 Word 批注：
 
 - 在报告正文中标记可以追溯的内容。
@@ -124,6 +126,7 @@ flowchart TD
 - [x] **HTML Demo**：接入第四步最终结果，展示正文、表格、状态、问题解释及 Top5 证据。
 - [ ] **核验质量**：根据 ground truth 不匹配项改进语义判断，增加独立测试样本。
 - [ ] **表格声明**：第二步补充 DOCX 表格中的声明抽取，并沿用明确的位置标识。
+- [ ] **Agent 架构升级**：按[架构升级计划](research/Agent架构升级计划.md)和[验收记录](research/Agent架构验收.md)核验隐私边界、确定性工具、多模态 RAG、反思与校准分流。
 
 ## 后续扩展
 
