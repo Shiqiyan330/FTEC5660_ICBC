@@ -109,6 +109,8 @@ conda run --no-capture-output -n FTEC5660_ICBC python scripts/run_verification_p
 
 `LayoutEvidenceSearcher` 按 PDF 页融合 BM25、可选文本向量及可选视觉排名，RRF 起始值为 60。候选页按文本匹配定位到证据块，同页后续候选块逐渐降权，让更多候选页进入前列。Excel 保留单独配额。只有视觉匹配的页保留页锚点和人工查看标记。`UtilityReranker` 可使用规则或经过授权的模型，分别记录效用和支持、反驳方向。候选的 `location.retrieval` 保存通道排名、降级原因和效用分，显示层按证据 ID 归并时只使用稳定的定位字段。
 
+v2 的 `--pdf-page-bm25` 启用整页原生文字 BM25，供消融使用。页内正文与脚注一起参与父页排名，正文未命中的页可由匹配块或表行补入。候选返回带坐标的原始块、表行或待查看的页锚点。每页先提交一个证据位置，未满时补同页证据，保留非 PDF 候选配额。设计沿用先检索父文档再定位局部证据的做法，另加精确财务表行验收，覆盖原论文实验排除的表格。开发回放中该模式改善了页级指标，太古收入行仍未命中。[DHR §3.5](https://aclanthology.org/2021.findings-emnlp.19.pdf#page=5)
+
 对明确询问意见类型的查询，若候选命中独立核数师报告的意见标题，系统可在同一原件、页和栏内补入紧邻标题且唯一匹配的意见正文。保留原始块坐标、候选上限和 Excel 配额。该规则覆盖可识别的原生文本结构，跨页、分段或歧义版式仍按原检索路径处理。参见[架构验收](../research/Agent架构验收.md)中的开发样本测试。
 
 ### 本地多语文本向量
@@ -131,3 +133,5 @@ python scripts/evaluate_retrieval_ablation.py gold.json `
 ```
 
 `gold.json` 顶层为 `queries`，每项包含 `query_id`、`report_id`、`issuer_id`、`split` 及 `relevance`。`relevance` 按通用证据 ID 标注效用等级 0–3。脚本拒绝报告或发行人跨开发、校准与盲测集，并要求每个运行覆盖指定分割中的全部问题。Recall@20 和 nDCG@5 对有正相关金标的问题取平均，另报告全部问题、报告、发行人和用于计分的问题数量。旧样例可用于回归，独立盲测另需不同发行人的人工金标。
+
+在 `exact_relevance` 中用块、表行或单元格 ID 标出精确证据，生成 `exact_recall_at_20` 和 `exact_ndcg_at_5`。效用等级 2 和 3 进入可核验证据召回。`required_evidence_groups` 列出可替代的充分证据组，Top20 集齐任意一组算命中。`mandatory_counter_evidence` 列出标注员确认的应查反证，使用运行器 `--retrieval-output` 记录的 `counter_candidates` 计算召回与全齐备率。显式空列表计为未命中。有标注但缺列表时，汇总值为缺测，同时报告有列表的查询数。`--exact-alignment` 只允许经过核对的同一物理位置一对一映射。评测沿用独立标注支持事实及推导证据的做法，并增加错期、错口径和反证标注。[FinQA §4.2 和 §5.1](https://aclanthology.org/2021.emnlp-main.300.pdf#page=5)

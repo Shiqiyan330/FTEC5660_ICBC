@@ -100,7 +100,9 @@ def test_pdf_source_compares_report_amount_and_preserves_ranked_candidates(pdf_c
     location = payload["evidence"][ref.evidence_id]["location"]
     assert location["page"] == 1
     assert any(tuple(cell["bbox"]) == ref.bbox for cell in location["cells"])
-    assert ranked == [{"query_id": "revenue", "candidates": ["application-p1"]}]
+    assert ranked[0]["query_id"] == "revenue"
+    assert ranked[0]["candidates"] == ["application-p1"]
+    assert ranked[0]["counter_candidates"] == (result["reflection"] or {}).get("counter_evidence_ids", [])
 
 
 @pytest.mark.parametrize(("change", "reason"), [

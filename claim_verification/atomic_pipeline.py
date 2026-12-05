@@ -277,7 +277,7 @@ class AtomicVerifier:
             "comparison": comparison.model_dump(mode="json"),
         }, None
 
-    def verify(self, claim: AtomicClaim, *, on_retrieved=None) -> tuple[AtomicResult, list[dict]]:
+    def verify(self, claim: AtomicClaim, *, on_retrieved=None, on_counter_retrieved=None) -> tuple[AtomicResult, list[dict]]:
         started = perf_counter_ns()
         reflection_started = None
 
@@ -346,6 +346,8 @@ class AtomicVerifier:
             first = resolve(initial, judgement_error)
             reflection_started = perf_counter_ns()
             counter, counter_faults = self._retrieve(claim, _targeted_query(claim), "refuting")
+            if on_counter_retrieved is not None:
+                on_counter_retrieved([item["evidence_id"] for item in counter])
             new_ids = [item["evidence_id"] for item in counter if item["evidence_id"] not in evidence]
             for item in counter:
                 evidence.setdefault(item["evidence_id"], item)

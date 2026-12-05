@@ -126,7 +126,7 @@ flowchart TD
 - [x] **HTML Demo**：接入第四步最终结果，展示正文、表格、状态、问题解释及 Top5 证据。
 - [ ] **核验质量**：根据 ground truth 不匹配项改进语义判断，增加独立测试样本。
 - [ ] **表格声明**：第二步补充 DOCX 表格中的声明抽取，并沿用明确的位置标识。
-- [ ] **Agent 架构升级**：按[架构升级计划](research/Agent架构升级计划.md)及[验收记录](research/Agent架构验收.md)完成生产隔离、精确检索、确定性复算和质量消融。按[香港财报规程](research/hk_annual_report_benchmark.md)完成盲测声明双审与仲裁。
+- [ ] **Agent 架构升级**：对照[架构升级计划](research/Agent架构升级计划.md)及[验收记录](research/Agent架构验收.md)，完成生产出站隔离、视觉与金融 Dense 检索验证、确定性复算和质量消融。按[香港财报规程](research/hk_annual_report_benchmark.md)完成双审与仲裁，冻结精确证据位置及必查反证后运行盲测。
 
 ## 后续扩展
 

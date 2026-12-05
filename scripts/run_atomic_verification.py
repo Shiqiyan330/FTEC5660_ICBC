@@ -76,7 +76,7 @@ def _case_evidence(sources, policy):
 
 def run(manifest, source_root, *, model_for=None, visual=None, dense=None, rerank=False, reflection=True,
         limit=None, retrieval_results=None, calibration_artifact=None, calibration_sha256=None,
-        approved_pdf_manifest_sha256=None):
+        approved_pdf_manifest_sha256=None, pdf_page_bm25=False):
     manifest_sha256 = manifest.fingerprint()
     pdf_refs = [ref for ref in manifest.value_refs.values() if isinstance(ref, PdfValueRef)]
     if pdf_refs and (not manifest.claims or not approved_pdf_manifest_sha256
@@ -88,12 +88,15 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
         if visual is not None:
             raise PolicyError("visual_evaluation_not_authorized")
     calibration_supported = model_for is None and visual is None
-    pipeline_fingerprint = runtime_fingerprint({
+    pipeline_settings = {
         "model": "disabled" if model_for is None else "remote",
         "visual": None if visual is None else getattr(visual, "cache_identity", "enabled"),
         "dense": None if dense is None else dense.identity,
         "rerank": rerank, "reflection": reflection,
-    })
+    }
+    if pdf_page_bm25:
+        pipeline_settings["pdf_page_bm25"] = True
+    pipeline_fingerprint = runtime_fingerprint(pipeline_settings)
     router = None
     if calibration_artifact is not None or calibration_sha256 is not None:
         if not calibration_supported:
@@ -162,7 +165,7 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
     pdf_sources = {name: content for name, content in sources.items() if Path(name).suffix.lower() == ".pdf"}
     searcher = LayoutEvidenceSearcher(embedder=dense, visual_encoder=visual,
                                       utility_reranker=UtilityReranker() if rerank else None,
-                                      scope_key=manifest.case_id)
+                                      scope_key=manifest.case_id, pdf_page_bm25=pdf_page_bm25)
     searcher.add(evidence, approved_pdfs=pdf_sources if visual else None)
     indexed = time.perf_counter()
     workbooks = [
@@ -181,12 +184,15 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
     for claim in claims:
         before = time.perf_counter()
         candidate_ids = []
+        counter_candidate_ids = []
         on_retrieved = candidate_ids.extend if retrieval_results is not None else None
-        result, located = verifier.verify(claim, on_retrieved=on_retrieved)
+        on_counter_retrieved = counter_candidate_ids.extend if retrieval_results is not None else None
+        result, located = verifier.verify(claim, on_retrieved=on_retrieved, on_counter_retrieved=on_counter_retrieved)
         if router is not None:
             result = router.apply(result)
         if retrieval_results is not None:
-            retrieval_results.append({"query_id": claim.atomic_claim_id, "candidates": candidate_ids})
+            retrieval_results.append({"query_id": claim.atomic_claim_id, "candidates": candidate_ids,
+                                      "counter_candidates": counter_candidate_ids})
         results.append(asdict(result))
         for item in located:
             evidence_id = item["evidence_id"]
@@ -219,12 +225,14 @@ def main():
     parser.add_argument("--source-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--retrieval-output", type=Path, nargs="?", const=ROOT / ".local/atomic-retrieval.json",
-                        help="write initial ranked evidence IDs to a separate local JSON artifact")
+                        help="write ranked supporting and counter-evidence IDs to a separate local JSON artifact")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--paid-budget-cny", type=Decimal)
     parser.add_argument("--max-paid-calls", type=int, default=12)
     parser.add_argument("--visual-model", type=Path)
     parser.add_argument("--dense-model", type=Path, help="directory containing verified local E5 ONNX assets")
+    parser.add_argument("--pdf-page-bm25", action="store_true",
+                        help="rank native PDF pages with BM25 before selecting located evidence")
     parser.add_argument("--visual-base-model", type=Path)
     parser.add_argument("--visual-tokens", type=int, default=384)
     parser.add_argument("--visual-revision")
@@ -280,7 +288,8 @@ def main():
                       rerank=args.rerank, reflection=not args.no_reflection, limit=args.limit,
                       retrieval_results=retrieval_results, calibration_artifact=args.calibration_artifact,
                       calibration_sha256=args.calibration_sha256,
-                      approved_pdf_manifest_sha256=args.approved_pdf_manifest_sha256)
+                      approved_pdf_manifest_sha256=args.approved_pdf_manifest_sha256,
+                      pdf_page_bm25=args.pdf_page_bm25)
     except PolicyError as exc:
         parser.exit(2, f"Case requires manual review ({exc.reason})\n")
     except FinancialToolError as exc:
@@ -293,7 +302,8 @@ def main():
     if args.retrieval_output is not None:
         diagnostics = {
             "schema_version": payload["schema_version"], "case_id": manifest.case_id,
-            "complete": payload["complete"], "results": retrieval_results,
+            "complete": payload["complete"], "pipeline_fingerprint": payload["pipeline_fingerprint"],
+            "results": retrieval_results,
         }
         args.retrieval_output.parent.mkdir(parents=True, exist_ok=True)
         args.retrieval_output.write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

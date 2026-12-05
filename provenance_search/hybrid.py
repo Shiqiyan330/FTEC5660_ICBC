@@ -130,6 +130,45 @@ def _ranking(scores, indices, groups, limit):
     return selected
 
 
+def _lexical_postings(corpus):
+    tokens = [_tokens(text) for text in corpus]
+    if not any(tokens):
+        return {}
+    bm25 = BM25Okapi(tokens)
+    normalizers = bm25.k1 * (1 - bm25.b + bm25.b * np.asarray(bm25.doc_len) / bm25.avgdl)
+    postings = defaultdict(list)
+    for index, frequencies in enumerate(bm25.doc_freqs):
+        for term, frequency in frequencies.items():
+            weight = bm25.idf[term] * frequency * (bm25.k1 + 1) / (frequency + normalizers[index])
+            postings[term].append((index, weight))
+    result = {}
+    for term, entries in postings.items():
+        indices, weights = zip(*entries)
+        result[term] = np.asarray(indices, dtype=np.intp), np.asarray(weights)
+    return result
+
+
+def _lexical_scores(queries, postings, size):
+    scores = np.zeros(size)
+    if not postings:
+        return scores
+    for query in queries:
+        raw = np.zeros(size)
+        overlap = np.zeros(size)
+        seen = set()
+        for word in _tokens(query):
+            if word not in postings:
+                continue
+            indices, weights = postings[word]
+            raw[indices] += weights
+            if word not in seen:
+                overlap[indices] += 1
+                seen.add(word)
+        # Some small or homogeneous corpora have zero/negative BM25 IDF.
+        scores = np.maximum(scores, np.where(overlap > 0, np.maximum(raw, 0) + overlap * 1e-4, 0))
+    return scores
+
+
 def _opinion_sections(evidence):
     """Keep unambiguous, locatable audit opinion heading-to-body pairs."""
     pages = defaultdict(list)
@@ -181,7 +220,8 @@ class LayoutEvidenceSearcher:
     """Fuse page ranks for PDFs and maintain a separate quota for spreadsheet rows."""
 
     def __init__(self, embedder=None, *, visual_encoder=None, utility_reranker=None,
-                 planner=None, rrf_k=60, visual_cache=None, scope_key=None, channel_timeout=20):
+                 planner=None, rrf_k=60, visual_cache=None, scope_key=None, channel_timeout=20,
+                 pdf_page_bm25=False):
         if rrf_k < 1 or channel_timeout <= 0:
             raise ValueError("rrf_k and channel_timeout must be positive")
         self.embedder = embedder
@@ -189,12 +229,15 @@ class LayoutEvidenceSearcher:
         self.planner = planner or QueryPlanner()
         self.rrf_k = rrf_k
         self.channel_timeout = channel_timeout
+        self.pdf_page_bm25 = pdf_page_bm25
         self.visual = (
             VisualPageIndex(visual_encoder, cache_dir=visual_cache, scope_key=scope_key)
             if visual_encoder is not None else None
         )
         self.evidence = []
         self._postings = {}
+        self._page_postings = {}
+        self._page_keys = []
         self._groups = []
         self._opinion_bodies = {}
         self._index_faults = {}
@@ -205,8 +248,6 @@ class LayoutEvidenceSearcher:
         if len({item.evidence_id for item in combined}) != len(combined):
             raise ValueError("Evidence IDs must be unique within a search index")
         texts = [_search_text(item) for item in combined]
-        tokens = [_tokens(text) for text in texts]
-        bm25 = BM25Okapi(tokens) if any(tokens) else None
         text_indices = [index for index, text in enumerate(texts) if text.strip()]
         if self.embedder is not None and text_indices:
             try:
@@ -233,17 +274,15 @@ class LayoutEvidenceSearcher:
             if item.source_type == "pdf" and item.location.get("page") else item.evidence_id
             for item in combined
         ]
-        postings = defaultdict(list)
-        if bm25 is not None:
-            normalizers = bm25.k1 * (1 - bm25.b + bm25.b * np.asarray(bm25.doc_len) / bm25.avgdl)
-            for index, frequencies in enumerate(bm25.doc_freqs):
-                for term, frequency in frequencies.items():
-                    weight = bm25.idf[term] * frequency * (bm25.k1 + 1) / (frequency + normalizers[index])
-                    postings[term].append((index, weight))
-        self._postings = {}
-        for term, entries in postings.items():
-            indices, weights = zip(*entries)
-            self._postings[term] = np.asarray(indices, dtype=np.intp), np.asarray(weights)
+        self._postings = _lexical_postings(texts)
+        if self.pdf_page_bm25:
+            pages = defaultdict(list)
+            for item, key in zip(combined, self._groups, strict=True):
+                if (isinstance(key, tuple) and item.content.strip()
+                        and item.location.get("layout_type") in {"text_block", "footnote"}):
+                    pages[key].append(item.content)
+            self._page_keys = list(pages)
+            self._page_postings = _lexical_postings(_expanded("\n".join(parts)) for parts in pages.values())
         self.evidence = combined
         self._opinion_bodies = _opinion_sections(combined)
 
@@ -288,8 +327,19 @@ class LayoutEvidenceSearcher:
         other = [index for index, key in enumerate(self._groups) if not isinstance(key, tuple)]
         limit = max(top_k * 2, 20)
         visual_order = sorted(visual, key=lambda key: (-visual[key], key))
+        if self.pdf_page_bm25 and self._page_postings:
+            parent_scores = _lexical_scores(planned, self._page_postings, len(self._page_keys))
+            sparse_page_ranks = _ranking(parent_scores, range(len(parent_scores)), self._page_keys, limit)
+            parent_count = len(sparse_page_ranks)
+            if parent_count < limit:
+                # Keep table rows and inherited headings searchable when the native page text misses.
+                fallback_indices = (index for index in pdf if self._groups[index] not in sparse_page_ranks)
+                fallback_ranks = _ranking(lexical, fallback_indices, self._groups, limit - parent_count)
+                sparse_page_ranks.update({key: rank + parent_count for key, rank in fallback_ranks.items()})
+        else:
+            sparse_page_ranks = _ranking(lexical, pdf, self._groups, limit)
         page_ranks = {
-            "bm25": _ranking(lexical, pdf, self._groups, limit),
+            "bm25": sparse_page_ranks,
             "dense": _ranking(dense, pdf, self._groups, limit),
             "visual": {key: rank for rank, key in enumerate(visual_order[:limit], 1) if visual[key] > 0},
         }
@@ -299,7 +349,16 @@ class LayoutEvidenceSearcher:
         }
         rows = self._results(other, row_ranks, lexical, dense, faults)
         pages = self._results(pdf, page_ranks, lexical, dense, faults)
-        if not pages or not rows:
+        if self.pdf_page_bm25 and pages and top_k > 1:
+            row_quota = min(len(rows), max(1, top_k // 4))
+            first = [item for item in pages if item["location"]["retrieval"].get("block_rank", 1) == 1]
+            siblings = [item for item in pages if item["location"]["retrieval"].get("block_rank", 1) > 1]
+            selected = first[:top_k - row_quota] + rows[:row_quota]
+            if len(selected) < top_k:
+                unused = sorted(siblings + rows[row_quota:], key=lambda item: -item["score"])
+                selected.extend(unused[:top_k - len(selected)])
+            selected.sort(key=lambda item: -item["score"])
+        elif not pages or not rows:
             selected = (pages or rows)[:top_k]
         elif top_k == 1:
             selected = sorted(pages[:1] + rows[:1], key=lambda item: -item["score"])[:1]
@@ -359,24 +418,7 @@ class LayoutEvidenceSearcher:
         return self._index_faults.copy()
 
     def _lexical(self, queries):
-        scores = np.zeros(len(self.evidence))
-        if not self._postings:
-            return scores
-        for query in queries:
-            raw = np.zeros(len(self.evidence))
-            overlap = np.zeros(len(self.evidence))
-            seen = set()
-            for word in _tokens(query):
-                if word not in self._postings:
-                    continue
-                indices, weights = self._postings[word]
-                raw[indices] += weights
-                if word not in seen:
-                    overlap[indices] += 1
-                    seen.add(word)
-            # Some small or homogeneous corpora have zero/negative BM25 IDF.
-            scores = np.maximum(scores, np.where(overlap > 0, np.maximum(raw, 0) + overlap * 1e-4, 0))
-        return scores
+        return _lexical_scores(queries, self._postings, len(self.evidence))
 
     def _dense(self, queries):
         scores = np.zeros(len(self.evidence))
