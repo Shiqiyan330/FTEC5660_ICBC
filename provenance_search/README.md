@@ -109,7 +109,13 @@ conda run --no-capture-output -n FTEC5660_ICBC python scripts/run_verification_p
 
 `LayoutEvidenceSearcher` 按 PDF 页融合 BM25、可选文本向量及可选视觉排名，RRF 起始值为 60。候选页按文本匹配定位到证据块，同页后续候选块逐渐降权，让更多候选页进入前列。Excel 保留单独配额。只有视觉匹配的页保留页锚点和人工查看标记。`UtilityReranker` 可使用规则或经过授权的模型，分别记录效用和支持、反驳方向。候选的 `location.retrieval` 保存通道排名、降级原因和效用分，显示层按证据 ID 归并时只使用稳定的定位字段。
 
-视觉分支使用 `ColQwenEncoder`。部署前准备本地模型目录和锁定版本。完整的 Sentence Transformers 模型目录直接传给 `model_path`，独立 PEFT adapter 需要额外提供对应的 `base_model_path`。ViDoRe 3B 和 T-Systems 多语 3B 使用 ColPali Engine 时，按原模型卡指定 `query_prefix="Query: "`。视觉 token 可设为 196、384 或 768 做对照，页图按批次编码。持久缓存必须提供案件范围，并按授权范围、原件指纹、模型配置和渲染版本定位。默认部署可仅启用 BM25，后续在具备权重、设备和授权的环境中逐路启用。
+### 本地多语文本向量
+
+安装 `[dense]` 可选依赖后，可用 `--dense-model .local/models/multilingual-e5-small` 启用 v2 文本向量。模型目录需要 `model_quantized.onnx` 和 `tokenizer.json`。本地 ONNX CPU 会话只读取显式提供的模型目录。默认每批 24 段，每段最多 384 Token。运行 JSON 记录模型文件的 SHA-256 和编码依赖版本。
+
+首轮对照采用 [Multilingual E5 技术报告](https://arxiv.org/abs/2402.05672)及[参考模型的编码协议](https://huggingface.co/intfloat/multilingual-e5-small)。分别给查询、文档添加 `query:` 和 `passage:`，按注意力掩码平均池化，再归一化。CPU INT8 基线采用 [Xenova ONNX 转换版](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78)。这一步用于在同一模型下比较旧索引和布局索引。金融微调需使用另经批准的训练样本，并以未见发行人验证。
+
+视觉分支使用 `ColQwenEncoder`。部署前准备本地模型目录和锁定版本。完整的 Sentence Transformers 模型目录直接传给 `model_path`，独立 PEFT adapter 需要额外提供对应的 `base_model_path`。ViDoRe 3B 和 T-Systems 多语 3B 使用 ColPali Engine 时，按原模型卡指定 `query_prefix="Query: "`。Qwen 处理器以像素预算控制图像块数量，可设为 196、384 或 768 做对照。ColModernVBERT 的 Idefics3 处理器使用原生切片，运行 JSON 分别记录请求值、实际限制方式和页面向量形状。持久缓存必须提供案件范围，并按授权范围、原件指纹、模型配置和渲染版本定位。默认部署可仅启用 BM25，后续在具备权重、设备和授权的环境中逐路启用。
 
 ## 离线检索消融
 

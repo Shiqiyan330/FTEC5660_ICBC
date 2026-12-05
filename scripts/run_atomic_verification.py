@@ -23,6 +23,7 @@ from claim_verification.atomic_pipeline import AtomicVerifier, NumericBinding, T
 from claim_verification.calibration import CalibrationError, CalibrationRouter, runtime_fingerprint
 from claim_verification.financial_tools import FinancialToolError, FinancialTools, ValueRef, WorkbookSource
 from provenance_search import ColQwenEncoder, LayoutEvidenceSearcher, UtilityReranker, load_layout_file
+from provenance_search.dense import LocalE5Embedder
 
 
 class CaseManifest(BaseModel):
@@ -72,7 +73,7 @@ def _case_evidence(sources, policy):
                           location=_review_location(entry.location, policy))
 
 
-def run(manifest, source_root, *, model_for=None, visual=None, rerank=False, reflection=True,
+def run(manifest, source_root, *, model_for=None, visual=None, dense=None, rerank=False, reflection=True,
         limit=None, retrieval_results=None, calibration_artifact=None, calibration_sha256=None):
     if manifest.data_classification != "public_or_synthetic":
         if model_for is not None:
@@ -83,6 +84,7 @@ def run(manifest, source_root, *, model_for=None, visual=None, rerank=False, ref
     pipeline_fingerprint = runtime_fingerprint({
         "model": "disabled" if model_for is None else "remote",
         "visual": None if visual is None else getattr(visual, "cache_identity", "enabled"),
+        "dense": None if dense is None else dense.identity,
         "rerank": rerank, "reflection": reflection,
     })
     router = None
@@ -146,7 +148,8 @@ def run(manifest, source_root, *, model_for=None, visual=None, rerank=False, ref
 
     evidence = list(_case_evidence(sources, policy))
     visual_sources = {name: content for name, content in sources.items() if Path(name).suffix.lower() == ".pdf"}
-    searcher = LayoutEvidenceSearcher(visual_encoder=visual, utility_reranker=UtilityReranker() if rerank else None,
+    searcher = LayoutEvidenceSearcher(embedder=dense, visual_encoder=visual,
+                                      utility_reranker=UtilityReranker() if rerank else None,
                                       scope_key=manifest.case_id)
     searcher.add(evidence, approved_pdfs=visual_sources if visual else None)
     indexed = time.perf_counter()
@@ -186,6 +189,9 @@ def run(manifest, source_root, *, model_for=None, visual=None, rerank=False, ref
         "manifest_sha256": manifest.fingerprint(),
         "results": results, "evidence": by_id, "extraction_errors": extraction_errors,
         "metrics": {"evidence_index_units": len(evidence), "prepare_ms": round((indexed - started) * 1000, 3),
+                    "dense": dense.identity if dense is not None else None,
+                    "visual": searcher.visual.metadata() if searcher.visual is not None else None,
+                    "index_channel_failures": searcher.index_failures,
                     "claim_ms": times, "usage": model.usage() if model else {"calls": 0}},
     }
 
@@ -201,6 +207,7 @@ def main():
     parser.add_argument("--paid-budget-cny", type=Decimal)
     parser.add_argument("--max-paid-calls", type=int, default=12)
     parser.add_argument("--visual-model", type=Path)
+    parser.add_argument("--dense-model", type=Path, help="directory containing verified local E5 ONNX assets")
     parser.add_argument("--visual-base-model", type=Path)
     parser.add_argument("--visual-tokens", type=int, default=384)
     parser.add_argument("--visual-revision")
@@ -248,9 +255,10 @@ def main():
         args.visual_model, max_visual_tokens=args.visual_tokens, revision=args.visual_revision,
         base_model_path=args.visual_base_model, query_prefix=args.visual_query_prefix,
     )
+    dense = None if args.dense_model is None else LocalE5Embedder(args.dense_model)
     retrieval_results = [] if args.retrieval_output is not None else None
     try:
-        payload = run(manifest, args.source_root, model_for=model_for, visual=visual,
+        payload = run(manifest, args.source_root, model_for=model_for, visual=visual, dense=dense,
                       rerank=args.rerank, reflection=not args.no_reflection, limit=args.limit,
                       retrieval_results=retrieval_results, calibration_artifact=args.calibration_artifact,
                       calibration_sha256=args.calibration_sha256)

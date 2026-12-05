@@ -1,4 +1,5 @@
 import json
+from collections import Counter
 from pathlib import Path
 from threading import Lock
 from uuid import uuid4
@@ -31,7 +32,7 @@ def maxsim(query, page) -> float:
 
 
 class ColQwenEncoder:
-    """Opt-in local ColQwen/ColNomic encoder. Load pre-staged weights on the first use."""
+    """Load pre-staged weights for local multi-vector retrieval on first use."""
 
     def __init__(self, model_path, *, device="cuda", max_visual_tokens=384, revision=None,
                  base_model_path=None, query_prefix=None):
@@ -53,6 +54,21 @@ class ColQwenEncoder:
         weights = _weight_files(path)
         if not weights or (self.base_path is not None and not _weight_files(self.base_path)):
             raise ValueError("The local checkpoint does not contain model weights")
+        preprocessor = path / "preprocessor_config.json"
+        image_processor = None
+        if self.base_path is None and preprocessor.is_file():
+            image_processor = json.loads(preprocessor.read_text(encoding="utf-8")).get("image_processor_type")
+        if self.base_path is not None:
+            processor_limit = "max_num_visual_tokens"
+        elif image_processor in {"Idefics3ImageProcessor", "Idefics3ImageProcessorFast"}:
+            processor_limit = "native_image_grid"
+        else:
+            processor_limit = "max_pixels"
+        self.token_configuration = {
+            "requested_visual_tokens": max_visual_tokens,
+            "image_processor": image_processor,
+            "processor_limit": processor_limit,
+        }
         self._model = None
         self._processor = None
         self._lock = Lock()
@@ -74,9 +90,12 @@ class ColQwenEncoder:
             if self.base_path is None:
                 from sentence_transformers import MultiVectorEncoder
 
+                processor_kwargs = {}
+                if self.token_configuration["processor_limit"] == "max_pixels":
+                    processor_kwargs["max_pixels"] = self.max_visual_tokens * 28 * 28
                 self._model = MultiVectorEncoder(
                     str(self.path), device=self.device, local_files_only=True, trust_remote_code=False,
-                    revision=self.revision, processor_kwargs={"max_pixels": self.max_visual_tokens * 28 * 28},
+                    revision=self.revision, processor_kwargs=processor_kwargs,
                     model_kwargs={"dtype": "bfloat16" if str(self.device).startswith("cuda") else "float32"},
                 )
             else:
@@ -127,6 +146,16 @@ class VisualPageIndex:
         self.cache_dir = Path(cache_dir) if cache_dir is not None else None
         self.scope_key = scope_key
         self.pages = {}
+
+    def metadata(self):
+        shapes = Counter(page.shape for page in self.pages.values())
+        return {
+            "token_configuration": getattr(self.encoder, "token_configuration", None),
+            "indexed_pages": len(self.pages),
+            "page_embedding_shapes": [
+                {"shape": list(shape), "pages": count} for shape, count in sorted(shapes.items())
+            ],
+        }
 
     def add(self, paths, *, approved_pdfs=None, batch_size=4, dpi=120):
         import hashlib

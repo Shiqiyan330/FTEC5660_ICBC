@@ -1,5 +1,6 @@
 import logging
 import re
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, wait
 
 import numpy as np
@@ -71,11 +72,10 @@ class LayoutEvidenceSearcher:
             if visual_encoder is not None else None
         )
         self.evidence = []
-        self._tokens = []
+        self._postings = {}
         self._groups = []
         self._index_faults = {}
         self._vectors = None
-        self._bm25 = None
 
     def add(self, evidence, *, pdf_paths=(), approved_pdfs=None):
         combined = [*self.evidence, *evidence]
@@ -83,7 +83,7 @@ class LayoutEvidenceSearcher:
             raise ValueError("Evidence IDs must be unique within a search index")
         texts = [_search_text(item) for item in combined]
         tokens = [_tokens(text) for text in texts]
-        self._bm25 = BM25Okapi(tokens) if any(tokens) else None
+        bm25 = BM25Okapi(tokens) if any(tokens) else None
         text_indices = [index for index, text in enumerate(texts) if text.strip()]
         if self.embedder is not None and text_indices:
             try:
@@ -110,7 +110,17 @@ class LayoutEvidenceSearcher:
             if item.source_type == "pdf" and item.location.get("page") else item.evidence_id
             for item in combined
         ]
-        self._tokens = [set(words) for words in tokens]
+        postings = defaultdict(list)
+        if bm25 is not None:
+            normalizers = bm25.k1 * (1 - bm25.b + bm25.b * np.asarray(bm25.doc_len) / bm25.avgdl)
+            for index, frequencies in enumerate(bm25.doc_freqs):
+                for term, frequency in frequencies.items():
+                    weight = bm25.idf[term] * frequency * (bm25.k1 + 1) / (frequency + normalizers[index])
+                    postings[term].append((index, weight))
+        self._postings = {}
+        for term, entries in postings.items():
+            indices, weights = zip(*entries)
+            self._postings[term] = np.asarray(indices, dtype=np.intp), np.asarray(weights)
         self.evidence = combined
 
     def search(self, query, top_k=20, *, query_type="supporting"):
@@ -181,15 +191,27 @@ class LayoutEvidenceSearcher:
             "supporting": [{**item, "rank": rank} for rank, item in enumerate(selected, 1)],
         }
 
+    @property
+    def index_failures(self):
+        """Return bounded diagnostics for explicitly requested indexing channels."""
+        return self._index_faults.copy()
+
     def _lexical(self, queries):
         scores = np.zeros(len(self.evidence))
-        if self._bm25 is None:
+        if not self._postings:
             return scores
         for query in queries:
-            words = _tokens(query)
-            raw = self._bm25.get_scores(words)
-            present = set(words)
-            overlap = np.array([len(present & tokens) for tokens in self._tokens], dtype=float)
+            raw = np.zeros(len(self.evidence))
+            overlap = np.zeros(len(self.evidence))
+            seen = set()
+            for word in _tokens(query):
+                if word not in self._postings:
+                    continue
+                indices, weights = self._postings[word]
+                raw[indices] += weights
+                if word not in seen:
+                    overlap[indices] += 1
+                    seen.add(word)
             # Some small or homogeneous corpora have zero/negative BM25 IDF.
             scores = np.maximum(scores, np.where(overlap > 0, np.maximum(raw, 0) + overlap * 1e-4, 0))
         return scores
@@ -205,42 +227,45 @@ class LayoutEvidenceSearcher:
         return scores
 
     def _results(self, indices, ranks, lexical, dense, faults):
-        grouped = {}
+        sources_by_key = defaultdict(dict)
+        for channel, channel_ranks in ranks.items():
+            for key, rank in channel_ranks.items():
+                sources_by_key[key][channel] = rank
+        grouped = defaultdict(list)
         for index in indices:
             key = self._groups[index]
-            sources = {channel: rank[key] for channel, rank in ranks.items() if key in rank}
-            if not sources:
-                continue
-            fusion = sum(1 / (self.rrf_k + rank) for rank in sources.values())
-            item = self.evidence[index].to_dict()
-            item["score"] = round(fusion, 8)
-            item["dense_score"] = round(float(dense[index]), 8)
-            item["sparse_score"] = round(float(lexical[index]), 8)
-            item["location"]["retrieval"] = {"channel_ranks": sources, "fallbacks": faults}
-            grouped.setdefault(key, []).append(item)
+            if key in sources_by_key:
+                grouped[key].append((index, round(float(lexical[index]), 8), round(float(dense[index]), 8)))
+
         selected = []
         for key, group in grouped.items():
+            sources = sources_by_key[key]
+            fusion = round(sum(1 / (self.rrf_k + rank) for rank in sources.values()), 8)
+            is_page = isinstance(key, tuple)
             # A page receives one vote per channel. Within it, localize to matching original blocks.
-            if isinstance(key, tuple):
-                localized = [item for item in group if item["sparse_score"] > 0 or item["dense_score"] > 0]
+            if is_page:
+                localized = [entry for entry in group if entry[1] > 0 or entry[2] > 0]
                 if not localized:
-                    page_anchor = next((item for item in group if item["location"].get("requires_visual_review")), None)
-                    if page_anchor is not None:
-                        selected.append(page_anchor)
-                    continue
-                group = localized
-            group.sort(key=lambda item: (
-                item["sparse_score"] <= 0, -(item["dense_score"] + item["sparse_score"]),
-                item["location"].get("layout_type") != "table_row", item["evidence_id"],
-            ))
-            if isinstance(key, tuple):
-                for local_rank, item in enumerate(group[:4], 1):
-                    item["location"]["retrieval"]["page_score"] = item["score"]
-                    item["location"]["retrieval"]["block_rank"] = local_rank
-                    item["score"] = round(item["score"] / local_rank ** 0.5, 8)
-                    selected.append(item)
-            else:
-                selected.extend(group)
+                    anchors = (entry for entry in group
+                               if self.evidence[entry[0]].location.get("requires_visual_review"))
+                    group = list(anchors)[:1]
+                else:
+                    localized.sort(key=lambda entry: (
+                        entry[1] <= 0, -(entry[1] + entry[2]),
+                        self.evidence[entry[0]].location.get("layout_type") != "table_row",
+                        self.evidence[entry[0]].evidence_id,
+                    ))
+                    group = localized[:4]
+            for local_rank, (index, sparse, dense_score) in enumerate(group, 1):
+                item = self.evidence[index].to_dict()
+                retrieval = {"channel_ranks": sources.copy(), "fallbacks": faults}
+                score = fusion
+                if is_page and localized:
+                    retrieval.update(page_score=fusion, block_rank=local_rank)
+                    score = round(fusion / local_rank ** 0.5, 8)
+                item.update(score=score, sparse_score=sparse, dense_score=dense_score)
+                item["location"]["retrieval"] = retrieval
+                selected.append(item)
         return sorted(selected, key=lambda item: (-item["score"], -item["sparse_score"], -item["dense_score"]))
 
     def rerank(self, claim, question, candidates):
