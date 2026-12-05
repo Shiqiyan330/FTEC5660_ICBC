@@ -38,6 +38,7 @@ class BudgetedModel:
         self.max_calls = max_calls
         self.max_output_tokens = max_output_tokens
         self.calls = 0
+        self.budget_denials = 0
         self.prompt_tokens = self.completion_tokens = 0
         self.reserved_cny = Decimal(0)
         self.reported_models = Counter()
@@ -62,6 +63,7 @@ class BudgetedModel:
         input_bytes = sum(len(message["content"].encode("utf-8")) for message in messages)
         reservation = (input_bytes + 256) * INPUT_RATE + self.max_output_tokens * OUTPUT_RATE
         if self.calls >= self.max_calls or self.reserved_cny + reservation > self.budget_cny:
+            self.budget_denials += 1
             raise BudgetError("paid_evaluation_limit_reached")
         self.calls += 1
         self.reserved_cny += reservation
@@ -98,5 +100,6 @@ class BudgetedModel:
             "completion_tokens": self.completion_tokens,
             "list_price_cny": str(self.prompt_tokens * INPUT_RATE + self.completion_tokens * OUTPUT_RATE),
             "reserved_cny": str(self.reserved_cny), "budget_cny": str(self.budget_cny),
+            "budget_denials": self.budget_denials,
             "reported_models": dict(self.reported_models), "finish_reasons": dict(self.finish_reasons),
         }

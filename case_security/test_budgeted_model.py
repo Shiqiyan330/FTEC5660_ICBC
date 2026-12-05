@@ -1,13 +1,21 @@
 import json
+import sys
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from decimal import Decimal
+from io import StringIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 import httpx
+from docx import Document
 
 from case_security import CaseLimits, CasePolicy, PolicyError
 from case_security.budgeted_model import ENDPOINT, BudgetError, BudgetedModel, ModelRequestError
+from claim_verification.atomic import AtomicClaim, report_segments
+from scripts import run_atomic_verification as runner
 
 
 class BudgetedModelTests(unittest.TestCase):
@@ -70,6 +78,7 @@ class BudgetedModelTests(unittest.TestCase):
             model.invoke_data("Trusted instructions", {"data": "sample"})
         self.assertEqual(len(self.calls), 1)
         self.assertGreater(Decimal(model.usage()["reserved_cny"]), 0)
+        self.assertEqual(model.usage()["budget_denials"], 1)
 
     def test_provider_metadata_is_counted_and_truncated_output_is_rejected(self):
         model = self.setup_model(finish="length")
@@ -79,6 +88,52 @@ class BudgetedModelTests(unittest.TestCase):
         self.assertEqual(usage["reported_models"], {"fixture-model-v1": 1})
         self.assertEqual(usage["finish_reasons"], {"length": 1})
         self.assertEqual(usage["completion_tokens"], 5)
+
+    def test_denied_claim_budget_marks_cli_artifacts_incomplete(self):
+        with TemporaryDirectory(dir=Path.cwd()) as directory:
+            root = Path(directory)
+            report_path, source_path = root / "report.docx", root / "register.docx"
+            text = "Example Limited operates a warehouse."
+            report = Document()
+            report.add_paragraph(text)
+            report.save(report_path)
+            source = Document()
+            source.add_paragraph(f"Company register. {text}")
+            source.save(source_path)
+            segment, = report_segments(report_path.read_bytes(), report_path.name)
+            claim = AtomicClaim(
+                atomic_claim_id="warehouse", parent_claim_id="operations", anchor=segment.anchor, quote=text,
+                question="Does Example Limited operate a warehouse?", claim_type="borrower_fact", high_materiality=False,
+            )
+            manifest = runner.CaseManifest(
+                case_id="synthetic", report=report_path.name, sources=[source_path.name],
+                data_classification="public_or_synthetic", claims=[claim],
+            )
+            case_path, prediction_path, retrieval_path = (root / f"{name}.json" for name in ("case", "run", "ranks"))
+            case_path.write_text(manifest.model_dump_json(), encoding="utf-8")
+            create = Mock(side_effect=AssertionError("Budget denial should prevent sending"))
+            client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+            argv = [
+                "run_atomic_verification.py", str(case_path), "--source-root", str(root),
+                "--output", str(prediction_path), "--retrieval-output", str(retrieval_path),
+                "--paid-budget-cny", "0.0001",
+            ]
+            error = StringIO()
+            with (patch.object(sys, "argv", argv), patch.dict("os.environ", {"DEEPSEEK_API_KEY": "fixture"}),
+                  patch.object(runner, "load_dotenv"),
+                  patch("case_security.budgeted_model.OpenAI", return_value=client), redirect_stdout(StringIO()),
+                  redirect_stderr(error), self.assertRaises(SystemExit) as failed):
+                runner.main()
+            self.assertEqual(failed.exception.code, 3, error.getvalue())
+            create.assert_not_called()
+            prediction = json.loads(prediction_path.read_bytes())
+            retrieval = json.loads(retrieval_path.read_bytes())
+            self.assertFalse(prediction["complete"])
+            self.assertFalse(retrieval["complete"])
+            self.assertEqual(prediction["metrics"]["usage"]["budget_denials"], 1)
+            self.assertEqual(prediction["metrics"]["usage"]["calls"], 0)
+            self.assertEqual(prediction["results"][0]["reason_code"], "model_budget_exhausted")
+            self.assertEqual(retrieval["results"][0]["query_id"], "warehouse")
 
 
 if __name__ == "__main__":

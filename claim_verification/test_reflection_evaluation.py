@@ -194,6 +194,12 @@ class ReflectionEvaluationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "coverage_missing"):
             evaluate([run], gold, fingerprint)
 
+    def test_rejects_legacy_complete_case_with_budget_denied_claim(self):
+        run, gold, fingerprint = self._fixture()
+        run["results"][1]["reason_code"] = "model_budget_exhausted"
+        with self.assertRaisesRegex(ValueError, "denied model reservations"):
+            evaluate([run], gold, fingerprint)
+
     def test_materiality_denominator_includes_policy_exemptions(self):
         run, gold, fingerprint = self._fixture()
         result = run["results"][0]

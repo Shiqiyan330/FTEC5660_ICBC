@@ -75,6 +75,8 @@ def candidate_ranks(payload, aliases=None, *, exact=False, field="candidates", o
     """Read historical candidate dictionaries or a separate ID-only v2 run artifact."""
     if not isinstance(payload, Mapping):
         raise ValueError("A retrieval run must be a JSON object")
+    if payload.get("schema_version") == "2.0" and payload.get("complete") is not True:
+        raise ValueError("A complete v2 retrieval run is required")
     rows = payload.get("results")
     if not isinstance(rows, list):
         raise ValueError("A retrieval run requires a results list")

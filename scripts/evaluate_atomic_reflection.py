@@ -66,6 +66,8 @@ def _predictions(runs):
         for result in run["results"]:
             if result["anchor"]["document_sha256"] != report_digest:
                 raise ValueError("Prediction anchor differs from the report fingerprint")
+            if result["reason_code"] == "model_budget_exhausted":
+                raise ValueError("Reflection evaluation requires a run without denied model reservations")
             if result["reason_code"] in {"calibration_veto", "mandatory_reflection_disabled"}:
                 raise ValueError("Reflection-only evaluation requires enabled reflection and no calibration")
             pair = result["reflection"]

@@ -1,5 +1,7 @@
 """Synthetic regressions for location-level and historical retrieval metrics."""
 
+import pytest
+
 from scripts.evaluate_retrieval_ablation import evaluate_ablation
 
 
@@ -12,6 +14,18 @@ def _query(query_id, relevance, **labels):
 
 def _run(**candidates):
     return {"results": [{"query_id": key, "candidates": values} for key, values in candidates.items()]}
+
+
+def test_v2_retrieval_requires_complete_run():
+    gold = {"queries": [_query("q1", {"row": 3})]}
+    run = _run(q1=["row"])
+    assert evaluate_ablation(gold, {"legacy": run})["runs"]["legacy"]["recall_at_20"] == 1
+    run["schema_version"] = "2.0"
+    for fields in ({}, {"complete": False}):
+        with pytest.raises(ValueError, match="A complete v2 retrieval run is required"):
+            evaluate_ablation(gold, {"modern": {**run, **fields}})
+    run["complete"] = True
+    assert evaluate_ablation(gold, {"modern": run})["runs"]["modern"]["recall_at_20"] == 1
 
 
 def test_page_projection_cannot_supply_exact_location_credit():

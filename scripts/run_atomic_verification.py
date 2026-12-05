@@ -214,9 +214,10 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
             if by_id.setdefault(evidence_id, record) != record:
                 raise ValueError("Conflicting canonical evidence")
         times.append(round((time.perf_counter() - before) * 1000, 3))
+    usage = model.usage() if model else {"calls": 0}
     return {
         "schema_version": "2.0", "case_id": manifest.case_id, "report": manifest.report,
-        "complete": not extraction_errors and (limit is None or limit >= input_count),
+        "complete": not extraction_errors and (limit is None or limit >= input_count) and not usage.get("budget_denials"),
         "terminology_version": TERM_VERSION, "document_sha256": document_sha256,
         "pipeline_fingerprint": pipeline_fingerprint,
         "calibration": {"supported": calibration_supported,
@@ -227,7 +228,7 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
                     "dense": dense.identity if dense is not None else None,
                     "visual": searcher.visual.metadata() if searcher.visual is not None else None,
                     "index_channel_failures": searcher.index_failures,
-                    "claim_ms": times, "usage": model.usage() if model else {"calls": 0}},
+                    "claim_ms": times, "usage": usage},
     }
 
 
@@ -343,6 +344,8 @@ def main():
     print(f"Prediction SHA-256: {sha256(output).hexdigest()}")
     if payload["extraction_errors"]:
         parser.exit(2, f"Claim extraction requires manual review ({len(payload['extraction_errors'])} failed segments)\n")
+    if budget_denials := payload["metrics"]["usage"].get("budget_denials"):
+        parser.exit(3, f"Paid evaluation incomplete ({budget_denials} requests blocked by budget or call limit)\n")
 
 
 if __name__ == "__main__":
