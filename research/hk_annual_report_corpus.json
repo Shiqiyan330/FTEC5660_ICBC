@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0",
+  "corpus_id": "hk-annual-reports-fy2023-fy2024-v1",
+  "source_verified_on": "2026-12-06",
+  "data_classification": "public_or_synthetic",
+  "reports": [
+    {
+      "report_id": "clp-fy2023",
+      "issuer_id": "hkex:00002",
+      "issuer_name": "CLP Holdings Limited",
+      "stock_codes": [
+        "00002"
+      ],
+      "split": "development",
+      "fiscal_year_end": "2023-12-31",
+      "language": "en",
+      "file_name": "clp-fy2023.pdf",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0308/2024030800343.pdf",
+      "sha256": "dfd194bf38a8a5179e2e141f1c3d15284d8a8c0eff02b9267692f5f68852dbf4",
+      "size_bytes": 21796809,
+      "pdf_pages": 285,
+      "financial_position_pdf_page": 197
+    },
+    {
+      "report_id": "clp-fy2024",
+      "issuer_id": "hkex:00002",
+      "issuer_name": "CLP Holdings Limited",
+      "stock_codes": [
+        "00002"
+      ],
+      "split": "development",
+      "fiscal_year_end": "2024-12-31",
+      "language": "en",
+      "file_name": "clp-fy2024.pdf",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0307/2025030700409.pdf",
+      "sha256": "3ac66290aba91a85e5949fe7ca0e01fe3e91c6578b2d532a017835024798dbf5",
+      "size_bytes": 22566850,
+      "pdf_pages": 287,
+      "financial_position_pdf_page": 199
+    },
+    {
+      "report_id": "swire-fy2023",
+      "issuer_id": "hkex:00019",
+      "issuer_name": "Swire Pacific Limited",
+      "stock_codes": [
+        "00019",
+        "00087"
+      ],
+      "split": "development",
+      "fiscal_year_end": "2023-12-31",
+      "language": "en",
+      "file_name": "swire-fy2023.pdf",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0408/2024040801024.pdf",
+      "sha256": "9fa12b7219b4c6ca6d253d0c2cd2ad4e67f7f2c96458d2c412232a58eb0b682b",
+      "size_bytes": 14162760,
+      "pdf_pages": 248,
+      "financial_position_pdf_page": 133
+    },
+    {
+      "report_id": "swire-fy2024",
+      "issuer_id": "hkex:00019",
+      "issuer_name": "Swire Pacific Limited",
+      "stock_codes": [
+        "00019",
+        "00087"
+      ],
+      "split": "development",
+      "fiscal_year_end": "2024-12-31",
+      "language": "en",
+      "file_name": "swire-fy2024.pdf",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040700749.pdf",
+      "sha256": "077571ee82c8064ccb7e87715b9a36798ad6db17233438377feba944a8e6c860",
+      "size_bytes": 17154291,
+      "pdf_pages": 260,
+      "financial_position_pdf_page": 148
+    },
+    {
+      "report_id": "hkex-fy2023",
+      "issuer_id": "hkex:00388",
+      "issuer_name": "Hong Kong Exchanges and Clearing Limited",
+      "stock_codes": [
+        "00388",
+        "80388"
+      ],
+      "split": "calibration",
+      "fiscal_year_end": "2023-12-31",
+      "language": "en",
+      "file_name": "hkex-fy2023.pdf",
+      "source_url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2024/240318ar_e.pdf",
+      "sha256": "cd04b3180d09feac13226cb9cbe5d9f0220d2bea76e104207e69a2bed724cd30",
+      "size_bytes": 14568930,
+      "pdf_pages": 232,
+      "financial_position_pdf_page": 139
+    },
+    {
+      "report_id": "hkex-fy2024",
+      "issuer_id": "hkex:00388",
+      "issuer_name": "Hong Kong Exchanges and Clearing Limited",
+      "stock_codes": [
+        "00388",
+        "80388"
+      ],
+      "split": "calibration",
+      "fiscal_year_end": "2024-12-31",
+      "language": "en",
+      "file_name": "hkex-fy2024.pdf",
+      "source_url": "https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2025/250317ar_e.pdf",
+      "sha256": "de85cbd934a5365aaa1059901afcb1e357525cbf1e5fc4c91a9be89067eac41f",
+      "size_bytes": 16657569,
+      "pdf_pages": 240,
+      "financial_position_pdf_page": 144
+    },
+    {
+      "report_id": "wharf-fy2024",
+      "issuer_id": "hkex:00004",
+      "issuer_name": "The Wharf (Holdings) Limited",
+      "stock_codes": [
+        "00004"
+      ],
+      "split": "calibration",
+      "fiscal_year_end": "2024-12-31",
+      "language": "en",
+      "file_name": "wharf-fy2024.pdf",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0410/2025041000465.pdf",
+      "sha256": "a0420e2cc188c2506f92a5fe39757e4bea57d043f416c241e0ef08575dfc4d64",
+      "size_bytes": 19256284,
+      "pdf_pages": 191,
+      "financial_position_pdf_page": 89
+    },
+    {
+      "report_id": "towngas-fy2024",
+      "issuer_id": "hkex:00003",
+      "issuer_name": "The Hong Kong and China Gas Company Limited",
+      "stock_codes": [
+        "00003"
+      ],
+      "split": "calibration",
+      "fiscal_year_end": "2024-12-31",
+      "language": "en",
+      "file_name": "towngas-fy2024.pdf",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042300667.pdf",
+      "sha256": "068d416d698df2474d7dbf70ddff290c1b43eb1fe727fc8d747865dbe8eef610",
+      "size_bytes": 14352911,
+      "pdf_pages": 252,
+      "financial_position_pdf_page": 115
+    },
+    {
+      "report_id": "hkt-fy2024",
+      "issuer_id": "hkex:06823",
+      "issuer_name": "HKT Trust and HKT Limited",
+      "stock_codes": [
+        "06823"
+      ],
+      "split": "calibration",
+      "fiscal_year_end": "2024-12-31",
+      "language": "en",
+      "file_name": "hkt-fy2024.pdf",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0402/2025040200953.pdf",
+      "sha256": "399d8d8a857f90aeb6f67b0600be87713e5612f3849516df97797c76d9634d09",
+      "size_bytes": 2637833,
+      "pdf_pages": 212,
+      "financial_position_pdf_page": 102
+    },
+    {
+      "report_id": "tencent-fy2024",
+      "issuer_id": "hkex:00700",
+      "issuer_name": "Tencent Holdings Limited",
+      "stock_codes": [
+        "00700"
+      ],
+      "split": "calibration",
+      "fiscal_year_end": "2024-12-31",
+      "language": "en",
+      "file_name": "tencent-fy2024.pdf",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf",
+      "sha256": "95b0652da8294527d150a56a9de293627b53e73b4a4c21202c153ea6eb4e9134",
+      "size_bytes": 4754924,
+      "pdf_pages": 274,
+      "financial_position_pdf_page": 126
+    },
+    {
+      "report_id": "mtr-fy2023",
+      "issuer_id": "hkex:00066",
+      "issuer_name": "MTR Corporation Limited",
+      "stock_codes": [
+        "00066"
+      ],
+      "split": "blind",
+      "fiscal_year_end": "2023-12-31",
+      "language": "en",
+      "file_name": "mtr-fy2023.pdf",
+      "source_url": "https://www.mtr.com.hk/archive/corporate/en/investor/annual2023/EMTRAR23.pdf",
+      "sha256": "2a3cd8e99d979987a55cf5326a97e9694e39b4bdeec01401b7f412436d634c3d",
+      "size_bytes": 31760529,
+      "pdf_pages": 296,
+      "financial_position_pdf_page": 207
+    },
+    {
+      "report_id": "mtr-fy2024",
+      "issuer_id": "hkex:00066",
+      "issuer_name": "MTR Corporation Limited",
+      "stock_codes": [
+        "00066"
+      ],
+      "split": "blind",
+      "fiscal_year_end": "2024-12-31",
+      "language": "en",
+      "file_name": "mtr-fy2024.pdf",
+      "source_url": "https://www.mtr.com.hk/archive/corporate/en/investor/annual2024/EMTRAR24.pdf",
+      "sha256": "66951023ee63230e50cce8a4875c1a5ab26848b234b31b38540a11bf0826c611",
+      "size_bytes": 20784976,
+      "pdf_pages": 272,
+      "financial_position_pdf_page": 184
+    },
+    {
+      "report_id": "hangseng-fy2023",
+      "issuer_id": "hkex:00011",
+      "issuer_name": "Hang Seng Bank Limited",
+      "stock_codes": [
+        "00011"
+      ],
+      "split": "blind",
+      "fiscal_year_end": "2023-12-31",
+      "language": "en",
+      "file_name": "hangseng-fy2023.pdf",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0327/2024032700546.pdf",
+      "sha256": "1c1eb9730fce0b6c8e58eec7e4812265dab2b099f242744b2063523facc358da",
+      "size_bytes": 9345655,
+      "pdf_pages": 292,
+      "financial_position_pdf_page": 190
+    },
+    {
+      "report_id": "hangseng-fy2024",
+      "issuer_id": "hkex:00011",
+      "issuer_name": "Hang Seng Bank Limited",
+      "stock_codes": [
+        "00011"
+      ],
+      "split": "blind",
+      "fiscal_year_end": "2024-12-31",
+      "language": "en",
+      "file_name": "hangseng-fy2024.pdf",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0327/2025032700485.pdf",
+      "sha256": "f3b56246bec172289080006baa27a362a68a836c4280f719a3cbeaaa7166be9b",
+      "size_bytes": 5335164,
+      "pdf_pages": 284,
+      "financial_position_pdf_page": 190
+    },
+    {
+      "report_id": "aia-fy2023",
+      "issuer_id": "hkex:01299",
+      "issuer_name": "AIA Group Limited",
+      "stock_codes": [
+        "01299",
+        "81299"
+      ],
+      "split": "blind",
+      "fiscal_year_end": "2023-12-31",
+      "language": "en",
+      "file_name": "aia-fy2023.pdf",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0412/2024041200326.pdf",
+      "sha256": "02a779dcd214dc910cc6b8112f64166020a2f917b7544c7cee19c8c930c083a9",
+      "size_bytes": 4306515,
+      "pdf_pages": 376,
+      "financial_position_pdf_page": 160
+    },
+    {
+      "report_id": "aia-fy2024",
+      "issuer_id": "hkex:01299",
+      "issuer_name": "AIA Group Limited",
+      "stock_codes": [
+        "01299",
+        "81299"
+      ],
+      "split": "blind",
+      "fiscal_year_end": "2024-12-31",
+      "language": "en",
+      "file_name": "aia-fy2024.pdf",
+      "source_url": "https://www.aia.com/content/dam/group-wise/en/docs/investor-relations/2025/2024%20Annual%20Report%20%28Eng%29.pdf",
+      "sha256": "0e888a5752d71ac8c841c234212cd3fc0cca9f16991db1f36a774f13b97890e3",
+      "size_bytes": 8255975,
+      "pdf_pages": 371,
+      "financial_position_pdf_page": 168
+    },
+    {
+      "report_id": "hkelectric-fy2023",
+      "issuer_id": "hkex:02638",
+      "issuer_name": "HK Electric Investments and HK Electric Investments Limited",
+      "stock_codes": [
+        "02638"
+      ],
+      "split": "blind",
+      "fiscal_year_end": "2023-12-31",
+      "language": "en",
+      "file_name": "hkelectric-fy2023.pdf",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0418/2024041800582.pdf",
+      "sha256": "91a065d4a0b3ed82c41af58229cd52b97722d3b8fcad982970ca3d1e81e665d5",
+      "size_bytes": 20658130,
+      "pdf_pages": 195,
+      "financial_position_pdf_page": 97
+    },
+    {
+      "report_id": "hkelectric-fy2024",
+      "issuer_id": "hkex:02638",
+      "issuer_name": "HK Electric Investments and HK Electric Investments Limited",
+      "stock_codes": [
+        "02638"
+      ],
+      "split": "blind",
+      "fiscal_year_end": "2024-12-31",
+      "language": "en",
+      "file_name": "hkelectric-fy2024.pdf",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0416/2025041600559.pdf",
+      "sha256": "f09f63c11a438ab5b73402c2f0b258ce760a3a69b4c9d79ca09e2c1879d5fbd5",
+      "size_bytes": 18560237,
+      "pdf_pages": 188,
+      "financial_position_pdf_page": 90
+    },
+    {
+      "report_id": "bea-fy2023",
+      "issuer_id": "hkex:00023",
+      "issuer_name": "The Bank of East Asia, Limited",
+      "stock_codes": [
+        "00023"
+      ],
+      "split": "blind",
+      "fiscal_year_end": "2023-12-31",
+      "language": "en-zh-Hant",
+      "file_name": "bea-fy2023.pdf",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0326/2024032600616.pdf",
+      "sha256": "2cd907c8514ebb9453fc979210a66b2fec983c571fc48d4575b960d498f1040c",
+      "size_bytes": 7386067,
+      "pdf_pages": 392,
+      "financial_position_pdf_page": 192
+    },
+    {
+      "report_id": "bea-fy2024",
+      "issuer_id": "hkex:00023",
+      "issuer_name": "The Bank of East Asia, Limited",
+      "stock_codes": [
+        "00023"
+      ],
+      "split": "blind",
+      "fiscal_year_end": "2024-12-31",
+      "language": "en-zh-Hant",
+      "file_name": "bea-fy2024.pdf",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0411/2025041100417.pdf",
+      "sha256": "040b630f879c5de77706b13c4f2b25746d0f69b9553518802e992b8efa28fe15",
+      "size_bytes": 20879006,
+      "pdf_pages": 408,
+      "financial_position_pdf_page": 202
+    }
+  ]
+}
