@@ -1,4 +1,5 @@
 import logging
+import math
 import re
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, wait
@@ -25,6 +26,80 @@ _METRIC_WORDS = {
     "current ratio": ("current assets", "current liabilities"),
     "registered charge": ("registered", "charge", "discharged"),
     "quick ratio": ("current assets", "current liabilities", "inventories"),
+}
+_AUDITOR = r"(?:the )?(?:(?:fy\s*)?(?:19|20)\d{2} )?(?:independent )?auditors?(?:[’'] report|[’']s report)?"
+_AUDIT_OPINION = r"(?:audit opinion|(?:independent )?auditors?[’']s? opinion)"
+_OPINION_TYPE = r"(?:unmodified|unqualified|qualified|adverse|clean|disclaimer of)"
+_OPINION_VERB = r"(?:give|given|issue|issued|express|expressed|provide|provided)"
+_OPINION_SCOPE = (
+    r"(?=$|[?!。？]| (?:on|for|in|about|regarding) (?:[^.!?]{0,100}\bfinancial statements\b|"
+    r"(?:the )?(?:fiscal year |year |fy\s*)?(?:19|20)\d{2}\b))"
+)
+_AUDIT_OPINION_QUESTION = re.compile(
+    rf"\b(?:what|which) (?:(?:type|kind|form) of )?(?:audit )?opinion "
+    rf"(?:did|does|has) {_AUDITOR} {_OPINION_VERB}\b{_OPINION_SCOPE}|"
+    rf"\b(?:what|which) (?:type|kind|form) of {_AUDIT_OPINION}\b{_OPINION_SCOPE}|"
+    rf"\b(?:what|which) (?:was|is) (?:the )?{_AUDIT_OPINION}\b{_OPINION_SCOPE}|"
+    rf"\b(?:was|is) (?:the )?{_AUDIT_OPINION} {_OPINION_TYPE}\b|"
+    rf"\b(?:was|is) (?:an? |the )?{_OPINION_TYPE} (?:audit )?opinion "
+    rf"(?:given|issued|expressed|provided) by {_AUDITOR}\b{_OPINION_SCOPE}|"
+    rf"\b(?:did|does|has) {_AUDITOR} (?:"
+    rf"{_OPINION_VERB} (?:an? |the )?(?:{_OPINION_TYPE} )?(?:audit )?opinion\b|"
+    rf"(?:disclaim|decline to express) (?:an? |the )?opinion\b){_OPINION_SCOPE}",
+    re.I,
+)
+_ZH_AUDITOR_ROLE = r"(?:核[數数][師师]|[審审][計计][師师])"
+_ZH_AUDITOR = rf"(?:獨立|独立)?{_ZH_AUDITOR_ROLE}"
+_ZH_OPINION_TYPE = r"(?:[無无]保留|保留|否定|[無无]法(?:表示|[發发]表)|不[發发]表)"
+_ZH_AUDIT_OPINION_QUESTION = re.compile(
+    rf"(?:{_ZH_AUDITOR}(?:[報报]告)?的?|[審审][計计])\s*意[見见]\s*"
+    rf"(?:是(?:什[麼么]|哪|{_ZH_OPINION_TYPE})|的?[類类]型|[為为]何|[屬属][於于]哪|"
+    rf"是否(?:[為为]|[屬属][於于])?\s*{_ZH_OPINION_TYPE}|"
+    rf"(?:[為为]|[屬属][於于])\s*{_ZH_OPINION_TYPE})|"
+    rf"{_ZH_AUDITOR}(?:[報报]告)?[^。！？?!]{{0,40}}?"
+    rf"(?:[發发]表|出具|[給给]出|[發发]出)(?:了|的是|的)?\s*"
+    rf"(?:何[種种類类]|哪一?[種种類类]|什[麼么]|{_ZH_OPINION_TYPE})(?:[審审][計计])?意[見见]",
+)
+_AUDITOR_REPORT = re.compile(
+    rf"(?:independent auditors?[’']s? report(?: to (?:the )?(?:shareholders|members)\b.{{0,160}})?|"
+    rf"(?:獨立|独立){_ZH_AUDITOR_ROLE}[報报]告[書书]?)",
+    re.I,
+)
+_OPINION_HEADINGS = {
+    "opinion": "unmodified", "our opinion": "unmodified",
+    "unmodified opinion": "unmodified", "unqualified opinion": "unmodified",
+    "意見": "unmodified", "意见": "unmodified",
+    "無保留意見": "unmodified", "无保留意见": "unmodified",
+    "qualified opinion": "qualified", "保留意見": "qualified", "保留意见": "qualified",
+    "adverse opinion": "adverse", "否定意見": "adverse", "否定意见": "adverse",
+    "disclaimer of opinion": "disclaimer", "無法表示意見": "disclaimer",
+    "无法表示意见": "disclaimer", "不發表意見": "disclaimer", "不发表意见": "disclaimer",
+}
+_OPINION_BODIES = {
+    "unmodified": re.compile(
+        r"^in our opinion\b(?![^.!?]*\b(?:except for|because of the significance|do(?:es)? not)\b)"
+        r"[^.!?]*\b(?:give(?:s)? a true and fair view|present(?:s)? fairly|"
+        r"(?:is|are|has been|have been) prepared,? in all material respects)\b|"
+        r"^(?:我們|我们|吾等)(?:認為|认为)[，, ]*(?!除|由於|由于)[^。]*(?:真實而中肯|真实而中肯|"
+        r"真實及公平|真实及公平|在所有重大方面)", re.I,
+    ),
+    "qualified": re.compile(
+        r"^in our opinion,? except for\b|^(?:我們|我们|吾等)(?:認為|认为)[，, ]*除[^。]*影[響响]外",
+        re.I,
+    ),
+    "adverse": re.compile(
+        r"^(?:in our opinion,? )?because of the significance\b[^.!?]*"
+        r"\b(?:(?:do(?:es)? not|fail(?:s)? to) (?:give a true and fair view|present fairly)|"
+        r"(?:has|have) not been prepared)\b|"
+        r"^(?:由於|由于|因[為为])[^。]*(?:未能|不能|並未|并未|沒有|没有)"
+        r"[^。]*(?:反映|[編编]製|[編编]制)", re.I,
+    ),
+    "disclaimer": re.compile(
+        r"^(?:because of the significance\b[^.!?]*, )?"
+        r"we (?:do not express|are unable to express) an opinion\b|"
+        r"^(?:我們|我们|吾等)(?:不|未能|無法|无法)[^。]*[發发]表(?:[審审][計计])?意[見见]",
+        re.I,
+    ),
 }
 
 
@@ -55,6 +130,53 @@ def _ranking(scores, indices, groups, limit):
     return selected
 
 
+def _opinion_sections(evidence):
+    """Keep unambiguous, locatable audit opinion heading-to-body pairs."""
+    pages = defaultdict(list)
+    for index, item in enumerate(evidence):
+        location = item.location
+        if item.source_type != "pdf" or location.get("layout_type") != "text_block":
+            continue
+        text = " ".join(item.content.split())
+        heading = _OPINION_HEADINGS.get(text.casefold().rstrip(":："))
+        body = next((kind for kind, pattern in _OPINION_BODIES.items() if pattern.match(text)), None)
+        is_title = _AUDITOR_REPORT.fullmatch(text) is not None
+        if not (heading or body or is_title):
+            continue
+        document = location.get("document_id")
+        page, box = location.get("page"), location.get("bbox")
+        if (not isinstance(document, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", document)
+                or type(page) is not int or page < 1 or not isinstance(box, (list, tuple)) or len(box) != 4
+                or not all(isinstance(value, (float, int)) and math.isfinite(value) for value in box)
+                or not (box[0] < box[2] and box[1] < box[3])):
+            continue
+        pages[item.source_file, document, page].append((index, box, heading, body, is_title))
+
+    sections = {}
+    for page in pages.values():
+        title_bottom = min((box[3] for _, box, _, _, is_title in page if is_title), default=math.inf)
+        headings = [(index, box, kind) for index, box, kind, _, _ in page if kind and box[1] >= title_bottom]
+        pairs = []
+        for heading_index, heading_box, heading_kind in headings:
+            pairs.extend(
+                (heading_index, heading_box, heading_kind, index)
+                for index, box, _, kind, _ in page if kind == heading_kind
+                and 0 <= box[1] - heading_box[3] <= 32 and _same_column(heading_box, box)
+            )
+        if len(pairs) == 1:
+            heading_index, local_box, local_kind, body_index = pairs[0]
+            # Reports can have an earlier "Opinion" heading above a local "Our opinion" subtitle.
+            for index, box, kind in headings:
+                if kind == local_kind and box[1] <= local_box[1] and _same_column(box, local_box):
+                    sections[evidence[index].evidence_id] = body_index, heading_index
+    return sections
+
+
+def _same_column(first, second):
+    overlap = min(first[2], second[2]) - max(first[0], second[0])
+    return abs(first[0] - second[0]) <= 45 and overlap >= 0.6 * min(first[2] - first[0], second[2] - second[0])
+
+
 class LayoutEvidenceSearcher:
     """Fuse page ranks for PDFs and maintain a separate quota for spreadsheet rows."""
 
@@ -74,6 +196,7 @@ class LayoutEvidenceSearcher:
         self.evidence = []
         self._postings = {}
         self._groups = []
+        self._opinion_bodies = {}
         self._index_faults = {}
         self._vectors = None
 
@@ -122,6 +245,7 @@ class LayoutEvidenceSearcher:
             indices, weights = zip(*entries)
             self._postings[term] = np.asarray(indices, dtype=np.intp), np.asarray(weights)
         self.evidence = combined
+        self._opinion_bodies = _opinion_sections(combined)
 
     def search(self, query, top_k=20, *, query_type="supporting"):
         if not query.strip() or top_k < 1:
@@ -186,10 +310,48 @@ class LayoutEvidenceSearcher:
             extras = sorted(pages + rows, key=lambda item: -item["score"])
             selected.extend(item for item in extras if item["evidence_id"] not in used)
             selected = sorted(selected[:top_k], key=lambda item: -item["score"])
+        if self._opinion_bodies:
+            text = " ".join(query.split())
+            if _AUDIT_OPINION_QUESTION.search(text) or _ZH_AUDIT_OPINION_QUESTION.search(text):
+                selected = self._include_opinion_body(selected, top_k, lexical, dense)
         return {
             "query": query, "query_type": query_type, "planned_queries": planned, "channel_failures": faults,
             "supporting": [{**item, "rank": rank} for rank, item in enumerate(selected, 1)],
         }
+
+    def _include_opinion_body(self, selected, top_k, lexical, dense):
+        matches = {}
+        for rank, item in enumerate(selected):
+            match = self._opinion_bodies.get(item["evidence_id"])
+            if match is not None:
+                body_index, local_heading_index = match
+                matches.setdefault(body_index, (rank, local_heading_index))
+        if len(matches) != 1:
+            return selected
+        index, (heading_rank, local_heading_index) = next(iter(matches.items()))
+        body = self.evidence[index]
+        if any(item["evidence_id"] == body.evidence_id for item in selected):
+            return selected
+        if len(selected) == top_k:
+            # A PDF sibling can replace a lower-ranked PDF block without using a row slot.
+            discard = next((rank for rank in range(top_k - 1, heading_rank, -1)
+                            if selected[rank]["source_type"] == "pdf"), None)
+            if discard is None:
+                return selected
+            selected = selected[:discard] + selected[discard + 1:]
+        heading = selected[heading_rank]
+        candidate = body.to_dict()
+        candidate.update(score=heading["score"], sparse_score=round(float(lexical[index]), 8),
+                         dense_score=round(float(dense[index]), 8))
+        retrieval = heading["location"]["retrieval"]
+        candidate["location"]["retrieval"] = {
+            key: retrieval[key] for key in ("channel_ranks", "fallbacks", "page_score")
+        }
+        local_heading_id = self.evidence[local_heading_index].evidence_id
+        candidate["location"]["retrieval"]["opinion_heading_id"] = local_heading_id
+        if heading["evidence_id"] != local_heading_id:
+            candidate["location"]["retrieval"]["opinion_trigger_id"] = heading["evidence_id"]
+        return [*selected[:heading_rank + 1], candidate, *selected[heading_rank + 1:]]
 
     @property
     def index_failures(self):

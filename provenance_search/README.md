@@ -109,6 +109,8 @@ conda run --no-capture-output -n FTEC5660_ICBC python scripts/run_verification_p
 
 `LayoutEvidenceSearcher` 按 PDF 页融合 BM25、可选文本向量及可选视觉排名，RRF 起始值为 60。候选页按文本匹配定位到证据块，同页后续候选块逐渐降权，让更多候选页进入前列。Excel 保留单独配额。只有视觉匹配的页保留页锚点和人工查看标记。`UtilityReranker` 可使用规则或经过授权的模型，分别记录效用和支持、反驳方向。候选的 `location.retrieval` 保存通道排名、降级原因和效用分，显示层按证据 ID 归并时只使用稳定的定位字段。
 
+对明确询问意见类型的查询，若候选命中独立核数师报告的意见标题，系统可在同一原件、页和栏内补入紧邻标题且唯一匹配的意见正文。保留原始块坐标、候选上限和 Excel 配额。该规则覆盖可识别的原生文本结构，跨页、分段或歧义版式仍按原检索路径处理。参见[架构验收](../research/Agent架构验收.md)中的开发样本测试。
+
 ### 本地多语文本向量
 
 安装 `[dense]` 可选依赖后，可用 `--dense-model .local/models/multilingual-e5-small` 启用 v2 文本向量。模型目录需要 `model_quantized.onnx` 和 `tokenizer.json`。本地 ONNX CPU 会话只读取显式提供的模型目录。默认每批 24 段，每段最多 384 Token。运行 JSON 记录模型文件的 SHA-256 和编码依赖版本。
