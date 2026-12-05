@@ -40,3 +40,14 @@ foreach ($report in $corpus.reports) {
 4. 仲裁完成后由评测负责人冻结标签及哈希，保存在 `.local/hk-annual-reports/gold/`。检索标签按 `scripts/evaluate_retrieval_ablation.py` 格式保存 `query_id`、`report_id`、`issuer_id`、`split` 和 `relevance`，相关性分为 0（无关）、1（背景）、2（必要部分）、3（可直接核验或反驳）。建立跨版本证据 ID 映射时以原件页码和区域为准。三态标签采用 `scripts/evaluate_atomic_calibration.py` 和 `scripts/evaluate_atomic_reflection.py` 的 `independent_human_review` 格式，其中 `report_sha256` 对应声明 DOCX。系统候选和预测保存在 `.local/hk-annual-reports/runs/`。
 
 独立双人标注、仲裁及盲测成绩待完成。盲测的 150 条原子声明是样本量门槛，校准评估还须满足独立的最低已答样本数和覆盖率条件。见[架构验收](Agent架构验收.md)。
+
+协调人可在两份独立回执收齐后，用原空白审阅表及发放包内冻结的指纹做预检。`--pending-output` 将待裁决的声明 ID 写入本地文件，`--adjudication` 与 `--adjudicator-id` 可在第三人交回结果后成对加入。完成后加 `--gold-output` 才生成三态裁决金标和 SHA-256。
+
+```powershell
+python scripts/prepare_atomic_review_gold.py `
+  --frozen-slots PATH_TO_ORIGINAL_REVIEW_SLOTS --frozen-slots-sha256 FROZEN_SLOTS_SHA256 `
+  --review-a PATH_TO_REVIEW_A --reviewer-a-id REVIEWER_A_ID `
+  --review-b PATH_TO_REVIEW_B --reviewer-b-id REVIEWER_B_ID
+```
+
+协调人用各角色的代号，保留原始回执和证据页。脚本核对回执覆盖、原文及锚点，裁决或严重性分歧须经第三人仲裁。脚本装配供反思和校准评测使用的裁决金标。证据的充分性、原件位置和检索效用等级须经人工核实并另行封存。输入和输出保存在本地评测目录。
