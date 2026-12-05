@@ -102,3 +102,24 @@ conda run --no-capture-output -n FTEC5660_ICBC python scripts/run_verification_p
 ## LLM 核验 Pipeline 设计
 
 第四步的 LangChain 编排方案见 [LLM核验Pipeline方案.md](LLM核验Pipeline方案.md)。该方案保留第二步生成 `claim` 和 `review_questions` 的职责，新增 `claim_verification` 模块，依次执行问题级检索、证据筛选、确定性规则检查、大模型判断和独立模型复核。默认检索 20 条候选证据，再筛选 5–10 条；Top5 仅用于前端展示。
+
+## 按版面检索
+
+`load_layout_file` 为 PDF 正文块、可识别的财务年份列、表格行及脚注保留页码和边界框。PDF 坐标使用未旋转页面的左上角点坐标，`display_transform` 用于映射到旋转后的页面。Excel 证据保留工作表、原行、具体单元格和表头。有公式的单元格保留公式及缓存值，检索正文标识其待重算状态。对于已经经过案件权限及上传策略检查的材料，调用方传入 `approved_bytes`，解析器使用同一份已批准字节。
+
+`LayoutEvidenceSearcher` 按 PDF 页融合 BM25、可选文本向量及可选视觉排名，RRF 起始值为 60。候选页按文本匹配定位到证据块，同页后续候选块逐渐降权，让更多候选页进入前列。Excel 保留单独配额。只有视觉匹配的页保留页锚点和人工查看标记。`UtilityReranker` 可使用规则或经过授权的模型，分别记录效用和支持、反驳方向。候选的 `location.retrieval` 保存通道排名、降级原因和效用分，显示层按证据 ID 归并时只使用稳定的定位字段。
+
+视觉分支使用 `ColQwenEncoder`。部署前准备本地模型目录和锁定版本。完整的 Sentence Transformers 模型目录直接传给 `model_path`，独立 PEFT adapter 需要额外提供对应的 `base_model_path`。ViDoRe 3B 和 T-Systems 多语 3B 使用 ColPali Engine 时，按原模型卡指定 `query_prefix="Query: "`。视觉 token 可设为 196、384 或 768 做对照，页图按批次编码。持久缓存必须提供案件范围，并按授权范围、原件指纹、模型配置和渲染版本定位。默认部署可仅启用 BM25，后续在具备权重、设备和授权的环境中逐路启用。
+
+## 离线检索消融
+
+使用同一批查询及人工证据定位，分别保存现有检索、加布局、加视觉、加重排的有序候选 ID。评估脚本读取旧 `results[].candidates[].evidence_id`，也接受内部新产物 `results[].candidates[]` 的有序字符串列表。新旧 ID 粒度变化时，用通用的人工证据 ID 对齐。同一证据首次出现后，重复位置计为零分并占原有名额。对齐文件是一份 `{"run_evidence_id": "canonical_gold_id"}` 映射，粒度须与 gold 一致。
+
+```powershell
+python scripts/evaluate_retrieval_ablation.py gold.json `
+  --run baseline=data/results/retrieval_reviewed_final.json `
+  --run layout=layout_candidates.json --alignment layout=layout_id_alignment.json `
+  --split blind --output retrieval_metrics.json
+```
+
+`gold.json` 顶层为 `queries`，每项包含 `query_id`、`report_id`、`issuer_id`、`split` 及 `relevance`。`relevance` 按通用证据 ID 标注效用等级 0–3。脚本拒绝报告或发行人跨开发、校准与盲测集，并要求每个运行覆盖指定分割中的全部问题。Recall@20 和 nDCG@5 对有正相关金标的问题取平均，另报告全部问题、报告、发行人和用于计分的问题数量。旧样例可用于回归，独立盲测另需不同发行人的人工金标。
