@@ -21,7 +21,7 @@ from case_security import CasePolicy, PolicyError
 from case_security.budgeted_model import ENDPOINT, BudgetedModel, BudgetError, ModelRequestError
 from case_security.model_budget_ledger import BudgetLedgerError, ModelBudgetLedger
 from claim_verification.atomic import AtomicClaim, decompose_segment, report_segments
-from claim_verification.atomic_pipeline import AtomicVerifier, NumericBinding, TERM_VERSION
+from claim_verification.atomic_pipeline import AtomicVerifier, NumericBinding, TERM_VERSION, _locatable
 from claim_verification.calibration import CalibrationError, CalibrationRouter, runtime_fingerprint
 from claim_verification.financial_tools import FinancialToolError, FinancialTools, NumericLocator, PdfValueRef, WorkbookSource
 from provenance_search import ColQwenEncoder, LayoutEvidenceSearcher, UtilityReranker, load_layout_file
@@ -76,8 +76,45 @@ def _case_evidence(sources, policy):
                           location=_review_location(entry.location, policy))
 
 
+def _review_handoff(result, located, candidate_ids, counter_candidate_ids):
+    by_id = {entry["evidence_id"]: entry for entry in located if _locatable(entry) and entry.get("content")}
+    directions = {
+        "numeric_binding_missing": "Check the original disclosure and confirm the entity, period, unit, and scope "
+                                   "before approving a value binding.",
+        "prospective": "Assess the outlook or recommendation separately from the historical facts.",
+        "framework_or_term_unmapped": "Confirm the applicable accounting or legal definition.",
+    }
+
+    def ranked(identifiers):
+        candidates = []
+        for rank, identifier in enumerate(identifiers, 1):
+            if (entry := by_id.get(identifier)) is None:
+                continue
+            location = {key: entry["location"][key] for key in (
+                "page", "bbox", "coordinate_system", "sheet", "row", "cell", "paragraph", "table", "column",
+            ) if key in entry["location"]}
+            text = entry["content"]
+            candidates.append({
+                "evidence_id": identifier, "rank": rank, "source_file": entry["source_file"], "location": location,
+                "excerpt": text[:600], "excerpt_truncated": len(text) > 600,
+            })
+            if len(candidates) == 3:
+                break
+        return candidates
+
+    return {
+        "claim_id": result.atomic_claim_id,
+        "claim_anchor": result.anchor,
+        "claim_text": result.quote,
+        "reason_code": result.reason_code,
+        "next_check": directions.get(result.reason_code, "Review the original claim, source material, and decision reason."),
+        "candidates_for_review": ranked(candidate_ids),
+        "counter_query_candidates_for_review": ranked(counter_candidate_ids),
+    }
+
+
 def run(manifest, source_root, *, model_for=None, visual=None, dense=None, rerank=False, reflection=True,
-        limit=None, retrieval_results=None, calibration_artifact=None, calibration_sha256=None,
+        limit=None, retrieval_results=None, review_handoffs=None, calibration_artifact=None, calibration_sha256=None,
         approved_pdf_manifest_sha256=None, pdf_page_bm25=False, statement_scope_bytes=None,
         approved_statement_scope_sha256=None):
     manifest_sha256 = manifest.fingerprint()
@@ -198,14 +235,17 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
         before = time.perf_counter()
         candidate_ids = []
         counter_candidate_ids = []
-        on_retrieved = candidate_ids.extend if retrieval_results is not None else None
-        on_counter_retrieved = counter_candidate_ids.extend if retrieval_results is not None else None
+        capture_candidates = retrieval_results is not None or review_handoffs is not None
+        on_retrieved = candidate_ids.extend if capture_candidates else None
+        on_counter_retrieved = counter_candidate_ids.extend if capture_candidates else None
         result, located = verifier.verify(claim, on_retrieved=on_retrieved, on_counter_retrieved=on_counter_retrieved)
         if router is not None:
             result = router.apply(result)
         if retrieval_results is not None:
             retrieval_results.append({"query_id": claim.atomic_claim_id, "candidates": candidate_ids,
                                       "counter_candidates": counter_candidate_ids})
+        if review_handoffs is not None and result.decision == "Abstain":
+            review_handoffs.append(_review_handoff(result, located, candidate_ids, counter_candidate_ids))
         results.append(asdict(result))
         for item in located:
             evidence_id = item["evidence_id"]
@@ -240,6 +280,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--retrieval-output", type=Path, nargs="?", const=ROOT / ".local/atomic-retrieval.json",
                         help="write ranked supporting and counter-evidence IDs to a separate local JSON artifact")
+    parser.add_argument("--review-handoff-output", type=Path,
+                        help="write a local queue with located passages for claims requiring human review")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--paid-budget-cny", type=Decimal)
     parser.add_argument("--max-paid-calls", type=int, default=12)
@@ -300,6 +342,21 @@ def main():
         )):
             parser.error("--retrieval-output requires a local path outside the static report data")
     manifest = CaseManifest.model_validate_json(args.manifest.read_text(encoding="utf-8"))
+    review_handoffs = None
+    if args.review_handoff_output is not None:
+        handoff_path = args.review_handoff_output.resolve()
+        other_paths = (args.manifest, args.output, args.retrieval_output, args.paid_budget_ledger,
+                       args.calibration_artifact, args.primary_statement_scope,
+                       *(args.source_root / name for name in [manifest.report, *manifest.sources]))
+        if any(path is not None and path.resolve() == handoff_path for path in other_paths):
+            parser.error("--review-handoff-output must be separate from other case files")
+        if any(handoff_path.is_relative_to(path.resolve()) for path in (
+            ROOT / ".git", ROOT / "report-generator", ROOT / "data",
+        )):
+            parser.error("--review-handoff-output requires a local path outside the static report data")
+        if handoff_path.exists():
+            parser.error("--review-handoff-output requires a new file")
+        review_handoffs = []
     model_for = None
     if args.paid_budget_cny is not None:
         if manifest.data_classification != "public_or_synthetic":
@@ -331,7 +388,8 @@ def main():
     try:
         payload = run(manifest, args.source_root, model_for=model_for, visual=visual, dense=dense,
                       rerank=args.rerank, reflection=not args.no_reflection, limit=args.limit,
-                      retrieval_results=retrieval_results, calibration_artifact=args.calibration_artifact,
+                      retrieval_results=retrieval_results, review_handoffs=review_handoffs,
+                      calibration_artifact=args.calibration_artifact,
                       calibration_sha256=args.calibration_sha256,
                       approved_pdf_manifest_sha256=args.approved_pdf_manifest_sha256,
                       pdf_page_bm25=args.pdf_page_bm25, statement_scope_bytes=statement_scope_bytes,
@@ -357,6 +415,18 @@ def main():
         }
         args.retrieval_output.parent.mkdir(parents=True, exist_ok=True)
         args.retrieval_output.write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if review_handoffs is not None:
+        handoff = {
+            "case_id": manifest.case_id,
+            "complete": payload["complete"],
+            "prediction_sha256": sha256(output).hexdigest(),
+            "document_sha256": payload["document_sha256"],
+            "claims_for_review": review_handoffs,
+        }
+        args.review_handoff_output.parent.mkdir(parents=True, exist_ok=True)
+        with args.review_handoff_output.open("x", encoding="utf-8") as stream:
+            json.dump(handoff, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
     print(f"Processed {len(payload['results'])} atomic claims. Usage: {payload['metrics']['usage']}")
     print(f"Prediction SHA-256: {sha256(output).hexdigest()}")
     if payload["extraction_errors"]:

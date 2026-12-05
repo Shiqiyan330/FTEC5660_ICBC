@@ -166,3 +166,29 @@ def test_static_export_replays_the_disclosed_value(pdf_case):
     prediction["results"][0]["calculation"]["comparison"]["observed_value"] = "1251"
     with pytest.raises(ValueError, match="PDF comparison must replay"):
         build_web_payload(manifest, prediction, root)
+
+
+def test_review_handoff_keeps_screened_candidates_out_of_citations(pdf_case):
+    root, ref = pdf_case
+    manifest = _manifest(root, ref).model_copy(update={"value_refs": {}, "bindings": {}})
+    application = Document(root / "application.docx")
+    application.paragraphs[0].add_run(" Reviewer email finance-person@example.test.")
+    application.save(root / "application.docx")
+    handoffs = []
+
+    prediction = run(manifest, root, review_handoffs=handoffs)
+
+    result, = prediction["results"]
+    assert result["decision"] == "Abstain"
+    assert result["evidence_ids"] == ()
+    assert prediction["evidence"] == {}
+    handoff, = handoffs
+    assert handoff["claim_id"] == "revenue"
+    assert handoff["reason_code"] == "numeric_binding_missing"
+    assert handoff["claim_anchor"] == result["anchor"]
+    candidate, = handoff["candidates_for_review"]
+    assert candidate["rank"] == 1
+    assert candidate["source_file"] == "application.docx"
+    assert candidate["location"] == {"paragraph": 1}
+    assert "[EMAIL]" in candidate["excerpt"]
+    assert "finance-person@example.test" not in candidate["excerpt"]

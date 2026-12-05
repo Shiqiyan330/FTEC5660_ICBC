@@ -50,6 +50,8 @@ conda run --no-capture-output -n FTEC5660_ICBC python scripts/evaluate_ground_tr
 
 每条原子声明使用一个 `value_id` 及其对应 `evidence_id`。工具从已授权的原始 PDF 字节重读金额和表头，用 `Decimal` 按币种和倍率归一后以零容差比较。坐标越界、符号歧义、期间错列、跨页表头、扫图和未批准的范围进入人工复核。已批准的单元格可直接核验，检索评测继续使用补入前的候选。公式依赖和派生指标沿用 Excel 工具。
 
+运行原子核验时可用 `--review-handoff-output .local/review-handoff.json` 生成本地交接队列。文件记录预测与原件指纹。每条 `Abstain` 包含声明锚点、原因和下一项核查，并分别列出支持查询与反证查询中排名靠前的三处候选。候选展示经案件策略处理的片段和原件位置。队列与裁决引文分开，保存在案件的本地审阅目录。该参数要求新的输出文件。
+
 采用 [FinQA §5–6](https://aclanthology.org/2021.emnlp-main.300.pdf) 分开取证和程序执行的做法，审阅者选定原件单元格，执行器重读与比较，记录原始金额、倍率、差异和轨迹 ID。按照 [PyMuPDF 原生文字与页坐标说明](https://pymupdf.readthedocs.io/en/latest/page.html#Page.get_text)，以未旋转页坐标匹配完整词框，避开紧裁剪时的字符边界误差。
 
 ## v2 置信校准验收

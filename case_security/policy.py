@@ -29,7 +29,8 @@ _INSTRUCTION_PATTERN = re.compile(
 )
 _ROLE_LINE = re.compile(r"^\s*(?:system|developer|assistant)\s*:", re.IGNORECASE | re.MULTILINE)
 _EMAIL = re.compile(
-    r"(?<![A-Za-z0-9_.+@-])[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?![A-Za-z0-9.-])",
+    r"(?<![A-Za-z0-9_.+@-])[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
+    r"(?![A-Za-z0-9-]|\.[A-Za-z0-9-])",
 )
 _HKID = re.compile(
     r"(?<![A-Za-z0-9])(?:[A-Za-z]{1,2}\d{6}\([0-9Aa]\)"
