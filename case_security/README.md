@@ -35,6 +35,10 @@ python -m pytest case_security/test_policy.py case_security/test_budgeted_model.
 
 启动前由部署环境设置 `TRACECRED_GATEWAY_CASE`、`TRACECRED_GATEWAY_TOKEN`（至少 32 个字符的随机令牌）和可选 `TRACECRED_GATEWAY_PORT`（默认 `8087`）。设置 `TRACECRED_GATEWAY_PROVIDER_ALIASES` 可对逗号分隔的服务标识启用模型路由检查。运行 `go run .`。所有响应的 `forwarded` 都是 `false`，路由只接收元数据，凭据名称对应本地应用授权。Go 网关的检查结果不替代 Python 文档预检、内容扫描或出站许可。
 
+`gateway/forward.go` 提供独立的 `forwardHandler`。它验证策略工作进程的专用凭据，再按固定消息结构、固定模型和体积上限重建请求。上游 HTTPS 地址和供应商凭据由运行环境配置。客户端验证证书、拒绝重定向、限制响应大小和等待时间。组件依赖 Python 工作进程先完成案件策略检查、脱敏和共享账本预留。
+
+本地组件测试用真实 Python 策略、SDK 和 SQLite 账本调用该 handler。模拟上游收到一条脱敏请求，未授权用途和额度不足在发送前拦截。正式接入时，服务须为策略工作进程提供独立受控的入口，约束该入口和模型供应商之间的网络、凭据及并发，并按配置的转发时限设置服务器超时。当前 `main.go` 启动影子入口。
+
 ## 本地计量
 
 先从 `case_security/gateway/` 编译影子网关，再回到仓库根目录运行以下命令。将路径换成该次构建的本地程序。
