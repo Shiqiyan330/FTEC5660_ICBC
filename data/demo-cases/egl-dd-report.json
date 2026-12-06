@@ -1,0 +1,2163 @@
+{
+  "schema_version": "2.0",
+  "case_id": "egl-2026-hk-bank-facility",
+  "report": {
+    "file_name": "hkex_20260420.pdf",
+    "title": "Hong Kong Exchanges and Clearing Limited and The Stock Exchange of Hong Kong Limited \ntake no responsibility for the contents of this announcement, make no representation as to \nits accuracy or completeness and expressly disclaim any liability whatsoever for any loss \nhowsoever arising from or in reliance upon the whole or any part of the contents of this \nannouncement.",
+    "download_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf",
+    "file_type": "pdf",
+    "pdf_url": "sources/hkex_20260420.pdf",
+    "page_sizes": {
+      "1": {
+        "width": 595.276,
+        "height": 841.89
+      },
+      "2": {
+        "width": 595.276,
+        "height": 841.89
+      },
+      "3": {
+        "width": 595.276,
+        "height": 841.89
+      }
+    }
+  },
+  "paragraphs": [
+    {
+      "paragraph": 1,
+      "page": 1,
+      "block": 1,
+      "bbox": [
+        54.77,
+        70.65,
+        543.586,
+        148.042
+      ],
+      "content": "Hong Kong Exchanges and Clearing Limited and The Stock Exchange of Hong Kong Limited \ntake no responsibility for the contents of this announcement, make no representation as to \nits accuracy or completeness and expressly disclaim any liability whatsoever for any loss \nhowsoever arising from or in reliance upon the whole or any part of the contents of this \nannouncement.",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 2,
+      "page": 1,
+      "block": 2,
+      "bbox": [
+        179.999,
+        225.009,
+        415.279,
+        288.18
+      ],
+      "content": "EGL Holdings Company Limited\n東瀛遊控股有限公司\n(Incorporated in the Cayman Islands with limited liability)\n(Stock Code: 6882)",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 3,
+      "page": 1,
+      "block": 3,
+      "bbox": [
+        92.064,
+        307.222,
+        503.217,
+        343.67
+      ],
+      "content": "GENERAL DISCLOSURE\nPURSUANT TO RULE 13.18 OF THE LISTING RULES",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 4,
+      "page": 1,
+      "block": 4,
+      "bbox": [
+        56.693,
+        360.806,
+        541.921,
+        406.798
+      ],
+      "content": "This announcement is made by EGL Holdings Company Limited (the “Company”) pursuant \nto Rule 13.18 of the Rules Governing the Listing of Securities on The Stock Exchange of \nHong Kong Limited (the “Listing Rules”).",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 5,
+      "page": 1,
+      "block": 5,
+      "bbox": [
+        56.693,
+        425.406,
+        541.966,
+        534.798
+      ],
+      "content": "References are made to the announcements of the Company dated 9 October 2018, \n\n28 April 2020, 19 February 2021, 11 March 2022, 31 March 2023 and 23 February 2024 \n(the “Announcements”) in relation to the facilities (as revised and granted to the Group \nby the Bank from time to time) (the “Facilities”) granted to EGL Tours Company Limited \n(the “Borrower”, a wholly-owned subsidiary of the Company). Unless the context requires \notherwise, all capitalised terms in this announcement shall have the meanings given to them in \nthe Announcements.",
+      "claim_ids": [
+        "egl-borrower-sub"
+      ]
+    },
+    {
+      "paragraph": 6,
+      "page": 1,
+      "block": 6,
+      "bbox": [
+        56.693,
+        553.406,
+        541.948,
+        646.798
+      ],
+      "content": "On 20 April 2026, the Borrower (as borrower) accepted a further renewed and revised offer \nfrom the Bank in respect of the Facilities. Under the further renewed and revised facility \nletter (the “2026 Facility Letter”), the general banking facilities (being an invoice financing \nloan, bank guarantee and a revolving loan of up to HK$45,000,000 and corporate credit card \nof up to HK$1,500,000) in the aggregate amount of HK$46,500,000 (collectively, the “2026 \nFacilities”) were renewed.",
+      "claim_ids": [
+        "egl-2026-acceptance-date",
+        "egl-facility-line-46500k"
+      ]
+    },
+    {
+      "paragraph": 7,
+      "page": 1,
+      "block": 7,
+      "bbox": [
+        56.693,
+        665.406,
+        541.613,
+        694.798
+      ],
+      "content": "The 2026 Facility Letter was countersigned by the Company as a guarantor or security \nprovider.",
+      "claim_ids": [
+        "egl-guarantor-parent"
+      ]
+    },
+    {
+      "paragraph": 8,
+      "page": 1,
+      "block": 8,
+      "bbox": [
+        56.693,
+        713.406,
+        541.901,
+        742.798
+      ],
+      "content": "Pursuant to the 2026 Facility Letter, the 2026 Facilities are subject to review of the Bank by \n31 December 2026.",
+      "claim_ids": [
+        "egl-review-date-2026"
+      ]
+    },
+    {
+      "paragraph": 9,
+      "page": 1,
+      "block": 9,
+      "bbox": [
+        295.138,
+        779.348,
+        300.138,
+        790.508
+      ],
+      "content": "1",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 10,
+      "page": 2,
+      "block": 1,
+      "bbox": [
+        56.693,
+        70.65,
+        541.828,
+        100.042
+      ],
+      "content": "Under the 2026 Facility Letter, the Borrower has undertaken to the Bank, among others, the \nfollowing:",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 11,
+      "page": 2,
+      "block": 2,
+      "bbox": [
+        56.693,
+        118.05,
+        541.883,
+        164.042
+      ],
+      "content": "(a) \nany one of Mr. Huen Kwok Chuen (“Mr. Huen”), Mr. Leung Shing Chiu (“Mr. Leung”) \nand Ms. Lee Po Fun (“Ms. Lee”) shall remain chairman or director(s) of the Borrower \nand maintain control over the management and business of the group;",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 12,
+      "page": 2,
+      "block": 3,
+      "bbox": [
+        56.693,
+        182.65,
+        541.927,
+        228.042
+      ],
+      "content": "(b) \nMs. Lee and her family members, Mr. Huen and his family members, Mr. Leung and his \nfamily members shall at all times collectively maintain, directly or indirectly, not less \nthan 45% beneficial shareholding of the Borrower; and",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 13,
+      "page": 2,
+      "block": 4,
+      "bbox": [
+        56.693,
+        246.05,
+        541.866,
+        308.042
+      ],
+      "content": "(c) \nEvergloss Management Group Company Limited (“Evergloss”) (being a substantial \nshareholder of the Company as at the date of this announcement) shall at all times \nmaintain, directly or indirectly, not less than 51% beneficial shareholding in the \nCompany.",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 14,
+      "page": 2,
+      "block": 5,
+      "bbox": [
+        56.693,
+        326.65,
+        542.268,
+        404.042
+      ],
+      "content": "Save and except the fact that the undertakings in paragraphs (a) and (b) above have been \nrevised to remove references to the late Mr. Yuen Man Ying (“Mr. Yuen”) who passed away on \n31 August 2025, the terms of the undertakings as set out in paragraphs (a) to (c) above are in \nsubstantially the same terms as those corresponding undertakings as in the facilities granted in \n2021, 2022, 2023 and 2024.",
+      "claim_ids": [
+        "egl-yuen-passed-away",
+        "egl-covenants-continuity"
+      ]
+    },
+    {
+      "paragraph": 15,
+      "page": 2,
+      "block": 6,
+      "bbox": [
+        56.693,
+        422.65,
+        541.963,
+        468.042
+      ],
+      "content": "Pursuant to the 2026 Facility Letter, the Bank has the overriding right at any time to require \nthe Borrower to immediately make payment and/or cash collateralisation of all or any sums \nactually or contingently owing to the Bank under the 2026 Facilities.",
+      "claim_ids": [
+        "egl-overriding-demand"
+      ]
+    },
+    {
+      "paragraph": 16,
+      "page": 2,
+      "block": 7,
+      "bbox": [
+        56.693,
+        486.65,
+        541.937,
+        708.042
+      ],
+      "content": "As at the date of this announcement, (i) Evergloss holds 301,642,000 shares of the Company \n(the “Shares”), representing approximately 60.03% of the entire issued share capital of \nthe Company; (ii) Likang Limited (the shares of which are held as to one-third by each of \n\nMs. Lee, Ms. Yuen Ho Yee (“Ms. Yuen”) and the estate of the late Mr. Yuen) (“Likang”), \n\nMs. Lee, Ms. Yuen, Kwok Lai Holdings Limited (the shares of which are 100% held by \n\nMr. Huen) (“Kwok Lai”), Mr. Leung and Mr. Leung Chun Wing Jimmy (son of Mr. Leung) \nin aggregate hold 28,196 shares of Evergloss, representing approximately 85.06% interests \nin Evergloss; (iii) Likang holds 19,352,000 Shares, representing approximately 3.85% of \nthe entire issued share capital of the Company; (iv) Kwok Lai holds 16,728,000 Shares, \nrepresenting approximately 3.33% of the entire issued share capital of the Company; (v) \n\nMr. Huen holds 500,000 Shares, representing approximately 0.10% of the entire issued share \ncapital of the Company; (vi) Mr. Leung holds 7,216,000 Shares, representing approximately \n1.44% of the entire issued share capital of the Company; and (vii) Ms. Lee holds 656,000 \nShares, representing approximately 0.13% of the entire issued share capital of the Company.",
+      "claim_ids": [
+        "egl-evergloss-6003",
+        "egl-evergloss-8506-jimmy",
+        "egl-directors-direct-shares"
+      ]
+    },
+    {
+      "paragraph": 17,
+      "page": 2,
+      "block": 8,
+      "bbox": [
+        295.138,
+        779.348,
+        300.138,
+        790.508
+      ],
+      "content": "2",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 18,
+      "page": 3,
+      "block": 1,
+      "bbox": [
+        56.693,
+        70.65,
+        541.912,
+        132.042
+      ],
+      "content": "This announcement is made in compliance with the disclosure requirements under Rule 13.18 \nof the Listing Rules. In accordance with the requirements thereunder, disclosure will be \nincluded in the subsequent interim and annual reports of the Company for so long as the said \nspecific performance obligations continue to exist.",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 19,
+      "page": 3,
+      "block": 2,
+      "bbox": [
+        349.353,
+        150.65,
+        529.388,
+        180.042
+      ],
+      "content": "On behalf of the Board\nEGL Holdings Company Limited",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 20,
+      "page": 3,
+      "block": 3,
+      "bbox": [
+        352.014,
+        182.206,
+        526.471,
+        212.042
+      ],
+      "content": "Huen Kwok Chuen\nChairman and Executive Director",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 21,
+      "page": 3,
+      "block": 4,
+      "bbox": [
+        56.693,
+        230.65,
+        193.373,
+        244.042
+      ],
+      "content": "Hong Kong, 20 April 2026",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 22,
+      "page": 3,
+      "block": 5,
+      "bbox": [
+        54.77,
+        262.65,
+        543.795,
+        340.042
+      ],
+      "content": "As at the date of this announcement, the Board comprises five Executive Directors, \nnamely Mr. Huen Kwok Chuen (Chairman), Ms. Yuen Ho Yee (Chief Executive Officer), \n\nMr. Leung Shing Chiu (Chief Financial Officer), Ms. Lee Po Fun (Chief Operation Officer) \nand Mr. Cheang Chuen Hon, and three Independent Non-executive Directors, namely \n\nMr. Chan Kim Fai, Mr. Lo Kam Cheung Patrick and Ms. Wong Lai Ming.",
+      "claim_ids": [
+        "egl-board-composition"
+      ]
+    },
+    {
+      "paragraph": 23,
+      "page": 3,
+      "block": 6,
+      "bbox": [
+        295.138,
+        779.348,
+        300.138,
+        790.508
+      ],
+      "content": "3",
+      "claim_ids": []
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "paragraph": 1
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 2
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 3
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 4
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 5
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 6
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 7
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 8
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 9
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 10
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 11
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 12
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 13
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 14
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 15
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 16
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 17
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 18
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 19
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 20
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 21
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 22
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 23
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "egl-borrower-sub",
+      "parent_claim_id": "facility-parties",
+      "content": "granted to EGL Tours Company Limited \n(the “Borrower”, a wholly-owned subsidiary of the Company)",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 1,
+        "block": 5,
+        "bbox": [
+          56.693,
+          425.406,
+          541.966,
+          534.798
+        ],
+        "rects": [
+          [
+            324.51,
+            473.406,
+            541.859,
+            486.798
+          ],
+          [
+            56.693,
+            489.406,
+            387.168,
+            502.798
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_20250926-p1-b5",
+          "support_relation": "review_evidence",
+          "quote": "facilities (as revised and granted to the Group by the Bank from time to time) (the\n“ Facilities ”) granted by the Bank to EGL Tours Company Limited (a wholly-owned\nsubsidiary of the Company) (the “ Borrower ”)"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "e1 states facilities granted by the Bank to EGL Tours Company Limited, a wholly-owned subsidiary of the Company, identified as the Borrower.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "supports",
+        "review_relation": "supports",
+        "review_status": "assessed",
+        "counter_assessment": "supports",
+        "first_pass": {
+          "decision": "Verified"
+        }
+      },
+      "question": "Do the filings confirm that EGL Tours Company Limited is a wholly-owned subsidiary of EGL Holdings and borrower under the Group banking facilities?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "egl-2026-acceptance-date",
+      "parent_claim_id": "facility-terms",
+      "content": "On 20 April 2026, the Borrower (as borrower) accepted a further renewed and revised offer \nfrom the Bank in respect of the Facilities.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 1,
+        "block": 6,
+        "bbox": [
+          56.693,
+          553.406,
+          541.948,
+          646.798
+        ],
+        "rects": [
+          [
+            56.693,
+            553.406,
+            541.889,
+            566.798
+          ],
+          [
+            56.693,
+            569.406,
+            84.221,
+            582.798
+          ],
+          [
+            86.801,
+            569.406,
+            105.365,
+            582.798
+          ],
+          [
+            107.945,
+            569.406,
+            137.477,
+            582.798
+          ],
+          [
+            140.057,
+            569.406,
+            152.993,
+            582.798
+          ],
+          [
+            155.573,
+            569.406,
+            194.657,
+            582.798
+          ],
+          [
+            197.237,
+            569.406,
+            210.833,
+            582.798
+          ],
+          [
+            213.413,
+            569.406,
+            231.977,
+            582.798
+          ],
+          [
+            234.557,
+            569.406,
+            284.381,
+            582.798
+          ]
+        ]
+      },
+      "evidence": [],
+      "question_results": [],
+      "review": {
+        "reason": "No excerpt documents acceptance on 20 April 2026; evidence shows 23 February 2024 and 26 September 2025 acceptances only.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Do the supplied 2024 and 2025 annual reports or September 2025 announcement independently verify that EGL Tours accepted a renewed facility offer on 20 April 2026?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "egl-facility-line-46500k",
+      "parent_claim_id": "facility-terms",
+      "content": "the general banking facilities (being an invoice financing \nloan, bank guarantee and a revolving loan of up to HK$45,000,000 and corporate credit card \nof up to HK$1,500,000) in the aggregate amount of HK$46,500,000",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 1,
+        "block": 6,
+        "bbox": [
+          56.693,
+          553.406,
+          541.948,
+          646.798
+        ],
+        "rects": [
+          [
+            242.622,
+            585.406,
+            541.855,
+            598.798
+          ],
+          [
+            56.693,
+            601.406,
+            541.887,
+            614.798
+          ],
+          [
+            56.693,
+            617.406,
+            412.937,
+            630.798
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_ar_2025_en-p48-b18",
+          "support_relation": "review_evidence",
+          "quote": "the general\nbanking facilities (being an invoice financing loan, bank\nguarantee and a revolving loan of up to HK$45,000,000\nand corporate credit card of up to HK$1,500,000) in the\naggregate amount of HK$46,500,000"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "e1 confirms the HK$46,500,000 facilities comprising HK$45,000,000 revolving/invoice/guarantee and HK$1,500,000 corporate credit card for EGL Tours.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": {
+        "facility_sublimit_sum": {
+          "status": "pass",
+          "claim_value": "46500000",
+          "observed_value": "46500000",
+          "currency": "HKD",
+          "formula": "45,000,000 (revolving/invoice/guarantee) + 1,500,000 (card)",
+          "tool_run_id": "267daa3e2a93aec516747e1f2ded56e4145752ea04c1fbe604cc472ed81d8065",
+          "locator": {
+            "document_id": "egl_ar_2025_en.pdf",
+            "page": 48,
+            "raw_value": "HK$45,000,000 + HK$1,500,000 = HK$46,500,000 (2024 Facility Letter continuity)"
+          }
+        }
+      },
+      "calculation_trace_ids": [
+        "267daa3e2a93aec516747e1f2ded56e4145752ea04c1fbe604cc472ed81d8065"
+      ],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "supports",
+        "review_relation": "supports",
+        "review_status": "assessed",
+        "counter_assessment": "supports",
+        "first_pass": {
+          "decision": "Verified"
+        }
+      },
+      "question": "Do the prior annual reports confirm the predecessor HK$46,500,000 general banking facilities (up to HK$45,000,000 revolving/invoice/guarantee plus HK$1,500,000 corporate credit card)?",
+      "claim_type": "financial_history",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "egl-guarantor-parent",
+      "parent_claim_id": "facility-security",
+      "content": "The 2026 Facility Letter was countersigned by the Company as a guarantor or security \nprovider.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 1,
+        "block": 7,
+        "bbox": [
+          56.693,
+          665.406,
+          541.613,
+          694.798
+        ],
+        "rects": [
+          [
+            56.693,
+            665.406,
+            79.348,
+            678.798
+          ],
+          [
+            82.648,
+            665.406,
+            110.848,
+            678.798
+          ],
+          [
+            114.148,
+            665.406,
+            156.381,
+            678.798
+          ],
+          [
+            159.681,
+            665.406,
+            193.377,
+            678.798
+          ],
+          [
+            196.677,
+            665.406,
+            219.217,
+            678.798
+          ],
+          [
+            222.517,
+            665.406,
+            297.313,
+            678.798
+          ],
+          [
+            300.613,
+            665.406,
+            316.261,
+            678.798
+          ],
+          [
+            319.561,
+            665.406,
+            338.22,
+            678.798
+          ],
+          [
+            341.52,
+            665.406,
+            393.401,
+            678.798
+          ],
+          [
+            396.701,
+            665.406,
+            410.345,
+            678.798
+          ],
+          [
+            413.645,
+            665.406,
+            422.273,
+            678.798
+          ],
+          [
+            425.573,
+            665.406,
+            477.641,
+            678.798
+          ],
+          [
+            480.941,
+            665.406,
+            494.585,
+            678.798
+          ],
+          [
+            497.885,
+            665.406,
+            541.613,
+            678.798
+          ],
+          [
+            56.693,
+            681.406,
+            101.909,
+            694.798
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_ar_2025_en-p48-b18",
+          "support_relation": "review_evidence",
+          "quote": "The 2024 Facility Letter was\ncountersigned by the Company as a guarantor or security\nprovider."
+        },
+        {
+          "evidence_id": "egl_20250926-p1-b6",
+          "support_relation": "review_evidence",
+          "quote": "On 26 September 2025, the Borrower (as borrower) and the Company (as guarantor or\nsecurity provider), accepted a revised offer from the Bank in respect of the Facilities."
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Evidence addresses the 2024 Facility Letter and a 2025 facility letter of HK$36,000,000, not a 2026 Facility Letter for HK$46,500,000 countersigned by the Company.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Do the 2024 and 2025 annual reports confirm that EGL Holdings Company Limited countersigned the HK$46,500,000 facility letter as guarantor or security provider?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "egl-review-date-2026",
+      "parent_claim_id": "facility-terms",
+      "content": "Pursuant to the 2026 Facility Letter, the 2026 Facilities are subject to review of the Bank by \n31 December 2026.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 1,
+        "block": 8,
+        "bbox": [
+          56.693,
+          713.406,
+          541.901,
+          742.798
+        ],
+        "rects": [
+          [
+            56.693,
+            713.406,
+            541.901,
+            726.798
+          ],
+          [
+            56.693,
+            729.406,
+            156.401,
+            742.798
+          ]
+        ]
+      },
+      "evidence": [],
+      "question_results": [],
+      "review": {
+        "reason": "No excerpt mentions a 2026 Facility Letter or Bank review of 2026 Facilities by 31 December 2026; e10 concerns the 2025 Facility Letter and 2025 Facilities.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Do the supplied 2024/2025 annual reports or September 2025 announcement confirm that the renewed 2026 Facilities are subject to Bank review by 31 December 2026?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "egl-yuen-passed-away",
+      "parent_claim_id": "covenant-governance",
+      "content": "the late Mr. Yuen Man Ying (“Mr. Yuen”) who passed away on \n31 August 2025",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 2,
+        "block": 5,
+        "bbox": [
+          56.693,
+          326.65,
+          542.268,
+          404.042
+        ],
+        "rects": [
+          [
+            219.121,
+            342.65,
+            541.937,
+            356.042
+          ],
+          [
+            56.693,
+            358.65,
+            137.727,
+            372.042
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_ar_2025_en-p61-b33",
+          "support_relation": "review_evidence",
+          "quote": "Man Ying passed away on 31 August 2025."
+        },
+        {
+          "evidence_id": "egl_ar_2025_en-p58-b33",
+          "support_relation": "review_evidence",
+          "quote": "Man Ying until his passing on 31 August 2025."
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Excerpts from the 2025 Annual Report state Mr. Yuen Man Ying passed away on 31 August 2025.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "supports",
+        "review_relation": "supports",
+        "review_status": "assessed",
+        "counter_assessment": "supports",
+        "first_pass": {
+          "decision": "Verified"
+        }
+      },
+      "question": "Does the 2025 Annual Report confirm that Mr. Yuen Man Ying passed away on 31 August 2025?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "egl-covenants-continuity",
+      "parent_claim_id": "covenant-governance",
+      "content": "the terms of the undertakings as set out in paragraphs (a) to (c) above are in \nsubstantially the same terms as those corresponding undertakings as in the facilities granted in \n2021, 2022, 2023 and 2024.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 2,
+        "block": 5,
+        "bbox": [
+          56.693,
+          326.65,
+          542.268,
+          404.042
+        ],
+        "rects": [
+          [
+            145.191,
+            358.65,
+            541.934,
+            372.042
+          ],
+          [
+            56.693,
+            374.65,
+            542.268,
+            388.042
+          ],
+          [
+            56.693,
+            390.65,
+            199.721,
+            404.042
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_ar_2025_en-p48-b24",
+          "support_relation": "review_evidence",
+          "quote": "not less than 45%\nbeneficial shareholding of EGL Tours"
+        },
+        {
+          "evidence_id": "egl_20250926-p2-b3",
+          "support_relation": "review_evidence",
+          "quote": "not less than 45% beneficial shareholding in\nthe Group"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Excerpts show a 45% family shareholding covenant but not the management control, 51% Evergloss, or confirmation that 2024/2025 reports state these are substantially the same as 2021-2024 facilities.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Do the 2024 and 2025 annual reports confirm that the prior banking facility covenants required Huen/Leung/Lee management control, >=45% family shareholding in the Borrower, and >=51% Evergloss shareholding in the Company?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "egl-overriding-demand",
+      "parent_claim_id": "facility-security",
+      "content": "the Bank has the overriding right at any time to require \nthe Borrower to immediately make payment and/or cash collateralisation of all or any sums \nactually or contingently owing to the Bank under the 2026 Facilities.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 2,
+        "block": 6,
+        "bbox": [
+          56.693,
+          422.65,
+          541.963,
+          468.042
+        ],
+        "rects": [
+          [
+            249.378,
+            422.65,
+            541.963,
+            436.042
+          ],
+          [
+            56.693,
+            438.65,
+            541.888,
+            452.042
+          ],
+          [
+            56.693,
+            454.65,
+            409.926,
+            468.042
+          ]
+        ]
+      },
+      "evidence": [],
+      "question_results": [],
+      "review": {
+        "reason": "No excerpt mentions the HK$46,500,000 facility or a 2026 Facilities overriding right; e7/e9 concern 2024 Facilities and e11 concerns 2025 Facilities, so the specific facility and term are not evidenced.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": {
+        "ar2025_cash_vs_current_bank_debt": {
+          "status": "pass",
+          "claim_value": "Cash HK$152,841k vs Current Bank Borrowings HK$51,252k",
+          "observed_value": "+HK$101,589k cash headroom over 1-yr bank debt (note HK$50M balance covenant)",
+          "currency": "HKD",
+          "formula": "Cash at banks and on hand (152,841k) - Current bank borrowings (51,252k)",
+          "tool_run_id": "44edc506ff20681c30b4c09a29f372c06dadf76d9633d4d6634068b428a13cbb",
+          "locator": {
+            "document_id": "egl_ar_2025_en.pdf",
+            "page": 92,
+            "raw_value": "Cash 152,841k vs Current Bank Borrowings 51,252k (SHA 4190a44cc6)"
+          }
+        }
+      },
+      "calculation_trace_ids": [
+        "44edc506ff20681c30b4c09a29f372c06dadf76d9633d4d6634068b428a13cbb"
+      ],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Do the annual reports confirm that the HK$46,500,000 facility grants the Bank an overriding right to demand immediate payment and/or cash collateralisation at any time?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "egl-evergloss-6003",
+      "parent_claim_id": "ownership-covenant",
+      "content": "Evergloss holds 301,642,000 shares of the Company \n(the “Shares”), representing approximately 60.03% of the entire issued share capital of \nthe Company",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 2,
+        "block": 7,
+        "bbox": [
+          56.693,
+          486.65,
+          541.937,
+          708.042
+        ],
+        "rects": [
+          [
+            267.437,
+            486.65,
+            541.816,
+            500.042
+          ],
+          [
+            56.693,
+            502.65,
+            79.769,
+            516.042
+          ],
+          [
+            83.081,
+            502.05,
+            141.846,
+            516.042
+          ],
+          [
+            145.146,
+            502.65,
+            211.854,
+            516.042
+          ],
+          [
+            215.154,
+            502.65,
+            292.242,
+            516.042
+          ],
+          [
+            295.542,
+            502.65,
+            337.338,
+            516.042
+          ],
+          [
+            340.638,
+            502.65,
+            354.306,
+            516.042
+          ],
+          [
+            357.606,
+            502.65,
+            376.314,
+            516.042
+          ],
+          [
+            379.615,
+            502.65,
+            412.099,
+            516.042
+          ],
+          [
+            415.399,
+            502.65,
+            450.559,
+            516.042
+          ],
+          [
+            453.859,
+            502.65,
+            483.967,
+            516.042
+          ],
+          [
+            487.267,
+            502.65,
+            524.791,
+            516.042
+          ],
+          [
+            528.091,
+            502.65,
+            541.759,
+            516.042
+          ],
+          [
+            56.693,
+            518.65,
+            125.453,
+            532.042
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_20250926-p2-b7",
+          "support_relation": "review_evidence",
+          "quote": "Evergloss Management Group Company Limited\n(“ Evergloss ”) holds 301,642,000 shares of the Company (the “ Shares ”), representing\napproximately 60.03% of the entire issued share capital of the Company"
+        },
+        {
+          "evidence_id": "egl_ar_2024_en-p49-b23",
+          "support_relation": "review_evidence",
+          "quote": "耀騰管理\n實益擁有人\n301,642,000\n60.03%"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Excerpts state Evergloss holds 301,642,000 shares (~60.03%) of EGL Holdings' issued share capital, matching the claim.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "supports",
+        "review_status": "assessed",
+        "counter_assessment": "supports",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Does the 2025 Annual Report confirm that Evergloss Management Group Company Limited holds 301,642,000 shares representing approximately 60.03% of the issued share capital of EGL Holdings?",
+      "claim_type": "financial_history",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "egl-evergloss-8506-jimmy",
+      "parent_claim_id": "ownership-covenant",
+      "content": "Ms. Lee, Ms. Yuen, Kwok Lai Holdings Limited (the shares of which are 100% held by \n\nMr. Huen) (“Kwok Lai”), Mr. Leung and Mr. Leung Chun Wing Jimmy (son of Mr. Leung) \nin aggregate hold 28,196 shares of Evergloss, representing approximately 85.06% interests \nin Evergloss",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 2,
+        "block": 7,
+        "bbox": [
+          56.693,
+          486.65,
+          541.937,
+          708.042
+        ],
+        "rects": [
+          [
+            56.693,
+            550.65,
+            78.929,
+            564.042
+          ],
+          [
+            81.749,
+            550.65,
+            106.937,
+            564.042
+          ],
+          [
+            109.757,
+            550.65,
+            165.898,
+            564.042
+          ],
+          [
+            168.718,
+            550.65,
+            202.126,
+            564.042
+          ],
+          [
+            204.946,
+            550.65,
+            224.842,
+            564.042
+          ],
+          [
+            227.662,
+            550.65,
+            277.066,
+            564.042
+          ],
+          [
+            279.886,
+            550.65,
+            322.99,
+            564.042
+          ],
+          [
+            325.81,
+            550.65,
+            348.67,
+            564.042
+          ],
+          [
+            351.49,
+            550.65,
+            386.277,
+            564.042
+          ],
+          [
+            389.097,
+            550.65,
+            402.693,
+            564.042
+          ],
+          [
+            405.513,
+            550.65,
+            439.341,
+            564.042
+          ],
+          [
+            442.161,
+            550.65,
+            460.713,
+            564.042
+          ],
+          [
+            463.533,
+            550.65,
+            495.729,
+            564.042
+          ],
+          [
+            498.549,
+            550.65,
+            523.413,
+            564.042
+          ],
+          [
+            526.233,
+            550.65,
+            541.883,
+            564.042
+          ],
+          [
+            56.693,
+            566.65,
+            541.869,
+            580.042
+          ],
+          [
+            56.693,
+            582.65,
+            541.937,
+            596.042
+          ],
+          [
+            56.693,
+            598.65,
+            69.629,
+            612.042
+          ],
+          [
+            72.917,
+            598.65,
+            122.249,
+            612.042
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_20250926-p2-b7",
+          "support_relation": "review_evidence",
+          "quote": "Mr. Leung Chun Wing Jimmy (son of Mr. Leung), in aggregate hold 28,196 shares of\nEvergloss, representing approximately 85.06% interests in Evergloss"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "e1 is an announcement, not a 2024/2025 annual report, and does not state Mr. Leung Chun Wing Jimmy's individual holding; annual report excerpts lack the combined figure.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "supports",
+        "review_status": "assessed",
+        "counter_assessment": "supports",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Do the 2024 or 2025 annual reports disclose and verify Mr. Leung Chun Wing Jimmy's shareholding in Evergloss and the combined 28,196 shares (85.06% interest)?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "egl-directors-direct-shares",
+      "parent_claim_id": "ownership-covenant",
+      "content": "Likang holds 19,352,000 Shares, representing approximately 3.85% of \nthe entire issued share capital of the Company; (iv) Kwok Lai holds 16,728,000 Shares, \nrepresenting approximately 3.33% of the entire issued share capital of the Company",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 2,
+        "block": 7,
+        "bbox": [
+          56.693,
+          486.65,
+          541.937,
+          708.042
+        ],
+        "rects": [
+          [
+            158.261,
+            598.65,
+            197.057,
+            612.042
+          ],
+          [
+            200.345,
+            598.65,
+            230.849,
+            612.042
+          ],
+          [
+            234.137,
+            598.65,
+            294.137,
+            612.042
+          ],
+          [
+            297.425,
+            598.65,
+            337.517,
+            612.042
+          ],
+          [
+            340.805,
+            598.65,
+            406.721,
+            612.042
+          ],
+          [
+            410.009,
+            598.65,
+            486.233,
+            612.042
+          ],
+          [
+            489.521,
+            598.65,
+            525.016,
+            612.042
+          ],
+          [
+            528.304,
+            598.65,
+            541.9,
+            612.042
+          ],
+          [
+            56.693,
+            614.65,
+            75.257,
+            628.042
+          ],
+          [
+            78.353,
+            614.65,
+            110.477,
+            628.042
+          ],
+          [
+            113.573,
+            614.65,
+            148.373,
+            628.042
+          ],
+          [
+            151.469,
+            614.65,
+            181.289,
+            628.042
+          ],
+          [
+            184.385,
+            614.65,
+            221.477,
+            628.042
+          ],
+          [
+            224.573,
+            614.65,
+            238.169,
+            628.042
+          ],
+          [
+            241.265,
+            614.65,
+            259.829,
+            628.042
+          ],
+          [
+            262.925,
+            614.65,
+            318.149,
+            628.042
+          ],
+          [
+            321.245,
+            614.65,
+            342.473,
+            628.042
+          ],
+          [
+            345.569,
+            614.65,
+            378.977,
+            628.042
+          ],
+          [
+            382.073,
+            614.65,
+            401.969,
+            628.042
+          ],
+          [
+            405.065,
+            614.65,
+            435.569,
+            628.042
+          ],
+          [
+            438.665,
+            614.65,
+            498.665,
+            628.042
+          ],
+          [
+            501.76,
+            614.65,
+            541.852,
+            628.042
+          ],
+          [
+            56.693,
+            630.65,
+            122.609,
+            644.042
+          ],
+          [
+            125.633,
+            630.65,
+            201.857,
+            644.042
+          ],
+          [
+            204.881,
+            630.65,
+            240.377,
+            644.042
+          ],
+          [
+            243.401,
+            630.65,
+            256.997,
+            644.042
+          ],
+          [
+            260.021,
+            630.65,
+            278.585,
+            644.042
+          ],
+          [
+            281.609,
+            630.65,
+            313.733,
+            644.042
+          ],
+          [
+            316.757,
+            630.65,
+            351.557,
+            644.042
+          ],
+          [
+            354.581,
+            630.65,
+            384.401,
+            644.042
+          ],
+          [
+            387.425,
+            630.65,
+            424.517,
+            644.042
+          ],
+          [
+            427.541,
+            630.65,
+            441.137,
+            644.042
+          ],
+          [
+            444.161,
+            630.65,
+            462.725,
+            644.042
+          ],
+          [
+            465.749,
+            630.65,
+            514.038,
+            644.042
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_20250926-p2-b7",
+          "support_relation": "review_evidence",
+          "quote": "Likang holds\n19,352,000 Shares, representing approximately 3.85% of the entire issued share capital of the\nCompany; (iv) Kwok Lai holds 16,728,000 Shares, representing approximately 3.33% of the\nentire issued share capital of the Company"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "e1 states the exact shareholdings and percentages for Likang and Kwok Lai in the Company.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": null,
+      "question": "Does the 2025 Annual Report confirm that Likang holds 19,352,000 Shares (3.85%) and Kwok Lai holds 16,728,000 Shares (3.33%) of EGL Holdings?",
+      "claim_type": "financial_history",
+      "high_materiality": false
+    },
+    {
+      "claim_id": "egl-board-composition",
+      "parent_claim_id": "covenant-governance",
+      "content": "the Board comprises five Executive Directors, \nnamely Mr. Huen Kwok Chuen (Chairman), Ms. Yuen Ho Yee (Chief Executive Officer), \n\nMr. Leung Shing Chiu (Chief Financial Officer), Ms. Lee Po Fun (Chief Operation Officer) \nand Mr. Cheang Chuen Hon, and three Independent Non-executive Directors, namely \n\nMr. Chan Kim Fai, Mr. Lo Kam Cheung Patrick and Ms. Wong Lai Ming.",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 3,
+        "block": 5,
+        "bbox": [
+          54.77,
+          262.65,
+          543.795,
+          340.042
+        ],
+        "rects": [
+          [
+            274.806,
+            262.65,
+            543.306,
+            276.042
+          ],
+          [
+            54.77,
+            278.65,
+            543.548,
+            292.042
+          ],
+          [
+            54.77,
+            294.65,
+            543.614,
+            308.042
+          ],
+          [
+            54.77,
+            310.65,
+            543.795,
+            324.042
+          ],
+          [
+            54.77,
+            326.65,
+            436.071,
+            340.042
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_20250926-p3-b6",
+          "support_relation": "review_evidence",
+          "quote": "the Board comprises five Executive Directors, namely\nMr. Huen Kwok Chuen, Mr. Leung Shing Chiu, Ms. Lee Po Fun, Ms. Yuen Ho Yee and\nMr. Cheang Chuen Hon, and three Independent Non-executive Directors, namely Mr. Chan\nKim Fai, Mr. Lo Kam Cheung Patrick and Ms. Wong Lai Ming."
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "e1 lists the same five Executive Directors and three Independent Non-executive Directors as the claim.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": null,
+      "question": "Does the 2025 Annual Report confirm the same five Executive Directors (Huen Kwok Chuen, Yuen Ho Yee, Leung Shing Chiu, Lee Po Fun, Cheang Chuen Hon) and three Independent Non-executive Directors (Chan Kim Fai, Lo Kam Cheung Patrick, Wong Lai Ming)?",
+      "claim_type": "borrower_fact",
+      "high_materiality": false
+    }
+  ],
+  "evidence": {
+    "egl_20250926-p1-b5": {
+      "evidence_id": "egl_20250926-p1-b5",
+      "content": "References are made to the announcements of the Company dated 11 May 2018, 17 January\n2020, 12 July 2021, 10 May 2022 and 23 May 2023 (the “ Announcements ”) in relation\nto facilities (as revised and granted to the Group by the Bank from time to time) (the\n“ Facilities ”) granted by the Bank to EGL Tours Company Limited (a wholly-owned\nsubsidiary of the Company) (the “ Borrower ”). Unless the context requires otherwise,\nall capitalised terms in this announcement shall have the meanings given to them in the\nAnnouncements.",
+      "source_file": "egl_20250926.pdf",
+      "location": {
+        "page": 1,
+        "document_id": "ff5e9873126ed52874757cd52096c5c1f0a276a28a9c3f6662beff178c06da27",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          425.406,
+          542.018,
+          534.798
+        ],
+        "layout_type": "text_block",
+        "heading": ""
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0926/2025092600529.pdf#page=1"
+    },
+    "egl_ar_2025_en-p48-b18": {
+      "evidence_id": "egl_ar_2025_en-p48-b18",
+      "content": "(i)\nOn 23 February 2024, EGL Tours (as borrower) accepted\nthe further renewed and revised offer from a bank in respect\nof the general banking facilities previously granted to,\nand accepted by, EGL Tours in October 2018. Under the\nrenewed facility letter (the “2024 Facility Letter”), the general\nbanking facilities (being an invoice financing loan, bank\nguarantee and a revolving loan of up to HK$45,000,000\nand corporate credit card of up to HK$1,500,000) in the\naggregate amount of HK$46,500,000 (collectively, the “2024\nFacilities”) were renewed. The 2024 Facility Letter was\ncountersigned by the Company as a guarantor or security\nprovider.",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 48,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          292.677,
+          278.875,
+          564.034,
+          432.504
+        ],
+        "layout_type": "text_block",
+        "heading": "Report of the Directors"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=48"
+    },
+    "egl_20250926-p1-b6": {
+      "evidence_id": "egl_20250926-p1-b6",
+      "content": "On 26 September 2025, the Borrower (as borrower) and the Company (as guarantor or\nsecurity provider), accepted a revised offer from the Bank in respect of the Facilities. Under\nthe revised facility letter (the “ 2025 Facility Letter ”), general banking facilities including but\nnot limited to a revolving loan facility (the “ 2025 Revolving Loan Facility ”) and corporate\ncredit card(s) (the “ 2025 CCD ”) in the aggregate amount of HK$36,000,000 were granted to\nthe Borrower (collectively, the “ 2025 Facilities ”). The 2025 Revolving Loan Facility has no\nfixed term and is subject to periodic review of the Bank and the 2025 CCD is subject to the\nterms and conditions issued by the Bank’s card centre to the Borrower.",
+      "source_file": "egl_20250926.pdf",
+      "location": {
+        "page": 1,
+        "document_id": "ff5e9873126ed52874757cd52096c5c1f0a276a28a9c3f6662beff178c06da27",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          553.406,
+          541.939,
+          678.798
+        ],
+        "layout_type": "text_block",
+        "heading": ""
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0926/2025092600529.pdf#page=1"
+    },
+    "egl_ar_2025_en-p61-b33": {
+      "evidence_id": "egl_ar_2025_en-p61-b33",
+      "content": "Man Ying passed away on 31 August 2025. During his tenure,",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 61,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          270.0,
+          416.213,
+          541.328,
+          426.842
+        ],
+        "layout_type": "text_block",
+        "heading": "Corporate Governance Report"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=61"
+    },
+    "egl_ar_2025_en-p58-b33": {
+      "evidence_id": "egl_ar_2025_en-p58-b33",
+      "content": "Man Ying until his passing on 31 August 2025. With effect from",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 58,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          292.677,
+          442.552,
+          564.028,
+          453.181
+        ],
+        "layout_type": "text_block",
+        "heading": "Corporate Governance Report"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=58"
+    },
+    "egl_ar_2025_en-p48-b24": {
+      "evidence_id": "egl_ar_2025_en-p48-b24",
+      "content": "(b)\nMr. Yuen (deceased), Ms. Lee and their family\nmembers, Mr. Huen and his family members, Mr. Leung\nand his family members shall at all times collectively\nmaintain, directly or indirectly, not less than 45%\nbeneficial shareholding of EGL Tours; and",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 48,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          315.354,
+          551.875,
+          564.017,
+          614.504
+        ],
+        "layout_type": "text_block",
+        "heading": "Report of the Directors"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=48"
+    },
+    "egl_20250926-p2-b3": {
+      "evidence_id": "egl_20250926-p2-b3",
+      "content": "(b)\nthe Borrower shall ensure that Mr. Yuen, Ms. Lee and their family members, Mr. Huen\nand his family members, Mr. Leung and his family members shall at all times\ncollectively maintain, directly or indirectly, not less than 45% beneficial shareholding in\nthe Group; and",
+      "source_file": "egl_20250926.pdf",
+      "location": {
+        "page": 2,
+        "document_id": "ff5e9873126ed52874757cd52096c5c1f0a276a28a9c3f6662beff178c06da27",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          198.65,
+          541.897,
+          260.042
+        ],
+        "layout_type": "text_block",
+        "heading": ""
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0926/2025092600529.pdf#page=2"
+    },
+    "egl_20250926-p2-b7": {
+      "evidence_id": "egl_20250926-p2-b7",
+      "content": "As at the date of this announcement, (i) Evergloss Management Group Company Limited\n(“ Evergloss ”) holds 301,642,000 shares of the Company (the “ Shares ”), representing\napproximately 60.03% of the entire issued share capital of the Company; (ii) Likang\nLimited (“ Likang ”) (which is owned as to 33.33% each by Mr. Yuen’s estate, Mrs. Yuen\nand Ms. Yuen (daughter of the late Mr. Yuen and Mrs. Yuen)), Kwok Lai Holdings Limited\n(which is wholly-owned by Mr. Huen) (“ Kwok Lai ”), Mr. Leung, Ms. Lee, Ms. Yuen and\nMr. Leung Chun Wing Jimmy (son of Mr. Leung), in aggregate hold 28,196 shares of\nEvergloss, representing approximately 85.06% interests in Evergloss; (iii) Likang holds\n19,352,000 Shares, representing approximately 3.85% of the entire issued share capital of the\nCompany; (iv) Kwok Lai holds 16,728,000 Shares, representing approximately 3.33% of the\nentire issued share capital of the Company; (v) Mr. Huen holds 500,000 Shares, representing\napproximately 0.10% of the entire issued share capital of the Company; (vi) Mr. Leung holds\n7,216,000 Shares, representing approximately 1.44% of the entire issued share capital of the\nCompany; and (vii) Ms. Lee holds 656,000 Shares, representing approximately 0.13% of the\nentire issued share capital of the Company.",
+      "source_file": "egl_20250926.pdf",
+      "location": {
+        "page": 2,
+        "document_id": "ff5e9873126ed52874757cd52096c5c1f0a276a28a9c3f6662beff178c06da27",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          486.65,
+          542.023,
+          724.042
+        ],
+        "layout_type": "text_block",
+        "heading": ""
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0926/2025092600529.pdf#page=2"
+    },
+    "egl_ar_2024_en-p49-b23": {
+      "evidence_id": "egl_ar_2024_en-p49-b23",
+      "content": "耀騰管理\n實益擁有人\n301,642,000\n60.03%",
+      "source_file": "egl_ar_2024_en.pdf",
+      "location": {
+        "page": 49,
+        "document_id": "6a1d3c1b44b308c93e37e0980b47f59cc876dd5deccd8b19412e828a31a079ae",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          34.37,
+          440.631,
+          538.946,
+          466.353
+        ],
+        "layout_type": "text_block",
+        "heading": "Report of the Directors"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0425/2025042500579.pdf#page=49"
+    },
+    "egl_20250926-p3-b6": {
+      "evidence_id": "egl_20250926-p3-b6",
+      "content": "As at the date of this announcement, the Board comprises five Executive Directors, namely\nMr. Huen Kwok Chuen, Mr. Leung Shing Chiu, Ms. Lee Po Fun, Ms. Yuen Ho Yee and\nMr. Cheang Chuen Hon, and three Independent Non-executive Directors, namely Mr. Chan\nKim Fai, Mr. Lo Kam Cheung Patrick and Ms. Wong Lai Ming.",
+      "source_file": "egl_20250926.pdf",
+      "location": {
+        "page": 3,
+        "document_id": "ff5e9873126ed52874757cd52096c5c1f0a276a28a9c3f6662beff178c06da27",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          54.77,
+          262.65,
+          543.617,
+          324.042
+        ],
+        "layout_type": "text_block",
+        "heading": ""
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0926/2025092600529.pdf#page=3"
+    }
+  },
+  "sources": [
+    {
+      "file_name": "hkex_20260420.pdf",
+      "url": "sources/hkex_20260420.pdf",
+      "sha256": "759ee4aa984eb51e147dc1e12670b8b6f2bf06b8c827adb1e0cabb7e1a0570e1"
+    },
+    {
+      "file_name": "egl_ar_2025_en.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf",
+      "sha256": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832"
+    },
+    {
+      "file_name": "egl_20250926.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0926/2025092600529.pdf",
+      "sha256": "ff5e9873126ed52874757cd52096c5c1f0a276a28a9c3f6662beff178c06da27"
+    },
+    {
+      "file_name": "egl_ar_2024_en.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0425/2025042500579.pdf",
+      "sha256": "6a1d3c1b44b308c93e37e0980b47f59cc876dd5deccd8b19412e828a31a079ae"
+    }
+  ],
+  "display_language": "en",
+  "workflow": {
+    "report_origin": {
+      "kind": "HKEX Bank Credit Facility Report (Rule 13.18)",
+      "title": "EGL Holdings Company Limited (06882.HK) — HK$46.5M Bank Facility Acceptance Report (20 Apr 2026)",
+      "issuer_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf",
+      "date": "2026-04-20"
+    },
+    "claim_selection": "12 claims covering facility amounts, parent guarantee, demand clause, controlling-shareholder covenants, ownership shares, and board composition.",
+    "reviewed_claims": 12,
+    "supplemental_claims": [],
+    "claim_anchors": {
+      "egl-borrower-sub": {
+        "page": 1,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=1"
+      },
+      "egl-2026-acceptance-date": {
+        "page": 1,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=1"
+      },
+      "egl-facility-line-46500k": {
+        "page": 1,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=1"
+      },
+      "egl-guarantor-parent": {
+        "page": 1,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=1"
+      },
+      "egl-review-date-2026": {
+        "page": 1,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=1"
+      },
+      "egl-yuen-passed-away": {
+        "page": 2,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=2"
+      },
+      "egl-covenants-continuity": {
+        "page": 2,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=2"
+      },
+      "egl-overriding-demand": {
+        "page": 2,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=2"
+      },
+      "egl-evergloss-6003": {
+        "page": 2,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=2"
+      },
+      "egl-evergloss-8506-jimmy": {
+        "page": 2,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=2"
+      },
+      "egl-directors-direct-shares": {
+        "page": 2,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=2"
+      },
+      "egl-board-composition": {
+        "page": 3,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=3"
+      }
+    },
+    "notice": "HK real commercial bank credit facility disclosure (EGL Holdings 06882.HK) cross-checked against 419 pages of FY2024–FY2025 HKEX filings.",
+    "stages": [
+      {
+        "label": "Register sources",
+        "status": "Completed",
+        "detail": "3 supporting documents accepted and fingerprinted."
+      },
+      {
+        "label": "Prepare claims",
+        "status": "Completed",
+        "detail": "Claims linked to original report pages: 12. Supplemental checks: 0."
+      },
+      {
+        "label": "Retrieve evidence",
+        "status": "Completed",
+        "detail": "20,624 source passages or table rows indexed."
+      },
+      {
+        "label": "Verify and reconsider",
+        "status": "Completed",
+        "detail": "2 tool comparisons, 10 follow-up checks (10 with counter-evidence assessed), and 22 remote model requests."
+      },
+      {
+        "label": "Route decisions",
+        "status": "Completed",
+        "detail": "Claims decided: 6. Claims for human follow-up: 6."
+      }
+    ]
+  },
+  "overall_conclusion": {
+    "verdict": "CONDITIONAL CLEARANCE — CORE FACILITY & 60.03% COVENANT VERIFIED; BANK NAME & 3 SUBSEQUENT/MINOR ITEMS ABSTAINED",
+    "summary": "Against 419 pages of EGL Holdings' FY2024–FY2025 HKEX filings, core pre-existing facility structure (HK$45.0M revolving/invoice/guarantee + HK$1.5M card = HK$46.5M), parent guarantee, overriding demand clause, Evergloss 301,642,000-share (60.03%) holding, director shareholdings, and Mr. Yuen Man Ying's 31 Aug 2025 passing are verified. Subsequent 20 April 2026 signing/31 Dec 2026 review date, non-director Jimmy Leung's 839 Evergloss shares, and unnamed Bank identity/interest margin remain outside published annual report disclosures.",
+    "key_findings": [
+      "HK$45.0M + HK$1.5M = HK$46.5M general banking facility structure matches FY2025 Annual Report p.48 Rule 13.21 disclosure.",
+      "Evergloss 60.03% shareholding (301,642,000 Shares) confirmed in AR2025 p.45, clearing the >=51% bank covenant.",
+      "Note 25 (AR2025 p.168-170) shows HK$218,692k total secured bank borrowings (1.81%–4.66% EIR; JPY TIBOR loans + HK$10M HIBOR+1.5% 30-day facility) against HK$348,427k PPE & HK$4,495k pledged cash."
+    ],
+    "risk_flags": [
+      "Liquidity pressure under demand clause: Net current liabilities widened to HK$179,314k at end-2025 (current ratio 0.585x; HK$90,532k related-company loan became current + HK$51,252k current bank borrowings).",
+      "Separate HK$36.0M facility covenant (26 Sep 2025 / AR2025 p.49) requires >=HK$50.0M average bank deposit balance alongside Great Port Ltd (vs HK$152.84M Group cash).",
+      "Lender identity & pricing omitted: Disclosure names 'the Bank' generically without interest spread or specific collateral charge document.",
+      "Unverified 839 Evergloss shares (difference between 28,196 total and 27,357 Director shares in AR2025 p.44) attributed to non-director Mr. Leung Chun Wing Jimmy."
+    ],
+    "approval_recommendation": "Accept verified ownership, parent guarantee, and HK$46.5M facility continuity; obtain executed 20 April 2026 HSBC/bank Facility Letter copy, Evergloss register confirming Jimmy Leung's 839 shares, and consolidated HK$50M minimum-balance liquidity buffer confirmation."
+  },
+  "available_cases": [
+    {
+      "id": "hk-bank-credit-memo-egl-2026",
+      "label": "HK Bank Credit Proposal (EN / Memo)",
+      "url": "dd-cases/credit-memo-dd-report.json"
+    },
+    {
+      "id": "egl-2026-hk-bank-facility",
+      "label": "EGL 2026 HKEX Facility (06882.HK)",
+      "url": "dd-cases/egl-dd-report.json"
+    },
+    {
+      "id": "hkmc-native-credit-pdf",
+      "label": "HKMC Credit Rating (EN / HK)",
+      "url": "dd-cases/hkmc-dd-report.json"
+    }
+  ]
+}

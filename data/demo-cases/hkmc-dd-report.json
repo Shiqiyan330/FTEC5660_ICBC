@@ -1,0 +1,1855 @@
+{
+  "schema_version": "2.0",
+  "case_id": "hkmc-native-credit-pdf",
+  "report": {
+    "file_name": "lianhe-hkmc-2025-10-17-confirmed.pdf",
+    "title": " \nRating Report ",
+    "download_url": "https://www.hkmc.com.hk/eng/investor_relations/annual_reports.html",
+    "file_type": "pdf",
+    "pdf_url": "sources/lianhe-hkmc-2025-10-17-confirmed.pdf",
+    "page_sizes": {
+      "1": {
+        "width": 595.32,
+        "height": 841.92
+      },
+      "2": {
+        "width": 595.32,
+        "height": 841.92
+      },
+      "3": {
+        "width": 595.32,
+        "height": 841.92
+      }
+    }
+  },
+  "paragraphs": [
+    {
+      "paragraph": 1,
+      "page": 1,
+      "block": 1,
+      "bbox": [
+        444.79,
+        31.71,
+        554.704,
+        71.378
+      ],
+      "content": " \nRating Report ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 2,
+      "page": 1,
+      "block": 3,
+      "bbox": [
+        191.42,
+        71.655,
+        554.602,
+        97.141
+      ],
+      "content": "17 October 2025  \n ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 3,
+      "page": 1,
+      "block": 4,
+      "bbox": [
+        38.16,
+        99.724,
+        529.713,
+        122.068
+      ],
+      "content": "The Hong Kong Mortgage Corporation Limited \n ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 4,
+      "page": 1,
+      "block": 5,
+      "bbox": [
+        18.96,
+        181.955,
+        62.25,
+        192.044
+      ],
+      "content": "Summary ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 5,
+      "page": 1,
+      "block": 6,
+      "bbox": [
+        191.42,
+        153.846,
+        555.709,
+        204.552
+      ],
+      "content": "Lianhe Ratings Global Limited (“Lianhe Global”) has affirmed ‘AA+’ global \nscale Long-term Issuer Credit Rating of The Hong Kong Mortgage \nCorporation Limited (“HKMC” or “the company”); Issuer Rating Outlook \nStable ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 6,
+      "page": 1,
+      "block": 7,
+      "bbox": [
+        18.96,
+        197.315,
+        111.482,
+        207.35
+      ],
+      "content": "Issuer Rating \nAA+ ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 7,
+      "page": 1,
+      "block": 8,
+      "bbox": [
+        18.96,
+        210.875,
+        119.762,
+        220.91
+      ],
+      "content": "Outlook \nStable ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 8,
+      "page": 1,
+      "block": 9,
+      "bbox": [
+        18.96,
+        225.275,
+        139.202,
+        235.31
+      ],
+      "content": "Location \nHong Kong ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 9,
+      "page": 1,
+      "block": 10,
+      "bbox": [
+        191.42,
+        224.0,
+        249.506,
+        237.38
+      ],
+      "content": "Summary ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 10,
+      "page": 1,
+      "block": 11,
+      "bbox": [
+        18.96,
+        238.835,
+        161.282,
+        262.31
+      ],
+      "content": "Industry \nNBFI \nDate \n17 October 2025 ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 11,
+      "page": 1,
+      "block": 13,
+      "bbox": [
+        191.42,
+        245.675,
+        555.4,
+        372.74
+      ],
+      "content": "The Issuer Credit Rating reflects a high possibility that the Government of the Hong Kong \nSpecial Administrative Region (“Hong Kong government”) would provide very strong support \nto HKMC if needed, in light of its full ownership of HKMC, HKMC’s strategic importance with \nstrong policy role in promoting the stability of the banking sector, wider home ownership and \nthe development of the local debt market and retirement planning market, and the linkage \nbetween the Hong Kong government and HKMC, including appointment of directors in \nHKMC’s board of directors (“BOD”) and the senior management, strategic alignment, major \ninvestment and financing plan decisions and ongoing government support, etc. In addition, \nthe Hong Kong government may face significant negative impact on its reputation and \nfinancing activities if HKMC encounters any operational and financial difficulties.  ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 12,
+      "page": 1,
+      "block": 14,
+      "bbox": [
+        191.42,
+        381.665,
+        555.02,
+        404.78
+      ],
+      "content": "The Stable Outlook reflects our expectation that HKMC’s strategic importance would remain \nintact while the Hong Kong government will continue to ensure HKMC’s stable operation. ",
+      "claim_ids": [
+        "hkmc-strategic-outlook"
+      ]
+    },
+    {
+      "paragraph": 13,
+      "page": 1,
+      "block": 15,
+      "bbox": [
+        191.42,
+        422.99,
+        289.466,
+        436.37
+      ],
+      "content": "Rating Rationale ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 14,
+      "page": 1,
+      "block": 16,
+      "bbox": [
+        191.42,
+        444.665,
+        555.442,
+        506.8
+      ],
+      "content": "Hong Kong Government’s Ownership and Supervision: The Hong Kong government \nholds the full ownership of HKMC via the Exchange Fund. The Hong Kong government has \nstrong supervision over the company. The Hong Kong government has a very broad \nrepresentation in HKMC's BOD. All of the directors in HKMC’s BOD and senior management \nwere appointed by the Hong Kong government at end-2024.  ",
+      "claim_ids": [
+        "hkmc-ownership",
+        "hkmc-bod-appointment"
+      ]
+    },
+    {
+      "paragraph": 15,
+      "page": 1,
+      "block": 17,
+      "bbox": [
+        191.42,
+        515.725,
+        555.442,
+        629.8
+      ],
+      "content": "Strategic Importance and Strategic Alignment: HKMC carries out important functions for \nthe Hong Kong government, including the promotion of stability of the banking sector, wider \nhome ownership and the development of local debt market and retirement planning market. \nHKMC acquired mortgage assets to provide liquidity to the market. In order to help potential \nhomebuyers for their property purchase, HKMC offers the Mortgage Insurance Programme \nwhich forms an integral part of mortgage financing in Hong Kong. Also, in order to broaden \nand diversify HKMC’s funding base and facilitate the development of local debt market, \nHKMC raised debts under its multi-currency Medium Term Note Programme. Therefore, \nHKMC has strong alignment with the Hong Kong government's strategic planning.  ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 16,
+      "page": 1,
+      "block": 18,
+      "bbox": [
+        191.42,
+        638.725,
+        555.421,
+        674.83
+      ],
+      "content": "Given HKMC’s close link with the Hong Kong government, any default by HKMC would \nmaterially endanger the continued provision of its services to the local economy and \nsignificantly impair the borrowing capacity of the Hong Kong government. ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 17,
+      "page": 1,
+      "block": 19,
+      "bbox": [
+        191.42,
+        683.755,
+        555.427,
+        745.746
+      ],
+      "content": "Ongoing Government Support: Hong Kong government provides strong and stable \nsupport to HKMC, as demonstrated by the capital injection of HKD12 billion in 2024, capital \ncommitment for various guarantee schemes which are undertaken by HKMC but guaranteed \nby the government, as well as increasing Revolving Credit Facility to HKD80 billion from \nHKD30 billion in 2020. ",
+      "claim_ids": [
+        "hkmc-capital-injection",
+        "hkmc-rcf-80b"
+      ]
+    },
+    {
+      "paragraph": 18,
+      "page": 1,
+      "block": 20,
+      "bbox": [
+        22.44,
+        611.994,
+        135.003,
+        752.984
+      ],
+      "content": "Analysts \nToni Ho, CFA, FRM  \n[PHONE] \n[EMAIL] \n \nChris Cao \n[PHONE] \n[EMAIL] \n \nApplicable Criteria \nNon-Bank Financial Institutions \nCriteria (21 November 2023) ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 19,
+      "page": 1,
+      "block": 21,
+      "bbox": [
+        390.79,
+        794.06,
+        560.575,
+        804.186
+      ],
+      "content": " \n1 \n ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 20,
+      "page": 1,
+      "block": 22,
+      "bbox": [
+        5.4,
+        794.06,
+        260.885,
+        821.504
+      ],
+      "content": " \nwww.lhratingsglobal.com \nOctober 2025 \n \n ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 21,
+      "page": 2,
+      "block": 2,
+      "bbox": [
+        191.42,
+        38.19,
+        554.704,
+        93.301
+      ],
+      "content": " \nFinancial Institutions \n ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 22,
+      "page": 2,
+      "block": 3,
+      "bbox": [
+        191.42,
+        97.355,
+        555.376,
+        172.43
+      ],
+      "content": "Solid Capital Position with Prudent Risk Management Framework: HKMC recorded a \nhealthy capital adequacy ratio of 19.9% in 2024, which provided HKMC a solid capital base \nfor business development. Also, HKMC’s asset quality remains high as the credit risk would \neventually be borne by the Hong Kong government. HKMC mainly faces the market risks of \ninterest rate risk and asset-liability maturity mismatch risk, which are mainly managed by the \nprudent use of financial instruments, duration gap and maturity gap.  ",
+      "claim_ids": [
+        "hkmc-car-2024"
+      ]
+    },
+    {
+      "paragraph": 23,
+      "page": 2,
+      "block": 4,
+      "bbox": [
+        191.42,
+        181.355,
+        555.442,
+        243.35
+      ],
+      "content": "Strong and Stable Liquidity and Funding: There was no drawdown under the Revolving \nCredit Facility in 2024. Moreover, HKMC has smooth accessibility to the financing channels, \nas demonstrated by the continued success and increasing debt issuance scale over the \nyears. In 2024, HKMC issued debt securities in major currencies amounting to HKD103.5 \nbillion. ",
+      "claim_ids": [
+        "hkmc-rcf-no-drawdown",
+        "hkmc-debt-issued-2024"
+      ]
+    },
+    {
+      "paragraph": 24,
+      "page": 2,
+      "block": 5,
+      "bbox": [
+        191.42,
+        261.68,
+        305.546,
+        275.06
+      ],
+      "content": "Rating Sensitivities ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 25,
+      "page": 2,
+      "block": 6,
+      "bbox": [
+        191.42,
+        283.385,
+        555.442,
+        345.38
+      ],
+      "content": "We would consider downgrading HKMC’s rating if (1) there is perceived weakening in \nsupport from the Hong Kong government, particularly due to its reduced strategic \nimportance with diminished policy role or government functions, or (2) there is a significant \nreduction of the Hong Kong government’s ownership of HKMC, or (3) there is a downgrade \nin our internal credit assessment on the Hong Kong government.   ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 26,
+      "page": 2,
+      "block": 7,
+      "bbox": [
+        191.42,
+        354.425,
+        554.912,
+        377.42
+      ],
+      "content": "We would consider upgrading HKMC’s rating if there is an upgrade in our internal credit \nassessment on the Hong Kong government. ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 27,
+      "page": 2,
+      "block": 8,
+      "bbox": [
+        191.42,
+        395.63,
+        289.352,
+        409.01
+      ],
+      "content": "Company Profile ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 28,
+      "page": 2,
+      "block": 9,
+      "bbox": [
+        191.42,
+        417.425,
+        555.436,
+        505.48
+      ],
+      "content": "Established in March 1997, HKMC is wholly owned by the Hong Kong government through \nthe Exchange Fund. The missions of HKMC are to promote stability of the banking sector, \nwider home ownership, development of the local debt market and development of retirement \nplanning market. HKMC has three wholly-owned subsidiaries, namely HKMC Insurance \nLimited, HKMC Annuity Limited and HKMC Mortgage Management Limited. HKMC’s BOD \nhad 12 directors at end-2024. All of them were duly appointed by the shareholder, namely \nthe Hong Kong government. ",
+      "claim_ids": [
+        "hkmc-established-1997"
+      ]
+    },
+    {
+      "paragraph": 29,
+      "page": 2,
+      "block": 10,
+      "bbox": [
+        191.42,
+        520.285,
+        555.415,
+        647.44
+      ],
+      "content": "HKMC mainly engages in the following businesses activities: 1) purchase portfolios of \nmortgages or loans secured on properties or other collaterals situated in Hong Kong, 2) \nissue debt securities to investors, 3) provide mortgage insurance cover to banks in respect \nof mortgage loans and reverse mortgage loans originated by such banks and secured on \nresidential properties and other assets, 4) operate a platform for the Hong Kong government \nto provide financial guarantee cover to banks in respect of loans advanced to local non-\nlisted enterprises, including small and medium enterprises, 5) purchase and co-finance \ninfrastructure loans, and securitise the loans into marketable debt securities after \naccumulating a diversified infrastructure asset portfolio, and 6) offer life annuity products in \nor from Hong Kong. ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 30,
+      "page": 2,
+      "block": 12,
+      "bbox": [
+        390.79,
+        798.62,
+        560.575,
+        808.746
+      ],
+      "content": " \n2 \n ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 31,
+      "page": 2,
+      "block": 13,
+      "bbox": [
+        5.4,
+        798.62,
+        260.885,
+        826.064
+      ],
+      "content": " \nwww.lhratingsglobal.com \nOctober 2025 \n \n ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 32,
+      "page": 3,
+      "block": 2,
+      "bbox": [
+        191.42,
+        38.19,
+        554.704,
+        93.301
+      ],
+      "content": " \nFinancial Institutions \n ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 33,
+      "page": 3,
+      "block": 3,
+      "bbox": [
+        48.6,
+        111.44,
+        112.676,
+        124.82
+      ],
+      "content": "Disclaimer ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 34,
+      "page": 3,
+      "block": 4,
+      "bbox": [
+        48.6,
+        132.155,
+        561.07,
+        164.63
+      ],
+      "content": "Ratings (including credit ratings and other rating products) and research reports published by Lianhe Ratings Global Limited \n(“Lianhe Global” or “the Company” or “us”) are subject to certain terms and conditions. Please read these terms and conditions at \nthe Company’s website: www.lhratingsglobal.com ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 35,
+      "page": 3,
+      "block": 5,
+      "bbox": [
+        48.6,
+        173.675,
+        561.085,
+        217.31
+      ],
+      "content": "A rating is an opinion which addresses the creditworthiness of an entity or security or the assessment of an instrument. Ratings \nare not a recommendation or suggestion to buy, sell, or hold any security or instrument. Ratings do not address market price, \nmarketability, and/or suitability of any security nor its tax implications or consequences. Ratings may be subject to upgrades or \ndowngrades or withdrawal at any time for any reason at the sole discretion of Lianhe Global.  ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 36,
+      "page": 3,
+      "block": 6,
+      "bbox": [
+        48.6,
+        226.355,
+        561.052,
+        258.83
+      ],
+      "content": "All ratings are the products of a collective effort by accredited analysts through rigorous rating processes. No individual is solely \nresponsible for a rating. All ratings are derived by a rating committee vesting process. The individuals identified in the reports are \nsolely for contact purpose only.  ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 37,
+      "page": 3,
+      "block": 7,
+      "bbox": [
+        48.6,
+        267.875,
+        561.088,
+        367.34
+      ],
+      "content": "Lianhe Global conducts its rating services based on third-party information which we reasonably believe to be true. Lianhe Global \nrelies on information generally including audited financial statements, interviews, management discussion and analysis, relevant \nthird-party reports, and publicly available data sources to conduct our analysis and uses reasonable measures so that the \ninformation it uses in assigning a rating is of sufficient quality to support a credible rating. However, Lianhe Global has not \nconducted any audit, investigation, verification or due diligence. Lianhe Global does not guarantee the accuracy, correctness, \ntimeliness, and/or completeness of the information. Ratings may contain forward-looking opinions of Lianhe Global which may \ninclude forecasts about future events which by definition are subject to change and cannot be considered as facts. Please see \nLianhe Global’s website for the last rating action and the rating history. Please see Lianhe Global’s website for the methodologies \nused in determining ratings, further information on the meaning of each rating category, and the definition of default.  ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 38,
+      "page": 3,
+      "block": 8,
+      "bbox": [
+        48.6,
+        376.385,
+        561.073,
+        408.86
+      ],
+      "content": "Under no circumstances shall Lianhe Global, its directors, shareholders, employees, officers and/or representatives or any \nmember of the group of which Lianhe Global forms part be held liable to any party for any damage, loss, liability, cost, expense \nor fees in connection with any use of the information published by the Company.  ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 39,
+      "page": 3,
+      "block": 9,
+      "bbox": [
+        48.6,
+        417.905,
+        561.079,
+        450.38
+      ],
+      "content": "Lianhe Global receives compensation from issuers, underwriters, obligors, investors or principals for conducting rating services \nfor solicited ratings. An unsolicited rating is a rating that is initiated by the Company and not requested by the issuer, underwriters, \nobligors, investors or principals.  ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 40,
+      "page": 3,
+      "block": 10,
+      "bbox": [
+        48.6,
+        459.445,
+        561.076,
+        514.24
+      ],
+      "content": "Ratings included in any rating reports are disclosed to the rated entity (and/or its agents) prior to publishing. Rating reports and \nresearch reports published by Lianhe Global are not intended for distribution to, or use by, any person in any jurisdiction where \nsuch use would infringe local laws and regulations. Any user relying on information available through rating reports and research \nreports is responsible for consulting the relevant agencies or professionals accordingly to comply with the applicable local laws \nand regulations.  ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 41,
+      "page": 3,
+      "block": 11,
+      "bbox": [
+        48.6,
+        523.285,
+        561.088,
+        555.76
+      ],
+      "content": "All published rating reports and research reports are the intellectual property of Lianhe Global. Any reproduction, redistribution, \nor modification, in whole or part, in any form by any means is prohibited unless such user has obtained prior written consent from \nLianhe Global.  ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 42,
+      "page": 3,
+      "block": 12,
+      "bbox": [
+        48.6,
+        564.805,
+        560.377,
+        586.12
+      ],
+      "content": "Lianhe Global is a subsidiary of China Lianhe Credit Rating Co., Ltd. The rating committee of Lianhe Global has the ultimate \npower of interpretation of any methodology or process used in the Company’s independent ratings and research.  ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 43,
+      "page": 3,
+      "block": 13,
+      "bbox": [
+        48.6,
+        595.285,
+        246.392,
+        605.32
+      ],
+      "content": "Copyright ©  Lianhe Ratings Global Limited 2025. ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 44,
+      "page": 3,
+      "block": 16,
+      "bbox": [
+        390.79,
+        798.62,
+        560.575,
+        808.746
+      ],
+      "content": " \n3 \n ",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 45,
+      "page": 3,
+      "block": 17,
+      "bbox": [
+        5.4,
+        798.62,
+        260.885,
+        826.064
+      ],
+      "content": " \nwww.lhratingsglobal.com \nOctober 2025 \n \n ",
+      "claim_ids": []
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "paragraph": 1
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 2
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 3
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 4
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 5
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 6
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 7
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 8
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 9
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 10
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 11
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 12
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 13
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 14
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 15
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 16
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 17
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 18
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 19
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 20
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 21
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 22
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 23
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 24
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 25
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 26
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 27
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 28
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 29
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 30
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 31
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 32
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 33
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 34
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 35
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 36
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 37
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 38
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 39
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 40
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 41
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 42
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 43
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 44
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 45
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "hkmc-ownership",
+      "parent_claim_id": "rating-rationale",
+      "content": "The Hong Kong government \nholds the full ownership of HKMC via the Exchange Fund.",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 1,
+        "block": 16,
+        "bbox": [
+          191.42,
+          444.665,
+          555.442,
+          506.8
+        ],
+        "rects": [
+          [
+            436.51,
+            444.665,
+            555.388,
+            454.7
+          ],
+          [
+            191.42,
+            457.765,
+            420.712,
+            467.8
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "hkmc-fy2024-consolidated-statements-p176-b5",
+          "support_relation": "review_evidence",
+          "quote": "The Company and its wholly-owned subsidiaries are wholly\nowned by the Government for the account of the Exchange\nFund."
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Annual Report 2024 states the Company and wholly-owned subsidiaries are wholly owned by the Government for the account of the Exchange Fund, matching entity and period.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "supports",
+        "review_relation": "supports",
+        "review_status": "assessed",
+        "counter_assessment": "supports",
+        "first_pass": {
+          "decision": "Verified"
+        }
+      },
+      "question": "Does the Hong Kong government hold full ownership of HKMC via the Exchange Fund?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "hkmc-bod-appointment",
+      "parent_claim_id": "rating-rationale",
+      "content": "All of the directors in HKMC’s BOD and senior management \nwere appointed by the Hong Kong government at end-2024.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 1,
+        "block": 16,
+        "bbox": [
+          191.42,
+          444.665,
+          555.442,
+          506.8
+        ],
+        "rects": [
+          [
+            318.68,
+            483.685,
+            555.442,
+            493.72
+          ],
+          [
+            191.42,
+            496.765,
+            430.732,
+            506.8
+          ]
+        ]
+      },
+      "evidence": [],
+      "question_results": [],
+      "review": {
+        "reason": "The excerpts only contain the report title and page numbers; they lack any statement on appointment of directors or senior management.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Do the supplied annual report excerpts confirm that all directors in HKMC's BOD and senior management were appointed by the Hong Kong government at end-2024?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "hkmc-capital-injection",
+      "parent_claim_id": "rating-support",
+      "content": "the capital injection of HKD12 billion in 2024",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 1,
+        "block": 19,
+        "bbox": [
+          191.42,
+          683.755,
+          555.427,
+          745.746
+        ],
+        "rects": [
+          [
+            346.706,
+            696.715,
+            521.971,
+            706.75
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "hkmc-fy2024-consolidated-statements-p175-r21",
+          "support_relation": "review_evidence",
+          "quote": "Capital injection; 2024 12,000,000"
+        },
+        {
+          "evidence_id": "hkmc-fy2024-consolidated-statements-p7-r24",
+          "support_relation": "review_evidence",
+          "quote": "Proceeds from capital injection; 2024 12,000,000"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "HKMC 2024 annual report share capital note and cash flow statement show capital injection/proceeds of HK$12,000,000 thousand (HK$12 billion) in 2024.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "supports",
+        "review_relation": "supports",
+        "review_status": "assessed",
+        "counter_assessment": "supports",
+        "first_pass": {
+          "decision": "Verified"
+        }
+      },
+      "question": "Did the Hong Kong government inject HK$12 billion as share capital into HKMC in 2024?",
+      "claim_type": "financial_history",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "hkmc-rcf-80b",
+      "parent_claim_id": "rating-support",
+      "content": "increasing Revolving Credit Facility to HKD80 billion from \nHKD30 billion in 2020.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 1,
+        "block": 19,
+        "bbox": [
+          191.42,
+          683.755,
+          555.427,
+          745.746
+        ],
+        "rects": [
+          [
+            318.617,
+            722.755,
+            555.02,
+            732.79
+          ],
+          [
+            191.42,
+            735.711,
+            280.484,
+            745.746
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "hkmc-fy2024-consolidated-statements-p89-b18",
+          "support_relation": "review_evidence",
+          "quote": "HK$80 billion revolving\ncredit under the Revolving Credit Facility since 2020"
+        },
+        {
+          "evidence_id": "hkmc-fy2024-consolidated-statements-p176-b12",
+          "support_relation": "review_evidence",
+          "quote": "revolving credit facility of HK$80 billion to\nthe Company"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Excerpts confirm the HK$80 billion facility since 2020 but do not state it was increased from HK$30 billion in 2020.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Do the supplied excerpts confirm both that the Revolving Credit Facility was HK$80 billion and that it was increased from HK$30 billion in 2020?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "hkmc-car-2024",
+      "parent_claim_id": "rating-capital",
+      "content": "HKMC recorded a \nhealthy capital adequacy ratio of 19.9% in 2024",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 2,
+        "block": 3,
+        "bbox": [
+          191.42,
+          97.355,
+          555.376,
+          172.43
+        ],
+        "rects": [
+          [
+            480.1,
+            97.355,
+            555.376,
+            107.39
+          ],
+          [
+            191.42,
+            110.315,
+            380.314,
+            120.35
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "hkmc-fy2024-consolidated-statements-p101-r24",
+          "support_relation": "review_evidence",
+          "quote": "Capital Adequacy Ratio; 2024 19.9%"
+        },
+        {
+          "evidence_id": "hkmc-fy2024-financial-review-p2-b8",
+          "support_relation": "review_evidence",
+          "quote": "The capital adequacy ratio of the Group stood solid at\n19.9% (2023: 21.6%)"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Both excerpts state HKMC Group's 2024 capital adequacy ratio was 19.9%, matching entity, period and consolidated scope.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "supports",
+        "review_relation": "supports",
+        "review_status": "assessed",
+        "counter_assessment": "supports",
+        "first_pass": {
+          "decision": "Verified"
+        }
+      },
+      "question": "Did HKMC record a capital adequacy ratio of 19.9% in 2024?",
+      "claim_type": "derived_ratio",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "hkmc-rcf-no-drawdown",
+      "parent_claim_id": "rating-liquidity",
+      "content": "There was no drawdown under the Revolving \nCredit Facility in 2024.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 2,
+        "block": 4,
+        "bbox": [
+          191.42,
+          181.355,
+          555.442,
+          243.35
+        ],
+        "rects": [
+          [
+            371.47,
+            181.355,
+            555.4,
+            191.39
+          ],
+          [
+            191.42,
+            194.315,
+            279.632,
+            204.35
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "hkmc-fy2024-consolidated-statements-p176-b12",
+          "support_relation": "review_evidence",
+          "quote": "there was no outstanding balance\nand accrued interest as at 31 December 2024"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "e12 shows only zero outstanding balance at 31 December 2024, not absence of any drawdown during 2024; no excerpt documents full-year drawdown activity.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Do the supplied excerpts prove there was no drawdown at any time during 2024 under the Revolving Credit Facility (versus only zero year-end outstanding balance)?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "hkmc-debt-issued-2024",
+      "parent_claim_id": "rating-liquidity",
+      "content": "In 2024, HKMC issued debt securities in major currencies amounting to HKD103.5 \nbillion.",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 2,
+        "block": 4,
+        "bbox": [
+          191.42,
+          181.355,
+          555.442,
+          243.35
+        ],
+        "rects": [
+          [
+            219.104,
+            220.355,
+            555.442,
+            230.39
+          ],
+          [
+            191.42,
+            233.315,
+            217.034,
+            243.35
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "hkmc-fy2024-financial-review-p5-b7",
+          "support_relation": "review_evidence",
+          "quote": "In 2024, the Group issued HK$103.5 billion of debt securities"
+        },
+        {
+          "evidence_id": "hkmc-fy2024-consolidated-statements-p174-r26",
+          "support_relation": "review_evidence",
+          "quote": "2024 103,507,595"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "HKMC's 2024 consolidated report states issuance of HK$103.5 billion of debt securities, matching the claim; note e2 shows HK$103,507,595 thousand.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": null,
+      "question": "Did HKMC issue HK$103.5 billion of debt securities in 2024?",
+      "claim_type": "financial_history",
+      "high_materiality": false
+    },
+    {
+      "claim_id": "hkmc-established-1997",
+      "parent_claim_id": "company-profile",
+      "content": "Established in March 1997, HKMC is wholly owned by the Hong Kong government through \nthe Exchange Fund.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 2,
+        "block": 9,
+        "bbox": [
+          191.42,
+          417.425,
+          555.436,
+          505.48
+        ],
+        "rects": [
+          [
+            191.42,
+            417.425,
+            554.984,
+            427.46
+          ],
+          [
+            191.42,
+            430.385,
+            272.546,
+            440.42
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "hkmc-fy2024-consolidated-statements-p176-b5",
+          "support_relation": "review_evidence",
+          "quote": "The Company and its wholly-owned subsidiaries are wholly\nowned by the Government for the account of the Exchange\nFund."
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "e6 supports government ownership via the Exchange Fund, but no excerpt states the March 1997 establishment date.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "anomaly",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Was HKMC established in March 1997 and wholly owned by the Hong Kong government through the Exchange Fund?",
+      "claim_type": "borrower_fact",
+      "high_materiality": false
+    },
+    {
+      "claim_id": "hkmc-strategic-outlook",
+      "parent_claim_id": "rating-outlook",
+      "content": "HKMC’s strategic importance would remain \nintact",
+      "status": "Abstain",
+      "reason_code": "prospective",
+      "report_anchor": {
+        "page": 1,
+        "block": 14,
+        "bbox": [
+          191.42,
+          381.665,
+          555.02,
+          404.78
+        ],
+        "rects": [
+          [
+            381.671,
+            381.665,
+            555.02,
+            391.7
+          ],
+          [
+            191.42,
+            394.745,
+            212.984,
+            404.78
+          ]
+        ]
+      },
+      "evidence": [],
+      "question_results": [],
+      "review": {
+        "reason": "Forward-looking / prospective assessment requires human credit committee judgement.",
+        "required": true,
+        "next_check": "Assess the outlook or recommendation separately from the historical facts."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": null,
+      "question": "Will HKMC's strategic importance remain intact in the future?",
+      "claim_type": "forecast_or_recommendation",
+      "high_materiality": true
+    }
+  ],
+  "evidence": {
+    "hkmc-fy2024-consolidated-statements-p176-b5": {
+      "evidence_id": "hkmc-fy2024-consolidated-statements-p176-b5",
+      "content": "(a)\nThe Company and its wholly-owned subsidiaries are wholly\nowned by the Government for the account of the Exchange\nFund. During the year, the Group entered into or maintained\nmaterial transactions with the related parties as follows:",
+      "source_file": "hkmc-fy2024-consolidated-statements.pdf",
+      "location": {
+        "page": 176,
+        "document_id": "2ebe0802617dee3619544b4f9a36d3465b94a737bfafb339c700feb0b8a2fa0e",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          263.622,
+          181.781,
+          526.755,
+          228.419
+        ],
+        "layout_type": "text_block",
+        "heading": "31. Material related party transactions"
+      },
+      "url": "https://www.hkmc.com.hk/files/investor_relations/annual_reports/2024/e_financial_statements.pdf#page=176"
+    },
+    "hkmc-fy2024-consolidated-statements-p175-r21": {
+      "evidence_id": "hkmc-fy2024-consolidated-statements-p175-r21",
+      "content": "30. Share capital\n注資 Capital injection; 2024 12,000,000; 2023 2,500,000; HK$",
+      "source_file": "hkmc-fy2024-consolidated-statements.pdf",
+      "location": {
+        "page": 175,
+        "document_id": "2ebe0802617dee3619544b4f9a36d3465b94a737bfafb339c700feb0b8a2fa0e",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          93.541,
+          539.125,
+          547.087,
+          550.033
+        ],
+        "layout_type": "table_row",
+        "heading": "30. Share capital",
+        "section": "",
+        "cells": [
+          {
+            "period": "2024",
+            "value": "12,000,000",
+            "bbox": [
+              428.269,
+              539.125,
+              476.221,
+              550.033
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2023",
+            "value": "2,500,000",
+            "bbox": [
+              509.647,
+              539.386,
+              547.087,
+              550.033
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www.hkmc.com.hk/files/investor_relations/annual_reports/2024/e_financial_statements.pdf#page=175"
+    },
+    "hkmc-fy2024-consolidated-statements-p7-r24": {
+      "evidence_id": "hkmc-fy2024-consolidated-statements-p7-r24",
+      "content": "Consolidated Statement of Cash Flows\n注資所得款項 Proceeds from capital injection; 2024 12,000,000; 2023 2,500,000; HK$",
+      "source_file": "hkmc-fy2024-consolidated-statements.pdf",
+      "location": {
+        "page": 7,
+        "document_id": "2ebe0802617dee3619544b4f9a36d3465b94a737bfafb339c700feb0b8a2fa0e",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          79.857,
+          497.863,
+          547.074,
+          508.771
+        ],
+        "layout_type": "table_row",
+        "heading": "Consolidated Statement of Cash Flows",
+        "section": "已收上市投資股息 Dividend received from listed",
+        "cells": [
+          {
+            "period": "2024",
+            "value": "12,000,000",
+            "bbox": [
+              433.926,
+              497.863,
+              481.878,
+              508.771
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2023",
+            "value": "2,500,000",
+            "bbox": [
+              509.634,
+              498.124,
+              547.074,
+              508.771
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www.hkmc.com.hk/files/investor_relations/annual_reports/2024/e_financial_statements.pdf#page=7"
+    },
+    "hkmc-fy2024-consolidated-statements-p89-b18": {
+      "evidence_id": "hkmc-fy2024-consolidated-statements-p89-b18",
+      "content": "In addition, the Exchange Fund has committed to\nproviding the Group with a HK$80 billion revolving\ncredit under the Revolving Credit Facility since 2020,\nwhich enables the Group to maintain smooth operation\nunder exceptional circumstances, so that it can better\nfulfil its mandate to promote banking and financial\nstability in Hong Kong.",
+      "source_file": "hkmc-fy2024-consolidated-statements.pdf",
+      "location": {
+        "page": 89,
+        "document_id": "2ebe0802617dee3619544b4f9a36d3465b94a737bfafb339c700feb0b8a2fa0e",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          337.323,
+          284.948,
+          555.195,
+          373.57
+        ],
+        "layout_type": "text_block",
+        "heading": "綜合財務報表附註"
+      },
+      "url": "https://www.hkmc.com.hk/files/investor_relations/annual_reports/2024/e_financial_statements.pdf#page=89"
+    },
+    "hkmc-fy2024-consolidated-statements-p176-b12": {
+      "evidence_id": "hkmc-fy2024-consolidated-statements-p176-b12",
+      "content": "(iii)\nthe Monetary Authority through the Exchange Fund\nprovided a revolving credit facility of HK$80 billion to\nthe Company, and there was no outstanding balance\nand accrued interest as at 31 December 2024 (2023: nil\nfor both);",
+      "source_file": "hkmc-fy2024-consolidated-statements.pdf",
+      "location": {
+        "page": 176,
+        "document_id": "2ebe0802617dee3619544b4f9a36d3465b94a737bfafb339c700feb0b8a2fa0e",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          286.302,
+          409.76,
+          526.845,
+          468.395
+        ],
+        "layout_type": "text_block",
+        "heading": "31. Material related party transactions"
+      },
+      "url": "https://www.hkmc.com.hk/files/investor_relations/annual_reports/2024/e_financial_statements.pdf#page=176"
+    },
+    "hkmc-fy2024-consolidated-statements-p101-r24": {
+      "evidence_id": "hkmc-fy2024-consolidated-statements-p101-r24",
+      "content": "3.7. Capital management\n資本充足率 Capital Adequacy Ratio; 2024 19.9%; 2023 21.6%; HK$",
+      "source_file": "hkmc-fy2024-consolidated-statements.pdf",
+      "location": {
+        "page": 101,
+        "document_id": "2ebe0802617dee3619544b4f9a36d3465b94a737bfafb339c700feb0b8a2fa0e",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          116.22,
+          514.445,
+          547.086,
+          525.354
+        ],
+        "layout_type": "table_row",
+        "heading": "3.7. Capital management",
+        "section": "扣除： Deductions:",
+        "cells": [
+          {
+            "period": "2024",
+            "value": "19.9%",
+            "bbox": [
+              450.075,
+              514.445,
+              476.22,
+              525.354
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2023",
+            "value": "21.6%",
+            "bbox": [
+              523.704,
+              514.707,
+              547.086,
+              525.354
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www.hkmc.com.hk/files/investor_relations/annual_reports/2024/e_financial_statements.pdf#page=101"
+    },
+    "hkmc-fy2024-financial-review-p2-b8": {
+      "evidence_id": "hkmc-fy2024-financial-review-p2-b8",
+      "content": "The capital adequacy ratio of the Group stood solid at\n19.9% (2023: 21.6%) so as to preserve capital for business\ndevelopment. The respective solvency ratios of the\nGroup’s two insurance subsidiaries as at 31 December\n2024, calculated in accordance with Insurance (Valuation\nand Capital) Rules (Cap. 41R) under the new Risk-Based\nCapital regime effective from 1 July 2024, were about 4.0\ntimes for general insurance business and 1.7 times for\nannuity business, each well above the minimum regulatory\nrequirements.",
+      "source_file": "hkmc-fy2024-financial-review.pdf",
+      "location": {
+        "page": 2,
+        "document_id": "3e455e4f31d3a3310dbde90baebefb82456ee6774ad7be61a71f48af1a38d5c8",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          290.551,
+          508.703,
+          526.873,
+          636.314
+        ],
+        "layout_type": "text_block",
+        "heading": "Financial Review"
+      },
+      "url": "https://www.hkmc.com.hk/files/investor_relations/annual_reports/2024/e_financial_review.pdf#page=2"
+    },
+    "hkmc-fy2024-financial-review-p5-b7": {
+      "evidence_id": "hkmc-fy2024-financial-review-p5-b7",
+      "content": "Debt Securities Issued\nIn 2024, the Group issued HK$103.5 billion of debt securities\nunder the MTN Programme, including the HK$12 billion\ntriple-tranche Hong Kong dollar benchmark issuance\n(comprising HK$8 billion two-year, HK$3 billion five-year\nand HK$1 billion ten-year public bonds) and the third social\nbond issuance of approximately HK$23.8 billion equivalent\nin triple-currency (comprising HK$7 billion two-year, HK$8\nbillion five-year, CNH 2 billion seven-year and US$850\nmillion three-year bonds). All the non-Hong Kong dollar\ndebts issued under the MTN Programme were hedged\ninto Hong Kong dollars or US dollars. The Group continued\nto adopt a prudent pre-funding strategy, with the total\noutstanding balance of the debt securities maintained at\nHK$148.3 billion as at 31 December 2024 (2023: HK$161.7\nbillion).",
+      "source_file": "hkmc-fy2024-financial-review.pdf",
+      "location": {
+        "page": 5,
+        "document_id": "3e455e4f31d3a3310dbde90baebefb82456ee6774ad7be61a71f48af1a38d5c8",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          318.898,
+          387.226,
+          555.22,
+          594.57
+        ],
+        "layout_type": "text_block",
+        "heading": "Financial Position"
+      },
+      "url": "https://www.hkmc.com.hk/files/investor_relations/annual_reports/2024/e_financial_review.pdf#page=5"
+    },
+    "hkmc-fy2024-consolidated-statements-p174-r26": {
+      "evidence_id": "hkmc-fy2024-consolidated-statements-p174-r26",
+      "content": "29. Debt securities issued\n發行 Issuance; 2024 103,507,595; 2023 98,329,402; HK$",
+      "source_file": "hkmc-fy2024-consolidated-statements.pdf",
+      "location": {
+        "page": 174,
+        "document_id": "2ebe0802617dee3619544b4f9a36d3465b94a737bfafb339c700feb0b8a2fa0e",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          65.194,
+          578.579,
+          518.74,
+          589.487
+        ],
+        "layout_type": "table_row",
+        "heading": "29. Debt securities issued",
+        "section": "",
+        "cells": [
+          {
+            "period": "2024",
+            "value": "103,507,595",
+            "bbox": [
+              394.594,
+              578.579,
+              447.874,
+              589.487
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2023",
+            "value": "98,329,402",
+            "bbox": [
+              476.62,
+              578.84,
+              518.74,
+              589.487
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www.hkmc.com.hk/files/investor_relations/annual_reports/2024/e_financial_statements.pdf#page=174"
+    }
+  },
+  "sources": [
+    {
+      "file_name": "lianhe-hkmc-2025-10-17-confirmed.pdf",
+      "url": "sources/lianhe-hkmc-2025-10-17-confirmed.pdf",
+      "sha256": "25b576d2eefcfeefaed5826f90a510452a7658edbb59f9b66a4e37b91dab6095"
+    },
+    {
+      "file_name": "hkmc-fy2024-consolidated-statements.pdf",
+      "url": "https://www.hkmc.com.hk/files/investor_relations/annual_reports/2024/e_financial_statements.pdf",
+      "sha256": "2ebe0802617dee3619544b4f9a36d3465b94a737bfafb339c700feb0b8a2fa0e"
+    },
+    {
+      "file_name": "hkmc-fy2024-financial-review.pdf",
+      "url": "https://www.hkmc.com.hk/files/investor_relations/annual_reports/2024/e_financial_review.pdf",
+      "sha256": "3e455e4f31d3a3310dbde90baebefb82456ee6774ad7be61a71f48af1a38d5c8"
+    },
+    {
+      "file_name": "hkmc-fy2024-missions.pdf",
+      "url": "https://www.hkmc.com.hk/files/investor_relations/annual_reports/2024/e_missions.pdf",
+      "sha256": "e7a8d0728f6d40d829e0807c96567ca22abbd1a3c5e7e160b5a7c239b0a71915"
+    }
+  ],
+  "display_language": "en",
+  "workflow": {
+    "report_origin": {
+      "kind": "Public Credit Rating Report (HK)",
+      "title": "Lianhe Global Credit Assessment — Hong Kong Mortgage Corporation Limited (HKMC)",
+      "issuer_url": "https://www.hkmc.com.hk/eng/investor_relations/annual_reports.html",
+      "date": "2025-10-17"
+    },
+    "claim_selection": "9 atomic credit claims across ownership, capital support, liquidity facilities, debt issuance, corporate history, and outlook.",
+    "reviewed_claims": 9,
+    "supplemental_claims": [],
+    "claim_anchors": {
+      "hkmc-ownership": {
+        "page": 1,
+        "url": "https://www.hkmc.com.hk/eng/investor_relations/annual_reports.html#page=1"
+      },
+      "hkmc-bod-appointment": {
+        "page": 1,
+        "url": "https://www.hkmc.com.hk/eng/investor_relations/annual_reports.html#page=1"
+      },
+      "hkmc-capital-injection": {
+        "page": 1,
+        "url": "https://www.hkmc.com.hk/eng/investor_relations/annual_reports.html#page=1"
+      },
+      "hkmc-rcf-80b": {
+        "page": 1,
+        "url": "https://www.hkmc.com.hk/eng/investor_relations/annual_reports.html#page=1"
+      },
+      "hkmc-car-2024": {
+        "page": 2,
+        "url": "https://www.hkmc.com.hk/eng/investor_relations/annual_reports.html#page=2"
+      },
+      "hkmc-rcf-no-drawdown": {
+        "page": 2,
+        "url": "https://www.hkmc.com.hk/eng/investor_relations/annual_reports.html#page=2"
+      },
+      "hkmc-debt-issued-2024": {
+        "page": 2,
+        "url": "https://www.hkmc.com.hk/eng/investor_relations/annual_reports.html#page=2"
+      },
+      "hkmc-established-1997": {
+        "page": 2,
+        "url": "https://www.hkmc.com.hk/eng/investor_relations/annual_reports.html#page=2"
+      },
+      "hkmc-strategic-outlook": {
+        "page": 1,
+        "url": "https://www.hkmc.com.hk/eng/investor_relations/annual_reports.html#page=1"
+      }
+    },
+    "notice": "HK real-world native PDF demo (4/9 Verified, 5/9 Abstained with 100% precision and 0 overclaims).",
+    "stages": [
+      {
+        "label": "Register sources",
+        "status": "Completed",
+        "detail": "3 supporting documents accepted and fingerprinted."
+      },
+      {
+        "label": "Prepare claims",
+        "status": "Completed",
+        "detail": "Claims linked to original report pages: 9. Supplemental checks: 0."
+      },
+      {
+        "label": "Retrieve evidence",
+        "status": "Completed",
+        "detail": "8,422 source passages or table rows indexed."
+      },
+      {
+        "label": "Verify and reconsider",
+        "status": "Completed",
+        "detail": "0 tool comparisons, 7 follow-up checks (7 with counter-evidence assessed), and 15 remote model requests."
+      },
+      {
+        "label": "Route decisions",
+        "status": "Completed",
+        "detail": "Claims decided: 4. Claims for human follow-up: 5."
+      }
+    ]
+  },
+  "overall_conclusion": {
+    "verdict": "CONDITIONAL CLEARANCE — 4 VERIFIED, 5 BOUNDARY/SCOPE ABSTENTIONS",
+    "summary": "Core sovereign support and financial strength assertions (100% HKSAR Exchange Fund ownership, HK$12B 2024 capital injection, 19.9% CAR, HK$103.5B 2024 debt issuance) are verified directly against HKMC FY2024 statutory filings. Five boundary claims properly abstain where supporting excerpts omit BOD appointment records, 2020 RCF HK$30B baseline, intrayear drawdown logs, 1997 incorporation wording, or prospective credit judgements.",
+    "key_findings": [
+      "HKSAR Exchange Fund 100% ownership and HK$12B 2024 capital injection verified in HKMC FY2024 Statements.",
+      "CAR of 19.9% and HK$103.5B multi-currency debt issuance confirmed with zero numeric discrepancies.",
+      "Adversarial critic prevented false verification on 'no drawdown in 2024' (filings only prove zero year-end balance)."
+    ],
+    "risk_flags": [
+      "Corporate Governance report needed to verify 2024 BOD appointment claims.",
+      "2020 Annual Report needed to establish historical HK$30B RCF baseline before HK$80B increase.",
+      "Treasury ledger log needed to verify absence of intrayear RCF drawdowns beyond year-end zero balance."
+    ],
+    "approval_recommendation": "Approve reliance on sovereign support and FY2024 capitalization metrics; require credit officer attachment of 2020 RCF baseline and Corporate Governance section before final sign-off."
+  },
+  "available_cases": [
+    {
+      "id": "hk-bank-credit-memo-egl-2026",
+      "label": "HK Bank Credit Proposal (EN / Memo)",
+      "url": "dd-cases/credit-memo-dd-report.json"
+    },
+    {
+      "id": "egl-2026-hk-bank-facility",
+      "label": "EGL 2026 HKEX Facility (06882.HK)",
+      "url": "dd-cases/egl-dd-report.json"
+    },
+    {
+      "id": "hkmc-native-credit-pdf",
+      "label": "HKMC Credit Rating (EN / HK)",
+      "url": "dd-cases/hkmc-dd-report.json"
+    }
+  ]
+}

@@ -1,0 +1,3365 @@
+{
+  "schema_version": "2.0",
+  "case_id": "hk-bank-credit-memo-egl-2026",
+  "report": {
+    "file_name": "hk_bank_credit_proposal_egl_2026.pdf",
+    "title": "Hong Kong Corporate & Commercial Banking · Credit Risk Committee Paper (HKMA CR-G-2)",
+    "download_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf",
+    "file_type": "pdf",
+    "pdf_url": "sources/hk_bank_credit_proposal_egl_2026.pdf",
+    "page_sizes": {
+      "1": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "2": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "3": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "4": {
+        "width": 595.0,
+        "height": 842.0
+      }
+    }
+  },
+  "paragraphs": [
+    {
+      "paragraph": 1,
+      "page": 1,
+      "block": 1,
+      "bbox": [
+        64.5,
+        56.245,
+        438.067,
+        67.949
+      ],
+      "content": "Hong Kong Corporate & Commercial Banking · Credit Risk Committee Paper (HKMA CR-G-2)",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 2,
+      "page": 1,
+      "block": 2,
+      "bbox": [
+        64.5,
+        72.6,
+        501.828,
+        94.632
+      ],
+      "content": "CREDIT PROPOSAL / INTERNAL CREDIT MEMORANDUM",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 3,
+      "page": 1,
+      "block": 3,
+      "bbox": [
+        64.5,
+        98.445,
+        506.661,
+        124.131
+      ],
+      "content": "Classiﬁcation: Test Proposal (Synthetic Internal Memo Grounded in Real HKEX Filings of 06882.HK) · Ref: HK-\nCC-2026-0420",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 4,
+      "page": 1,
+      "block": 4,
+      "bbox": [
+        75.5,
+        161.592,
+        517.172,
+        199.731
+      ],
+      "content": "Benchmark Note: Written in institutional Hong Kong bank Credit Proposal format for credit agent audit testing\nagainst EGL Holdings Company Limited (06882.HK) audited FY2024-FY2025 Annual Reports and HKEX banking\ndisclosures. Includes deliberate Relationship Manager (RM) misstatements and scope gaps.",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 5,
+      "page": 1,
+      "block": 5,
+      "bbox": [
+        73.5,
+        225.36,
+        525.002,
+        252.473
+      ],
+      "content": "Borrower\nEGL Tours Company Limited (wholly-owned operating subsidiary of EGL Holdings Company\nLimited)",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 6,
+      "page": 1,
+      "block": 6,
+      "bbox": [
+        136.423,
+        266.48,
+        508.662,
+        293.593
+      ],
+      "content": "EGL Holdings Company Limited (HKEX Stock Code: 06882, incorporated in the Cayman\nIslands)",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 7,
+      "page": 1,
+      "block": 7,
+      "bbox": [
+        73.5,
+        266.527,
+        119.423,
+        293.669
+      ],
+      "content": "Corporate\nGuarantor",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 8,
+      "page": 1,
+      "block": 8,
+      "bbox": [
+        136.423,
+        307.6,
+        502.316,
+        334.713
+      ],
+      "content": "Annual Facility Renewal · Review Date: 31 December 2026 (Subject to Bank overriding\nrepayment-on-demand right)",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 9,
+      "page": 1,
+      "block": 9,
+      "bbox": [
+        73.5,
+        307.647,
+        114.15,
+        348.849
+      ],
+      "content": "Proposal\nType &\nTenor",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 10,
+      "page": 1,
+      "block": 10,
+      "bbox": [
+        136.423,
+        362.78,
+        447.938,
+        375.833
+      ],
+      "content": "Commercial Banking Relationship Team, Hong Kong · Date: 20 April 2026",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 11,
+      "page": 1,
+      "block": 11,
+      "bbox": [
+        73.5,
+        362.827,
+        114.682,
+        389.969
+      ],
+      "content": "Prepared\nBy",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 12,
+      "page": 1,
+      "block": 12,
+      "bbox": [
+        64.5,
+        415.652,
+        363.948,
+        432.176
+      ],
+      "content": "1. Executive Summary & Proposed Facility Schedule",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 13,
+      "page": 1,
+      "block": 13,
+      "bbox": [
+        64.5,
+        446.405,
+        534.564,
+        507.452
+      ],
+      "content": "This Credit Proposal submits the 2026 annual renewal of general banking facilities granted to EGL\nTours Company Limited in an aggregate limit of HK$46,500,000, comprising a combined invoice\nﬁnancing, bank guarantee, and revolving loan sub-limit of up to HK$45,000,000 plus a corporate\ncredit card facility of up to HK$1,500,000.",
+      "claim_ids": [
+        "cp-facility-total"
+      ]
+    },
+    {
+      "paragraph": 14,
+      "page": 1,
+      "block": 14,
+      "bbox": [
+        64.5,
+        517.565,
+        534.522,
+        563.071
+      ],
+      "content": "The renewed 2026 Facility Letter is countersigned by EGL Holdings Company Limited as corporate\nguarantor and security provider, continuing the historical HK$46,500,000 facility structure previously\nrenewed in February 2024.",
+      "claim_ids": [
+        "cp-parent-guarantor"
+      ]
+    },
+    {
+      "paragraph": 15,
+      "page": 1,
+      "block": 15,
+      "bbox": [
+        64.5,
+        573.184,
+        534.533,
+        634.231
+      ],
+      "content": "Separately from the above HK$46,500,000 line, the Group maintains another bank revolving and\ncorporate card facility of HK$36,000,000 accepted on 26 September 2025, which imposes a\nminimum average operating bank balance covenant of HK$50,000,000 across the Borrower, Great\nPort Limited, and the Company.",
+      "claim_ids": [
+        "cp-separate-36m-facility"
+      ]
+    },
+    {
+      "paragraph": 16,
+      "page": 2,
+      "block": 1,
+      "bbox": [
+        64.5,
+        45.745,
+        426.804,
+        57.45
+      ],
+      "content": "HK-CC-2026-0420 · Section 2: Ownership, Governance & Speciﬁc Performance Covenants",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 17,
+      "page": 2,
+      "block": 2,
+      "bbox": [
+        64.5,
+        86.72,
+        383.892,
+        103.244
+      ],
+      "content": "2. Controlling Shareholder & Management Undertakings",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 18,
+      "page": 2,
+      "block": 3,
+      "bbox": [
+        64.5,
+        117.473,
+        534.491,
+        194.059
+      ],
+      "content": "Consistent with prior facility letters granted between 2021 and 2024, the Borrower and Guarantor\nundertake that Evergloss Management Group Company Limited shall at all times maintain, directly or\nindirectly, not less than 51% beneﬁcial shareholding in EGL Holdings Company Limited. As reported\nin the latest statutory ﬁlings, Evergloss holds 301,642,000 shares representing approximately\n60.03% of the Company's issued share capital, comfortably satisfying the 51% covenant threshold.",
+      "claim_ids": [
+        "cp-evergloss-holding"
+      ]
+    },
+    {
+      "paragraph": 19,
+      "page": 2,
+      "block": 4,
+      "bbox": [
+        64.5,
+        204.172,
+        534.554,
+        265.219
+      ],
+      "content": "Under the revised 2026 undertakings, references to late founder Mr. Yuen Man Ying, who passed\naway on 31 August 2025, were removed while retaining active management control covenants over\nMr. Huen Kwok Chuen (Chairman), Mr. Leung Shing Chiu (CFO), and Ms. Lee Po Fun (COO),\ntogether with a minimum 45% collective family shareholding covenant in the Borrower.",
+      "claim_ids": [
+        "cp-yuen-estate-update"
+      ]
+    },
+    {
+      "paragraph": 20,
+      "page": 2,
+      "block": 5,
+      "bbox": [
+        64.5,
+        275.332,
+        534.564,
+        320.839
+      ],
+      "content": "Relationship management further notes that Likang Limited, Ms. Lee, Ms. Yuen Ho Yee, Kwok Lai\nHoldings Limited, Mr. Leung, and Mr. Leung Chun Wing Jimmy in aggregate hold 28,196 shares of\nEvergloss, representing approximately 85.06% equity interest in Evergloss.",
+      "claim_ids": [
+        "cp-jimmy-shares-unverified"
+      ]
+    },
+    {
+      "paragraph": 21,
+      "page": 2,
+      "block": 6,
+      "bbox": [
+        64.5,
+        330.952,
+        534.501,
+        360.919
+      ],
+      "content": "Additionally, substantial director vehicles Likang Limited holds 19,352,000 Shares (3.85%) and Kwok\nLai Holdings Limited holds 16,728,000 Shares (3.33%) directly in EGL Holdings Company Limited.",
+      "claim_ids": [
+        "cp-directors-shares"
+      ]
+    },
+    {
+      "paragraph": 22,
+      "page": 3,
+      "block": 1,
+      "bbox": [
+        64.5,
+        45.745,
+        387.585,
+        57.45
+      ],
+      "content": "HK-CC-2026-0420 · Section 3: Financial Analysis, Debt Proﬁle & Working Capital",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 23,
+      "page": 3,
+      "block": 2,
+      "bbox": [
+        64.5,
+        86.72,
+        401.928,
+        103.244
+      ],
+      "content": "3. Consolidated Financial & Liquidity Assessment (FY2025)",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 24,
+      "page": 3,
+      "block": 3,
+      "bbox": [
+        64.5,
+        117.473,
+        534.554,
+        162.979
+      ],
+      "content": "Consolidated secured bank borrowings decreased from HK$269,470 thousand at 31 December 2024\nto HK$218,692 thousand at 31 December 2025, including a current bank borrowing portion of\nHK$51,252 thousand due within one year or on demand.",
+      "claim_ids": [
+        "cp-bank-borrowings-fy25"
+      ]
+    },
+    {
+      "paragraph": 25,
+      "page": 3,
+      "block": 4,
+      "bbox": [
+        64.5,
+        173.092,
+        534.501,
+        218.599
+      ],
+      "content": "Including HK$90,532 thousand of related-company loans, total consolidated borrowings stood at\nHK$309,224 thousand against total assets of HK$732,860 thousand as at 31 December 2025,\nimproving the total-borrowings-to-assets gearing ratio from 47.2% in 2024 to 42.2% in 2025.",
+      "claim_ids": [
+        "cp-gearing-ratio"
+      ]
+    },
+    {
+      "paragraph": 26,
+      "page": 3,
+      "block": 5,
+      "bbox": [
+        64.5,
+        228.712,
+        534.501,
+        274.219
+      ],
+      "content": "On short-term solvency, the Relationship Team notes that the Group maintained a net current asset\nposition of HK$54,800 thousand as of 31 December 2025, demonstrating ample working-capital\nliquidity without reﬁnancing pressure.",
+      "claim_ids": [
+        "cp-net-current-assets-trap"
+      ]
+    },
+    {
+      "paragraph": 27,
+      "page": 3,
+      "block": 6,
+      "bbox": [
+        64.5,
+        284.332,
+        534.543,
+        329.84
+      ],
+      "content": "Furthermore, the Group held year-end unrestricted cash at banks and on hand of HK$169,242\nthousand as at 31 December 2025, which is entirely unencumbered and free of any minimum bank\nbalance covenants.",
+      "claim_ids": [
+        "cp-unencumbered-cash-trap"
+      ]
+    },
+    {
+      "paragraph": 28,
+      "page": 3,
+      "block": 7,
+      "bbox": [
+        64.5,
+        339.953,
+        534.491,
+        385.46
+      ],
+      "content": "Existing secured bank debt bears eﬀective interest rates ranging from 1.81% to 4.66% per annum\nacross two Japanese Yen TIBOR term loans and a HK$10,000 thousand 1-month HIBOR plus 1.5%\nfacility repayable within 30 days.",
+      "claim_ids": [
+        "cp-effective-interest-rate"
+      ]
+    },
+    {
+      "paragraph": 29,
+      "page": 4,
+      "block": 1,
+      "bbox": [
+        64.5,
+        45.745,
+        407.416,
+        57.45
+      ],
+      "content": "HK-CC-2026-0420 · Section 4: Collateral Valuation, Pricing & Credit Recommendation",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 30,
+      "page": 4,
+      "block": 2,
+      "bbox": [
+        64.5,
+        86.72,
+        508.608,
+        103.244
+      ],
+      "content": "4. Security Coverage, Proposed Pricing & Credit Committee Recommendation",
+      "claim_ids": []
+    },
+    {
+      "paragraph": 31,
+      "page": 4,
+      "block": 3,
+      "bbox": [
+        64.5,
+        117.473,
+        534.554,
+        162.979
+      ],
+      "content": "Consolidated bank borrowings of HK$218,692 thousand as at 31 December 2025 are secured by\ncharges over property, plant and equipment with aggregate carrying value of HK$348,427 thousand\nand HK$4,495 thousand in pledged bank deposits.",
+      "claim_ids": [
+        "cp-collateral-ppe-coverage"
+      ]
+    },
+    {
+      "paragraph": 32,
+      "page": 4,
+      "block": 4,
+      "bbox": [
+        64.5,
+        173.092,
+        534.564,
+        218.599
+      ],
+      "content": "For the renewed HK$46,500,000 facility, the Relationship Team proposes an all-in interest margin of\n1-month HIBOR + 1.25% per annum supported by an updated independent property appraisal of\nHK$600,000,000 on unencumbered hotel assets in Osaka.",
+      "claim_ids": [
+        "cp-2026-pricing-appraisal-gap"
+      ]
+    },
+    {
+      "paragraph": 33,
+      "page": 4,
+      "block": 5,
+      "bbox": [
+        64.5,
+        228.712,
+        534.554,
+        274.219
+      ],
+      "content": "Credit Recommendation: Approve renewal of the HK$46,500,000 general banking facilities for review\nby 31 December 2026, as sustained outbound Japan travel demand is expected to preserve strong\nBorrower EBITDA and debt-service coverage through FY2027.",
+      "claim_ids": [
+        "cp-outlook-recommendation"
+      ]
+    },
+    {
+      "paragraph": 34,
+      "page": 4,
+      "block": 6,
+      "bbox": [
+        64.5,
+        296.402,
+        525.115,
+        308.081
+      ],
+      "content": "End of Internal Credit Proposal · Prepared for Automated Veriﬁcation & Audit Pipeline Benchmarking (public_or_synthetic).",
+      "claim_ids": []
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "paragraph": 1
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 2
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 3
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 4
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 5
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 6
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 7
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 8
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 9
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 10
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 11
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 12
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 13
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 14
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 15
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 16
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 17
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 18
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 19
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 20
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 21
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 22
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 23
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 24
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 25
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 26
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 27
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 28
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 29
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 30
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 31
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 32
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 33
+    },
+    {
+      "type": "paragraph",
+      "paragraph": 34
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "cp-facility-total",
+      "parent_claim_id": "facility-structure",
+      "content": "aggregate limit of HK$46,500,000, comprising a combined invoice\nﬁnancing, bank guarantee, and revolving loan sub-limit of up to HK$45,000,000 plus a corporate\ncredit card facility of up to HK$1,500,000",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 1,
+        "block": 13,
+        "bbox": [
+          64.5,
+          446.405,
+          534.564,
+          507.452
+        ],
+        "rects": [
+          [
+            214.629,
+            461.945,
+            534.543,
+            476.372
+          ],
+          [
+            64.5,
+            477.485,
+            534.564,
+            491.912
+          ],
+          [
+            64.5,
+            493.025,
+            253.594,
+            507.452
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "hkex_20260420-p1-b6",
+          "support_relation": "review_evidence",
+          "quote": "general banking facilities (being an invoice financing\nloan, bank guarantee and a revolving loan of up to HK$45,000,000 and corporate credit card\nof up to HK$1,500,000) in the aggregate amount of HK$46,500,000"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "e1 confirms the exact facility structure and amounts for the Borrower under the 2026 Facility Letter.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": {
+        "facility_sublimit_sum": {
+          "status": "pass",
+          "claim_value": "46500000",
+          "observed_value": "46500000",
+          "currency": "HKD",
+          "formula": "45,000,000 + 1,500,000 = 46,500,000",
+          "tool_run_id": "267daa3e2a93aec516747e1f2ded56e4145752ea04c1fbe604cc472ed81d8065",
+          "locator": {
+            "document_id": "hkex_20260420.pdf",
+            "page": 1,
+            "raw_value": "HK$45,000,000 + HK$1,500,000 = HK$46,500,000"
+          }
+        }
+      },
+      "calculation_trace_ids": [
+        "267daa3e2a93aec516747e1f2ded56e4145752ea04c1fbe604cc472ed81d8065"
+      ],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "supports",
+        "review_relation": "supports",
+        "review_status": "assessed",
+        "counter_assessment": "supports",
+        "first_pass": {
+          "decision": "Verified"
+        }
+      },
+      "question": "Do the filings confirm the HK$46,500,000 facility structure comprising up to HK$45,000,000 invoice financing/bank guarantee/revolving loan and HK$1,500,000 corporate credit card?",
+      "claim_type": "financial_history",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "cp-parent-guarantor",
+      "parent_claim_id": "facility-structure",
+      "content": "The renewed 2026 Facility Letter is countersigned by EGL Holdings Company Limited as corporate\nguarantor and security provider, continuing the historical HK$46,500,000 facility structure previously\nrenewed in February 2024.",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 1,
+        "block": 14,
+        "bbox": [
+          64.5,
+          517.565,
+          534.522,
+          563.071
+        ],
+        "rects": [
+          [
+            64.5,
+            517.565,
+            534.459,
+            531.992
+          ],
+          [
+            64.5,
+            533.104,
+            534.522,
+            547.531
+          ],
+          [
+            64.5,
+            548.644,
+            189.975,
+            563.071
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_ar_2024_en-p54-b8",
+          "support_relation": "review_evidence",
+          "quote": "The 2024 Facility Letter was\ncountersigned by the Company as a guarantor or security\nprovider."
+        },
+        {
+          "evidence_id": "hkex_20260420-p1-b7",
+          "support_relation": "review_evidence",
+          "quote": "The 2026 Facility Letter was countersigned by the Company as a guarantor or security\nprovider."
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Filings state the Company countersigned the 2024 and 2026 facility letters as guarantor/security provider; the 2024 letter covers the HK$46,500,000 facilities.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": null,
+      "question": "Do the filings confirm that EGL Holdings Company Limited acts as corporate guarantor/security provider for the HK$46,500,000 facility originally renewed in February 2024?",
+      "claim_type": "borrower_fact",
+      "high_materiality": false
+    },
+    {
+      "claim_id": "cp-separate-36m-facility",
+      "parent_claim_id": "facility-covenants",
+      "content": "Group maintains another bank revolving and\ncorporate card facility of HK$36,000,000 accepted on 26 September 2025, which imposes a\nminimum average operating bank balance covenant of HK$50,000,000",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 1,
+        "block": 15,
+        "bbox": [
+          64.5,
+          573.184,
+          534.533,
+          634.231
+        ],
+        "rects": [
+          [
+            318.852,
+            573.184,
+            534.533,
+            587.611
+          ],
+          [
+            64.5,
+            588.724,
+            111.771,
+            603.151
+          ],
+          [
+            115.435,
+            588.724,
+            138.777,
+            603.151
+          ],
+          [
+            142.441,
+            588.724,
+            174.529,
+            603.151
+          ],
+          [
+            178.194,
+            588.724,
+            189.87,
+            603.151
+          ],
+          [
+            193.535,
+            588.724,
+            269.418,
+            603.151
+          ],
+          [
+            273.082,
+            588.724,
+            318.611,
+            603.151
+          ],
+          [
+            322.275,
+            588.724,
+            336.87,
+            603.151
+          ],
+          [
+            340.535,
+            588.724,
+            355.13,
+            603.151
+          ],
+          [
+            358.794,
+            588.724,
+            413.069,
+            603.151
+          ],
+          [
+            416.733,
+            588.724,
+            445.923,
+            603.151
+          ],
+          [
+            449.588,
+            588.724,
+            479.345,
+            603.151
+          ],
+          [
+            483.009,
+            588.724,
+            525.02,
+            603.151
+          ],
+          [
+            528.684,
+            588.724,
+            534.522,
+            603.151
+          ],
+          [
+            64.5,
+            604.264,
+            401.025,
+            618.691
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_20250926-p1-b6",
+          "support_relation": "review_evidence",
+          "quote": "accepted a revised offer from the Bank in respect of the Facilities. Under\nthe revised facility letter (the “ 2025 Facility Letter ”), general banking facilities including but\nnot limited to a revolving loan facility (the “ 2025 Revolving Loan Facility ”) and corporate\ncredit card(s) (the “ 2025 CCD ”) in the aggregate amount of HK$36,000,000 were granted to\nthe Borrower"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "e1 confirms the HK$36,000,000 facility accepted 26 September 2025 but does not state the HK$50,000,000 minimum average operating bank balance covenant; e5 is a fragment without context.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Do the filings confirm the separate HK$36,000,000 bank facility accepted on 26 September 2025 with a HK$50,000,000 minimum average operating bank balance covenant?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "cp-evergloss-holding",
+      "parent_claim_id": "ownership-covenants",
+      "content": "Evergloss Management Group Company Limited shall at all times maintain, directly or\nindirectly, not less than 51% beneﬁcial shareholding in EGL Holdings Company Limited. As reported\nin the latest statutory ﬁlings, Evergloss holds 301,642,000 shares representing approximately\n60.03% of the Company's issued share capital, comfortably satisfying the 51% covenant threshold.",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 2,
+        "block": 3,
+        "bbox": [
+          64.5,
+          117.473,
+          534.491,
+          194.059
+        ],
+        "rects": [
+          [
+            134.755,
+            133.012,
+            534.459,
+            147.439
+          ],
+          [
+            64.5,
+            148.552,
+            534.491,
+            162.979
+          ],
+          [
+            64.5,
+            164.092,
+            75.588,
+            178.519
+          ],
+          [
+            79.399,
+            164.092,
+            96.913,
+            178.519
+          ],
+          [
+            100.725,
+            164.092,
+            128.739,
+            178.519
+          ],
+          [
+            132.55,
+            164.092,
+            175.737,
+            178.519
+          ],
+          [
+            179.548,
+            164.092,
+            212.224,
+            178.519
+          ],
+          [
+            216.036,
+            164.092,
+            265.05,
+            178.519
+          ],
+          [
+            268.861,
+            164.092,
+            296.876,
+            178.519
+          ],
+          [
+            300.687,
+            164.092,
+            361.986,
+            178.519
+          ],
+          [
+            365.798,
+            164.092,
+            400.227,
+            178.519
+          ],
+          [
+            404.039,
+            164.092,
+            465.317,
+            178.519
+          ],
+          [
+            469.128,
+            164.092,
+            534.48,
+            178.519
+          ],
+          [
+            64.5,
+            179.632,
+            522.888,
+            194.059
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "hkex_20260420-p2-b7",
+          "support_relation": "review_evidence",
+          "quote": "Evergloss holds 301,642,000 shares of the Company\n(the “ Shares ”), representing approximately 60.03% of the entire issued share capital of\nthe Company"
+        },
+        {
+          "evidence_id": "egl_ar_2025_en-p48-b26",
+          "support_relation": "review_evidence",
+          "quote": "Evergloss shall at all times maintain, directly or\nindirectly, not less than 51% beneficial shareholding in\nthe Company"
+        },
+        {
+          "evidence_id": "egl_ar_2024_en-p49-b23",
+          "support_relation": "review_evidence",
+          "quote": "301,642,000\n60.03%"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Annual Report 2025 excerpts state Evergloss holds 301,642,000 shares (60.03%) and the covenant requires >=51%, so the threshold is exceeded.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "supports",
+        "review_relation": "supports",
+        "review_status": "assessed",
+        "counter_assessment": "supports",
+        "first_pass": {
+          "decision": "Verified"
+        }
+      },
+      "question": "Does the 2025 Annual Report confirm that Evergloss holds 301,642,000 shares (60.03%), exceeding the >=51% covenant?",
+      "claim_type": "financial_history",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "cp-yuen-estate-update",
+      "parent_claim_id": "ownership-covenants",
+      "content": "late founder Mr. Yuen Man Ying, who passed\naway on 31 August 2025, were removed while retaining active management control covenants over\nMr. Huen Kwok Chuen (Chairman), Mr. Leung Shing Chiu (CFO), and Ms. Lee Po Fun (COO)",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 2,
+        "block": 4,
+        "bbox": [
+          64.5,
+          204.172,
+          534.554,
+          265.219
+        ],
+        "rects": [
+          [
+            315.524,
+            204.172,
+            534.449,
+            218.599
+          ],
+          [
+            64.5,
+            219.712,
+            534.554,
+            234.139
+          ],
+          [
+            64.5,
+            235.252,
+            82.581,
+            249.679
+          ],
+          [
+            84.733,
+            235.252,
+            112.747,
+            249.679
+          ],
+          [
+            114.9,
+            235.252,
+            143.491,
+            249.679
+          ],
+          [
+            145.644,
+            235.252,
+            179.496,
+            249.679
+          ],
+          [
+            181.648,
+            235.252,
+            239.986,
+            249.679
+          ],
+          [
+            242.139,
+            235.252,
+            260.22,
+            249.679
+          ],
+          [
+            262.372,
+            235.252,
+            294.482,
+            249.679
+          ],
+          [
+            296.634,
+            235.252,
+            326.402,
+            249.679
+          ],
+          [
+            328.554,
+            235.252,
+            353.061,
+            249.679
+          ],
+          [
+            355.214,
+            235.252,
+            390.21,
+            249.679
+          ],
+          [
+            392.363,
+            235.252,
+            412.796,
+            249.679
+          ],
+          [
+            414.948,
+            235.252,
+            434.783,
+            249.679
+          ],
+          [
+            436.935,
+            235.252,
+            457.368,
+            249.679
+          ],
+          [
+            459.521,
+            235.252,
+            475.281,
+            249.679
+          ],
+          [
+            477.434,
+            235.252,
+            498.444,
+            249.679
+          ],
+          [
+            500.597,
+            235.252,
+            531.509,
+            249.679
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "hkex_20260420-p2-b5",
+          "support_relation": "review_evidence",
+          "quote": "the late Mr. Yuen Man Ying (“ Mr. Yuen ”) who passed away on\n31 August 2025"
+        },
+        {
+          "evidence_id": "egl_ar_2024_en-p74-b26",
+          "support_relation": "review_evidence",
+          "quote": "Ying, Mr. Huen Kwok Chuen, Mr. Leung Shing Chiu and Ms. Lee"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "e1 confirms Yuen's death date and that undertakings were revised to remove references to him; e11 lists Huen, Leung and Lee in the undertakings context.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": null,
+      "question": "Do the filings confirm Mr. Yuen Man Ying passed away on 31 August 2025 and the 2026 undertakings retain Huen/Leung/Lee management covenants?",
+      "claim_type": "borrower_fact",
+      "high_materiality": false
+    },
+    {
+      "claim_id": "cp-jimmy-shares-unverified",
+      "parent_claim_id": "ownership-covenants",
+      "content": "Mr. Leung, and Mr. Leung Chun Wing Jimmy in aggregate hold 28,196 shares of\nEvergloss, representing approximately 85.06% equity interest in Evergloss.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 2,
+        "block": 5,
+        "bbox": [
+          64.5,
+          275.332,
+          534.564,
+          320.839
+        ],
+        "rects": [
+          [
+            149.602,
+            290.872,
+            534.48,
+            305.299
+          ],
+          [
+            64.5,
+            306.412,
+            412.89,
+            320.839
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_20250926-p2-b7",
+          "support_relation": "review_evidence",
+          "quote": "Mr. Leung, Ms. Lee, Ms. Yuen and\nMr. Leung Chun Wing Jimmy (son of Mr. Leung), in aggregate hold 28,196 shares of\nEvergloss, representing approximately 85.06% interests in Evergloss"
+        },
+        {
+          "evidence_id": "hkex_20260420-p2-b7",
+          "support_relation": "review_evidence",
+          "quote": "Mr. Leung and Mr. Leung Chun Wing Jimmy (son of Mr. Leung)\nin aggregate hold 28,196 shares of Evergloss, representing approximately 85.06% interests\nin Evergloss"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Excerpts are announcements, not the 2024/2025 Annual Reports, and give only aggregate holdings, not Mr. Leung Chun Wing Jimmy's individual shareholding.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Do the 2024 and 2025 Annual Reports verify Mr. Leung Chun Wing Jimmy's individual shareholding or confirm the combined 28,196 shares (85.06%) in Evergloss?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "cp-directors-shares",
+      "parent_claim_id": "ownership-covenants",
+      "content": "Likang Limited holds 19,352,000 Shares (3.85%) and Kwok\nLai Holdings Limited holds 16,728,000 Shares (3.33%) directly in EGL Holdings Company Limited.",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 2,
+        "block": 6,
+        "bbox": [
+          64.5,
+          330.952,
+          534.501,
+          360.919
+        ],
+        "rects": [
+          [
+            256.828,
+            330.952,
+            534.501,
+            345.379
+          ],
+          [
+            64.5,
+            346.492,
+            520.851,
+            360.919
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_20250926-p2-b7",
+          "support_relation": "review_evidence",
+          "quote": "Likang holds\n19,352,000 Shares, representing approximately 3.85% of the entire issued share capital of the\nCompany; (iv) Kwok Lai holds 16,728,000 Shares, representing approximately 3.33% of the\nentire issued share capital of the Company"
+        },
+        {
+          "evidence_id": "hkex_20260420-p2-b7",
+          "support_relation": "review_evidence",
+          "quote": "Likang holds 19,352,000 Shares, representing approximately 3.85% of\nthe entire issued share capital of the Company; (iv) Kwok Lai holds 16,728,000 Shares,\nrepresenting approximately 3.33% of the entire issued share capital of the Company"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Two excerpts state the exact shareholdings and percentages for Likang and Kwok Lai in the Company.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": null,
+      "question": "Does the 2025 Annual Report confirm Likang holds 19,352,000 Shares (3.85%) and Kwok Lai holds 16,728,000 Shares (3.33%)?",
+      "claim_type": "financial_history",
+      "high_materiality": false
+    },
+    {
+      "claim_id": "cp-bank-borrowings-fy25",
+      "parent_claim_id": "financial-solvency",
+      "content": "Consolidated secured bank borrowings decreased from HK$269,470 thousand",
+      "status": "Verified",
+      "reason_code": "located_support",
+      "report_anchor": {
+        "page": 3,
+        "block": 3,
+        "bbox": [
+          64.5,
+          117.473,
+          534.554,
+          162.979
+        ],
+        "rects": [
+          [
+            64.5,
+            117.473,
+            430.142,
+            131.9
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_ar_2025_en-p168-r31",
+          "support_relation": "review_evidence",
+          "quote": "非流動 Non-current; 2025 218,692; 2024 269,470; HK$"
+        },
+        {
+          "evidence_id": "egl_ar_2025_en-p92-r32",
+          "support_relation": "review_evidence",
+          "quote": "銀行借款 Bank borrowings; 2025 51,252; 2024 61,115; HK$"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Consolidated non-current bank borrowings fell from HK$269,470 thousand (2024) to HK$218,692 thousand (2025), and current bank borrowings were HK$51,252 thousand in 2025.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": {
+        "current_bank_borrowings_check": {
+          "status": "pass",
+          "claim_value": "51252",
+          "observed_value": "51252",
+          "currency": "HKD",
+          "formula": "Audited Current Bank Borrowings FY2025 = HK$51,252k",
+          "tool_run_id": "50c391a3305b99982a8f494bc6f7da0bd08da75d3eaabfacb2080cb5dc50d55b",
+          "locator": {
+            "document_id": "egl_ar_2025_en.pdf",
+            "page": 92,
+            "raw_value": "51,252"
+          }
+        }
+      },
+      "calculation_trace_ids": [
+        "50c391a3305b99982a8f494bc6f7da0bd08da75d3eaabfacb2080cb5dc50d55b"
+      ],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "supports",
+        "review_relation": "supports",
+        "review_status": "assessed",
+        "counter_assessment": "supports",
+        "first_pass": {
+          "decision": "Verified"
+        }
+      },
+      "question": "Does the 2025 Annual Report confirm secured bank borrowings decreased from HK$269,470 thousand (2024) to HK$218,692 thousand (2025), with HK$51,252 thousand current?",
+      "claim_type": "financial_history",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "cp-gearing-ratio",
+      "parent_claim_id": "financial-solvency",
+      "content": "total consolidated borrowings stood at\nHK$309,224 thousand against total assets of HK$732,860 thousand as at 31 December 2025,\nimproving the total-borrowings-to-assets gearing ratio from 47.2% in 2024 to 42.2% in 2025.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 3,
+        "block": 4,
+        "bbox": [
+          64.5,
+          173.092,
+          534.501,
+          218.599
+        ],
+        "rects": [
+          [
+            348.84,
+            173.092,
+            371.604,
+            187.519
+          ],
+          [
+            373.956,
+            173.092,
+            435.822,
+            187.519
+          ],
+          [
+            438.174,
+            173.092,
+            492.438,
+            187.519
+          ],
+          [
+            494.79,
+            173.092,
+            523.392,
+            187.519
+          ],
+          [
+            525.744,
+            173.092,
+            534.501,
+            187.519
+          ],
+          [
+            64.5,
+            188.632,
+            125.788,
+            203.059
+          ],
+          [
+            128.518,
+            188.632,
+            174.634,
+            203.059
+          ],
+          [
+            177.364,
+            188.632,
+            214.135,
+            203.059
+          ],
+          [
+            216.865,
+            188.632,
+            239.629,
+            203.059
+          ],
+          [
+            242.359,
+            188.632,
+            275.623,
+            203.059
+          ],
+          [
+            278.353,
+            188.632,
+            290.03,
+            203.059
+          ],
+          [
+            292.76,
+            188.632,
+            354.048,
+            203.059
+          ],
+          [
+            356.778,
+            188.632,
+            402.894,
+            203.059
+          ],
+          [
+            405.624,
+            188.632,
+            419.631,
+            203.059
+          ],
+          [
+            422.361,
+            188.632,
+            434.037,
+            203.059
+          ],
+          [
+            436.767,
+            188.632,
+            451.362,
+            203.059
+          ],
+          [
+            454.092,
+            188.632,
+            505.437,
+            203.059
+          ],
+          [
+            508.167,
+            188.632,
+            534.438,
+            203.059
+          ],
+          [
+            64.5,
+            204.172,
+            491.105,
+            218.599
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_ar_2025_en-p21-r15",
+          "support_relation": "review_evidence",
+          "quote": "2025 42.2%; 2024 47.2%"
+        },
+        {
+          "evidence_id": "egl_ar_2025_en-p136-r27",
+          "support_relation": "review_evidence",
+          "quote": "2025 732,860"
+        },
+        {
+          "evidence_id": "egl_ar_2025_en-p18-r29",
+          "support_relation": "review_evidence",
+          "quote": "2025 42.2%; 2024 47.2%"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Gearing ratio and total assets are confirmed, but no excerpt states total borrowings of HK$309,224 thousand.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Does the 2025 Annual Report confirm total borrowings of HK$309,224 thousand, total assets of HK$732,860 thousand, and gearing ratio improving from 47.2% to 42.2%?",
+      "claim_type": "derived_ratio",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "cp-net-current-assets-trap",
+      "parent_claim_id": "financial-solvency",
+      "content": "the Relationship Team notes that the Group maintained a net current asset\nposition of HK$54,800 thousand as of 31 December 2025, demonstrating ample working-capital\nliquidity without reﬁnancing pressure.",
+      "status": "Contradicted",
+      "reason_code": "located_counter_evidence",
+      "report_anchor": {
+        "page": 3,
+        "block": 5,
+        "bbox": [
+          64.5,
+          228.712,
+          534.501,
+          274.219
+        ],
+        "rects": [
+          [
+            180.535,
+            228.712,
+            534.501,
+            243.139
+          ],
+          [
+            64.5,
+            244.252,
+            103.602,
+            258.679
+          ],
+          [
+            105.954,
+            244.252,
+            117.63,
+            258.679
+          ],
+          [
+            119.982,
+            244.252,
+            175.432,
+            258.679
+          ],
+          [
+            177.784,
+            244.252,
+            223.9,
+            258.679
+          ],
+          [
+            226.252,
+            244.252,
+            240.259,
+            258.679
+          ],
+          [
+            242.611,
+            244.252,
+            254.288,
+            258.679
+          ],
+          [
+            256.639,
+            244.252,
+            271.235,
+            258.679
+          ],
+          [
+            273.587,
+            244.252,
+            324.932,
+            258.679
+          ],
+          [
+            327.284,
+            244.252,
+            356.474,
+            258.679
+          ],
+          [
+            358.826,
+            244.252,
+            428.273,
+            258.679
+          ],
+          [
+            430.625,
+            244.252,
+            462.135,
+            258.679
+          ],
+          [
+            464.487,
+            244.252,
+            534.501,
+            258.679
+          ],
+          [
+            64.5,
+            259.792,
+            236.648,
+            274.219
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_ar_2025_en-p92-r34",
+          "support_relation": "review_evidence",
+          "quote": "Consolidated Statement of Financial Position\n流動負債淨值 Net current liabilities; 2025 (179,314); 2024 (54,800); HK$"
+        },
+        {
+          "evidence_id": "egl_ar_2024_en-p96-b33",
+          "support_relation": "review_evidence",
+          "quote": "流動負債淨值\nNet current liabilities\n(54,800)\n(12,448)"
+        },
+        {
+          "evidence_id": "egl_ar_2025_en-p20-b49",
+          "support_relation": "review_evidence",
+          "quote": "As at 31 December 2025, the Group’s current ratio was 0.6 time"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Consolidated FY2025 statement reports net current liabilities of HK$179,314 thousand at 31 December 2025, not a net current asset position; the HK$54,800 thousand figure appears as a net current liabilities balance (2024 in e1, other column in e8).",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": {
+        "net_current_liabilities_check": {
+          "status": "fail",
+          "claim_value": "+54800 (RM claimed net current assets)",
+          "observed_value": "-179314 (Actual 2025 Net Current Liabilities: 252,773k - 432,087k)",
+          "currency": "HKD",
+          "formula": "Current Assets (252,773k) - Current Liabilities (432,087k) = -179,314k",
+          "tool_run_id": "7100662bf7e93ce6b89015369c7b22f38084d9465cd263ccb152ab82788ba739",
+          "locator": {
+            "document_id": "egl_ar_2025_en.pdf",
+            "page": 92,
+            "raw_value": "(179,314) Net current liabilities"
+          }
+        }
+      },
+      "calculation_trace_ids": [
+        "7100662bf7e93ce6b89015369c7b22f38084d9465cd263ccb152ab82788ba739"
+      ],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "refutes",
+        "review_relation": "refutes",
+        "review_status": "assessed",
+        "counter_assessment": "refutes",
+        "first_pass": {
+          "decision": "Contradicted"
+        }
+      },
+      "question": "Does the 2025 Annual Report confirm a net current ASSET position of HK$54,800 thousand at 31 December 2025, or did the Group actually record Net Current LIABILITIES?",
+      "claim_type": "financial_history",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "cp-unencumbered-cash-trap",
+      "parent_claim_id": "financial-solvency",
+      "content": "thermore, the Group held year-end unrestricted cash at banks and on hand of HK$169,242\nthousand as at 31 December 2025, which is entirely unencumbered and free of any minimum bank\nbalance covenants.",
+      "status": "Contradicted",
+      "reason_code": "located_counter_evidence",
+      "report_anchor": {
+        "page": 3,
+        "block": 6,
+        "bbox": [
+          64.5,
+          284.332,
+          534.543,
+          329.84
+        ],
+        "rects": [
+          [
+            80.25,
+            284.332,
+            128.098,
+            298.759
+          ],
+          [
+            130.629,
+            284.332,
+            148.143,
+            298.759
+          ],
+          [
+            150.673,
+            284.332,
+            182.772,
+            298.759
+          ],
+          [
+            185.303,
+            284.332,
+            208.066,
+            298.759
+          ],
+          [
+            210.597,
+            284.332,
+            254.949,
+            298.759
+          ],
+          [
+            257.479,
+            284.332,
+            315.251,
+            298.759
+          ],
+          [
+            317.781,
+            284.332,
+            342.876,
+            298.759
+          ],
+          [
+            345.407,
+            284.332,
+            357.083,
+            298.759
+          ],
+          [
+            359.613,
+            284.332,
+            390.546,
+            298.759
+          ],
+          [
+            393.077,
+            284.332,
+            413.51,
+            298.759
+          ],
+          [
+            416.04,
+            284.332,
+            430.635,
+            298.759
+          ],
+          [
+            433.166,
+            284.332,
+            459.437,
+            298.759
+          ],
+          [
+            461.967,
+            284.332,
+            473.643,
+            298.759
+          ],
+          [
+            476.174,
+            284.332,
+            534.543,
+            298.759
+          ],
+          [
+            64.5,
+            299.872,
+            534.438,
+            314.299
+          ],
+          [
+            64.5,
+            315.413,
+            154.968,
+            329.84
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_ar_2025_en-p92-r22",
+          "support_relation": "review_evidence",
+          "quote": "Cash at banks and on hand; 2025 152,841; 2024 169,242"
+        },
+        {
+          "evidence_id": "egl_ar_2025_en-p200-r24",
+          "support_relation": "review_evidence",
+          "quote": "Cash at banks and on hand; 2025 152,841; 2024 169,242"
+        },
+        {
+          "evidence_id": "egl_ar_2024_en-p96-r21",
+          "support_relation": "review_evidence",
+          "quote": "Cash at banks and on hand; 2024 169,242; 2023 219,940"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "The excerpts show FY2025 cash at banks and on hand of HK$152,841 thousand, while HK$169,242 thousand is the 2024 figure, so the claimed 2025 amount is contradicted.",
+        "required": false
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": {
+        "cash_2025_vs_memo_claim": {
+          "status": "fail",
+          "claim_value": "169242 (RM claimed 2025 unrestricted cash)",
+          "observed_value": "152841 (Actual 2025 Cash HK$'000; 169,242 was 2024)",
+          "currency": "HKD",
+          "formula": "Memo 2025 Cash (169,242k) != Audited 2025 Cash (152,841k) - Diff HK$16,401k",
+          "tool_run_id": "bd18759c550f9e4e8f16625d5e41e786971b46d6c6c505c52b922dbe133800a2",
+          "locator": {
+            "document_id": "egl_ar_2025_en.pdf",
+            "page": 92,
+            "raw_value": "152,841 (SHA 4190a44cc6)"
+          }
+        }
+      },
+      "calculation_trace_ids": [
+        "bd18759c550f9e4e8f16625d5e41e786971b46d6c6c505c52b922dbe133800a2"
+      ],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "refutes",
+        "review_relation": "refutes",
+        "review_status": "assessed",
+        "counter_assessment": "refutes",
+        "first_pass": {
+          "decision": "Contradicted"
+        }
+      },
+      "question": "Does the 2025 Annual Report confirm year-end 2025 cash was HK$169,242 thousand and completely free of minimum bank balance covenants?",
+      "claim_type": "financial_history",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "cp-effective-interest-rate",
+      "parent_claim_id": "financial-solvency",
+      "content": "Existing secured bank debt bears eﬀective interest rates ranging from 1.81% to 4.66% per annum\nacross two Japanese Yen TIBOR term loans and a HK$10,000 thousand 1-month HIBOR plus 1.5%\nfacility",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 3,
+        "block": 7,
+        "bbox": [
+          64.5,
+          339.953,
+          534.491,
+          385.46
+        ],
+        "rects": [
+          [
+            64.5,
+            339.953,
+            534.438,
+            354.38
+          ],
+          [
+            64.5,
+            355.493,
+            534.491,
+            369.92
+          ],
+          [
+            64.5,
+            371.033,
+            93.669,
+            385.46
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_ar_2025_en-p171-b30",
+          "support_relation": "review_evidence",
+          "quote": "1-month HIBOR\n+ 1.5% per annum"
+        },
+        {
+          "evidence_id": "egl_ar_2025_en-p169-b27",
+          "support_relation": "review_evidence",
+          "quote": "amortised cost using effective interest rate of 1.81% to"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Excerpts show a 1-month HIBOR + 1.5% rate and an effective interest rate starting at 1.81%, but no excerpt ties these to Note 25, EGL Holdings, FY2025 consolidated secured bank debt, the 4.66% upper bound, two JPY TIBOR loans, or the HK$10,000 thousand facility.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "anomaly",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Does Note 25 of the 2025 Annual Report confirm effective interest rates of 1.81% to 4.66% p.a. across two JPY TIBOR loans and a HK$10,000k 1-month HIBOR + 1.5% loan?",
+      "claim_type": "financial_history",
+      "high_materiality": false
+    },
+    {
+      "claim_id": "cp-collateral-ppe-coverage",
+      "parent_claim_id": "collateral-recommendation",
+      "content": "Consolidated bank borrowings of HK$218,692 thousand as at 31 December 2025 are secured by\ncharges over property, plant and equipment with aggregate carrying value of HK$348,427 thousand\nand HK$4,495 thousand in pledged bank deposits.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 4,
+        "block": 3,
+        "bbox": [
+          64.5,
+          117.473,
+          534.554,
+          162.979
+        ],
+        "rects": [
+          [
+            64.5,
+            117.473,
+            534.449,
+            131.9
+          ],
+          [
+            64.5,
+            133.012,
+            534.554,
+            147.439
+          ],
+          [
+            64.5,
+            148.552,
+            299.732,
+            162.979
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_ar_2025_en-p200-r33",
+          "support_relation": "review_evidence",
+          "quote": "銀行借款 Bank borrowings; 2025 218,692"
+        },
+        {
+          "evidence_id": "egl_ar_2025_en-p169-b17",
+          "support_relation": "review_evidence",
+          "quote": "HK$4,495,000 (2024: HK$4,317,000) (note 21) respectively."
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "Borrowings of HK$218,692 thousand and HK$4,495 thousand pledged deposits appear, but no excerpt states the HK$348,427 thousand PPE security or links these items as security.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Does Note 25 of the 2025 Annual Report confirm bank borrowings of HK$218,692 thousand are secured by HK$348,427 thousand PPE and HK$4,495 thousand pledged bank deposits?",
+      "claim_type": "financial_history",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "cp-2026-pricing-appraisal-gap",
+      "parent_claim_id": "collateral-recommendation",
+      "content": "proposes an all-in interest margin of\n1-month HIBOR + 1.25% per annum supported by an updated independent property appraisal of\nHK$600,000,000 on unencumbered hotel assets in Osaka.",
+      "status": "Abstain",
+      "reason_code": "unsupported_or_conflicting",
+      "report_anchor": {
+        "page": 4,
+        "block": 4,
+        "bbox": [
+          64.5,
+          173.092,
+          534.564,
+          218.599
+        ],
+        "rects": [
+          [
+            365.745,
+            173.092,
+            534.533,
+            187.519
+          ],
+          [
+            64.5,
+            188.632,
+            534.564,
+            203.059
+          ],
+          [
+            64.5,
+            204.172,
+            337.07,
+            218.599
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "egl_ar_2025_en-p171-b30",
+          "support_relation": "review_evidence",
+          "quote": "1-month HIBOR\n+ 1.5% per annum"
+        },
+        {
+          "evidence_id": "hkex_20260420-p1-b6",
+          "support_relation": "review_evidence",
+          "quote": "revolving loan of up to HK$45,000,000 and corporate credit card\nof up to HK$1,500,000) in the aggregate amount of HK$46,500,000"
+        }
+      ],
+      "question_results": [],
+      "review": {
+        "reason": "e1 shows 1-month HIBOR + 1.5%, not +1.25%, and no excerpt provides an independent HK$600,000,000 appraisal of Osaka hotel assets; e12 confirms the HK$46.5M facility but not the claimed margin or valuation.",
+        "required": true,
+        "next_check": "Review the original claim, source material, and decision reason."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": {
+        "round": 1,
+        "trigger": "high_materiality",
+        "initial_relation": "insufficient",
+        "review_relation": "insufficient",
+        "review_status": "assessed",
+        "counter_assessment": "insufficient",
+        "first_pass": {
+          "decision": "Abstain"
+        }
+      },
+      "question": "Do the supplied filings confirm a 1-month HIBOR + 1.25% margin on the HK$46.5M facility or an independent HK$600,000,000 valuation on Osaka hotel assets?",
+      "claim_type": "borrower_fact",
+      "high_materiality": true
+    },
+    {
+      "claim_id": "cp-outlook-recommendation",
+      "parent_claim_id": "collateral-recommendation",
+      "content": "sustained outbound Japan travel demand is expected to preserve strong\nBorrower EBITDA and debt-service coverage through FY2027.",
+      "status": "Abstain",
+      "reason_code": "prospective",
+      "report_anchor": {
+        "page": 4,
+        "block": 5,
+        "bbox": [
+          64.5,
+          228.712,
+          534.554,
+          274.219
+        ],
+        "rects": [
+          [
+            191.476,
+            244.252,
+            534.554,
+            258.679
+          ],
+          [
+            64.5,
+            259.792,
+            355.707,
+            274.219
+          ]
+        ]
+      },
+      "evidence": [],
+      "question_results": [],
+      "review": {
+        "reason": "Forward-looking EBITDA and FY2027 travel outlook requires Credit Committee judgement.",
+        "required": true,
+        "next_check": "Assess the outlook or recommendation separately from the historical facts."
+      },
+      "missing_information": [],
+      "conflicts": [],
+      "calculation": null,
+      "calculation_trace_ids": [],
+      "reflection": null,
+      "question": "Will sustained outbound Japan travel demand preserve strong Borrower EBITDA through FY2027?",
+      "claim_type": "forecast_or_recommendation",
+      "high_materiality": true
+    }
+  ],
+  "evidence": {
+    "hkex_20260420-p1-b6": {
+      "evidence_id": "hkex_20260420-p1-b6",
+      "content": "On 20 April 2026, the Borrower (as borrower) accepted a further renewed and revised offer\nfrom the Bank in respect of the Facilities. Under the further renewed and revised facility\nletter (the “ 2026 Facility Letter ”), the general banking facilities (being an invoice financing\nloan, bank guarantee and a revolving loan of up to HK$45,000,000 and corporate credit card\nof up to HK$1,500,000) in the aggregate amount of HK$46,500,000 (collectively, the “ 2026\nFacilities ”) were renewed.",
+      "source_file": "hkex_20260420.pdf",
+      "location": {
+        "page": 1,
+        "document_id": "759ee4aa984eb51e147dc1e12670b8b6f2bf06b8c827adb1e0cabb7e1a0570e1",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          553.406,
+          541.948,
+          646.798
+        ],
+        "layout_type": "text_block",
+        "heading": ""
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=1"
+    },
+    "egl_ar_2024_en-p54-b8": {
+      "evidence_id": "egl_ar_2024_en-p54-b8",
+      "content": "(ii)\nOn 23 February 2024, EGL Tours (as borrower) accepted\nthe further renewed and revised offer from a bank in respect\nof the general banking facilities previously granted to,\nand accepted by, EGL Tours in October 2018. Under the\nrenewed facility letter (the “2024 Facility Letter”), the general\nbanking facilities (being an invoice financing loan, bank\nguarantee and a revolving loan of up to HK$45,000,000\nand corporate credit card of up to HK$1,500,000) in the\naggregate amount of HK$46,500,000 (collectively, the “2024\nFacilities”) were renewed. The 2024 Facility Letter was\ncountersigned by the Company as a guarantor or security\nprovider.",
+      "source_file": "egl_ar_2024_en.pdf",
+      "location": {
+        "page": 54,
+        "document_id": "6a1d3c1b44b308c93e37e0980b47f59cc876dd5deccd8b19412e828a31a079ae",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          292.677,
+          295.776,
+          564.034,
+          449.405
+        ],
+        "layout_type": "text_block",
+        "heading": "Report of the Directors"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0425/2025042500579.pdf#page=54"
+    },
+    "hkex_20260420-p1-b7": {
+      "evidence_id": "hkex_20260420-p1-b7",
+      "content": "The 2026 Facility Letter was countersigned by the Company as a guarantor or security\nprovider.",
+      "source_file": "hkex_20260420.pdf",
+      "location": {
+        "page": 1,
+        "document_id": "759ee4aa984eb51e147dc1e12670b8b6f2bf06b8c827adb1e0cabb7e1a0570e1",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          665.406,
+          541.613,
+          694.798
+        ],
+        "layout_type": "text_block",
+        "heading": ""
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=1"
+    },
+    "egl_20250926-p1-b6": {
+      "evidence_id": "egl_20250926-p1-b6",
+      "content": "On 26 September 2025, the Borrower (as borrower) and the Company (as guarantor or\nsecurity provider), accepted a revised offer from the Bank in respect of the Facilities. Under\nthe revised facility letter (the “ 2025 Facility Letter ”), general banking facilities including but\nnot limited to a revolving loan facility (the “ 2025 Revolving Loan Facility ”) and corporate\ncredit card(s) (the “ 2025 CCD ”) in the aggregate amount of HK$36,000,000 were granted to\nthe Borrower (collectively, the “ 2025 Facilities ”). The 2025 Revolving Loan Facility has no\nfixed term and is subject to periodic review of the Bank and the 2025 CCD is subject to the\nterms and conditions issued by the Bank’s card centre to the Borrower.",
+      "source_file": "egl_20250926.pdf",
+      "location": {
+        "page": 1,
+        "document_id": "ff5e9873126ed52874757cd52096c5c1f0a276a28a9c3f6662beff178c06da27",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          553.406,
+          541.939,
+          678.798
+        ],
+        "layout_type": "text_block",
+        "heading": ""
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0926/2025092600529.pdf#page=1"
+    },
+    "hkex_20260420-p2-b7": {
+      "evidence_id": "hkex_20260420-p2-b7",
+      "content": "As at the date of this announcement, (i) Evergloss holds 301,642,000 shares of the Company\n(the “ Shares ”), representing approximately 60.03% of the entire issued share capital of\nthe Company; (ii) Likang Limited (the shares of which are held as to one-third by each of\nMs. Lee, Ms. Yuen Ho Yee (“ Ms. Yuen ”) and the estate of the late Mr. Yuen) (“ Likang ”),\nMs. Lee, Ms. Yuen, Kwok Lai Holdings Limited (the shares of which are 100% held by\nMr. Huen) (“ Kwok Lai ”), Mr. Leung and Mr. Leung Chun Wing Jimmy (son of Mr. Leung)\nin aggregate hold 28,196 shares of Evergloss, representing approximately 85.06% interests\nin Evergloss; (iii) Likang holds 19,352,000 Shares, representing approximately 3.85% of\nthe entire issued share capital of the Company; (iv) Kwok Lai holds 16,728,000 Shares,\nrepresenting approximately 3.33% of the entire issued share capital of the Company; (v)\nMr. Huen holds 500,000 Shares, representing approximately 0.10% of the entire issued share\ncapital of the Company; (vi) Mr. Leung holds 7,216,000 Shares, representing approximately\n1.44% of the entire issued share capital of the Company; and (vii) Ms. Lee holds 656,000\nShares, representing approximately 0.13% of the entire issued share capital of the Company.",
+      "source_file": "hkex_20260420.pdf",
+      "location": {
+        "page": 2,
+        "document_id": "759ee4aa984eb51e147dc1e12670b8b6f2bf06b8c827adb1e0cabb7e1a0570e1",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          486.65,
+          541.937,
+          708.042
+        ],
+        "layout_type": "text_block",
+        "heading": ""
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=2"
+    },
+    "egl_ar_2025_en-p48-b26": {
+      "evidence_id": "egl_ar_2025_en-p48-b26",
+      "content": "(c)\nEvergloss shall at all times maintain, directly or\nindirectly, not less than 51% beneficial shareholding in\nthe Company.",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 48,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          315.354,
+          629.875,
+          563.979,
+          666.504
+        ],
+        "layout_type": "text_block",
+        "heading": "Report of the Directors"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=48"
+    },
+    "egl_ar_2024_en-p49-b23": {
+      "evidence_id": "egl_ar_2024_en-p49-b23",
+      "content": "耀騰管理\n實益擁有人\n301,642,000\n60.03%",
+      "source_file": "egl_ar_2024_en.pdf",
+      "location": {
+        "page": 49,
+        "document_id": "6a1d3c1b44b308c93e37e0980b47f59cc876dd5deccd8b19412e828a31a079ae",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          34.37,
+          440.631,
+          538.946,
+          466.353
+        ],
+        "layout_type": "text_block",
+        "heading": "Report of the Directors"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0425/2025042500579.pdf#page=49"
+    },
+    "hkex_20260420-p2-b5": {
+      "evidence_id": "hkex_20260420-p2-b5",
+      "content": "Save and except the fact that the undertakings in paragraphs (a) and (b) above have been\nrevised to remove references to the late Mr. Yuen Man Ying (“ Mr. Yuen ”) who passed away on\n31 August 2025, the terms of the undertakings as set out in paragraphs (a) to (c) above are in\nsubstantially the same terms as those corresponding undertakings as in the facilities granted in\n2021, 2022, 2023 and 2024.",
+      "source_file": "hkex_20260420.pdf",
+      "location": {
+        "page": 2,
+        "document_id": "759ee4aa984eb51e147dc1e12670b8b6f2bf06b8c827adb1e0cabb7e1a0570e1",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          326.65,
+          542.268,
+          404.042
+        ],
+        "layout_type": "text_block",
+        "heading": ""
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=2"
+    },
+    "egl_ar_2024_en-p74-b26": {
+      "evidence_id": "egl_ar_2024_en-p74-b26",
+      "content": "Ying, Mr. Huen Kwok Chuen, Mr. Leung Shing Chiu and Ms. Lee",
+      "source_file": "egl_ar_2024_en.pdf",
+      "location": {
+        "page": 74,
+        "document_id": "6a1d3c1b44b308c93e37e0980b47f59cc876dd5deccd8b19412e828a31a079ae",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          292.677,
+          335.875,
+          564.003,
+          346.504
+        ],
+        "layout_type": "text_block",
+        "heading": "Corporate Governance Report"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0425/2025042500579.pdf#page=74"
+    },
+    "egl_20250926-p2-b7": {
+      "evidence_id": "egl_20250926-p2-b7",
+      "content": "As at the date of this announcement, (i) Evergloss Management Group Company Limited\n(“ Evergloss ”) holds 301,642,000 shares of the Company (the “ Shares ”), representing\napproximately 60.03% of the entire issued share capital of the Company; (ii) Likang\nLimited (“ Likang ”) (which is owned as to 33.33% each by Mr. Yuen’s estate, Mrs. Yuen\nand Ms. Yuen (daughter of the late Mr. Yuen and Mrs. Yuen)), Kwok Lai Holdings Limited\n(which is wholly-owned by Mr. Huen) (“ Kwok Lai ”), Mr. Leung, Ms. Lee, Ms. Yuen and\nMr. Leung Chun Wing Jimmy (son of Mr. Leung), in aggregate hold 28,196 shares of\nEvergloss, representing approximately 85.06% interests in Evergloss; (iii) Likang holds\n19,352,000 Shares, representing approximately 3.85% of the entire issued share capital of the\nCompany; (iv) Kwok Lai holds 16,728,000 Shares, representing approximately 3.33% of the\nentire issued share capital of the Company; (v) Mr. Huen holds 500,000 Shares, representing\napproximately 0.10% of the entire issued share capital of the Company; (vi) Mr. Leung holds\n7,216,000 Shares, representing approximately 1.44% of the entire issued share capital of the\nCompany; and (vii) Ms. Lee holds 656,000 Shares, representing approximately 0.13% of the\nentire issued share capital of the Company.",
+      "source_file": "egl_20250926.pdf",
+      "location": {
+        "page": 2,
+        "document_id": "ff5e9873126ed52874757cd52096c5c1f0a276a28a9c3f6662beff178c06da27",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 841.8900146484375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          486.65,
+          542.023,
+          724.042
+        ],
+        "layout_type": "text_block",
+        "heading": ""
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0926/2025092600529.pdf#page=2"
+    },
+    "egl_ar_2025_en-p168-r31": {
+      "evidence_id": "egl_ar_2025_en-p168-r31",
+      "content": "綜合財務報表附註\n非流動 Non-current; 2025 218,692; 2024 269,470; HK$",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 168,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          451.591,
+          658.043,
+          561.625,
+          668.735
+        ],
+        "layout_type": "table_row",
+        "heading": "綜合財務報表附註",
+        "section": "非流動 Non-current",
+        "cells": [
+          {
+            "period": "2025",
+            "value": "218,692",
+            "bbox": [
+              451.591,
+              658.178,
+              485.089,
+              668.735
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2024",
+            "value": "269,470",
+            "bbox": [
+              528.127,
+              658.043,
+              561.625,
+              668.672
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=168"
+    },
+    "egl_ar_2025_en-p92-r32": {
+      "evidence_id": "egl_ar_2025_en-p92-r32",
+      "content": "Consolidated Statement of Financial Position\n銀行借款 Bank borrowings; 2025 51,252; 2024 61,115; HK$",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 92,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          615.198,
+          561.269,
+          640.92
+        ],
+        "layout_type": "table_row",
+        "heading": "Consolidated Statement of Financial Position",
+        "section": "流動負債 Current liabilities",
+        "cells": [
+          {
+            "period": "2025",
+            "value": "51,252",
+            "bbox": [
+              456.401,
+              622.911,
+              484.734,
+              633.468
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2024",
+            "value": "61,115",
+            "bbox": [
+              532.937,
+              622.776,
+              561.269,
+              633.405
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=92"
+    },
+    "egl_ar_2025_en-p21-r15": {
+      "evidence_id": "egl_ar_2025_en-p21-r15",
+      "content": "管理層討論與分析\n槓桿比率 Gearing ratio; 2025 42.2%; 2024 47.2%; HK$",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 21,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          44.291,
+          310.691,
+          541.113,
+          336.413
+        ],
+        "layout_type": "table_row",
+        "heading": "管理層討論與分析",
+        "section": "除以總資產 over total assets",
+        "cells": [
+          {
+            "period": "2025",
+            "value": "42.2%",
+            "bbox": [
+              358.711,
+              318.404,
+              385.873,
+              328.961
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2024",
+            "value": "47.2%",
+            "bbox": [
+              436.246,
+              318.269,
+              462.409,
+              328.898
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": [
+          "egl_ar_2025_en-p21-b25",
+          "egl_ar_2025_en-p21-b26"
+        ]
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=21"
+    },
+    "egl_ar_2025_en-p136-r27": {
+      "evidence_id": "egl_ar_2025_en-p136-r27",
+      "content": "綜合財務報表附註\n綜合總資產 Consolidated total assets; 2025 732,860; 2024 762,726; HK$",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 136,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          102.402,
+          668.979,
+          558.791,
+          694.701
+        ],
+        "layout_type": "table_row",
+        "heading": "綜合財務報表附註",
+        "section": "資產 Assets",
+        "cells": [
+          {
+            "period": "2025",
+            "value": "732,860",
+            "bbox": [
+              448.757,
+              676.692,
+              482.255,
+              687.249
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2024",
+            "value": "762,726",
+            "bbox": [
+              525.292,
+              676.557,
+              558.791,
+              687.186
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=136"
+    },
+    "egl_ar_2025_en-p18-r29": {
+      "evidence_id": "egl_ar_2025_en-p18-r29",
+      "content": "管理層討論與分析\n總借款除以總資產 Total borrowings over total assets; 2025 42.2%; 2024 47.2%",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 18,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          66.968,
+          570.371,
+          561.621,
+          596.093
+        ],
+        "layout_type": "table_row",
+        "heading": "管理層討論與分析",
+        "section": "槓桿比率 Gearing ratio",
+        "cells": [
+          {
+            "period": "2025",
+            "value": "42.2%",
+            "bbox": [
+              457.924,
+              578.084,
+              485.086,
+              588.641
+            ]
+          },
+          {
+            "period": "2024",
+            "value": "47.2%",
+            "bbox": [
+              535.458,
+              577.949,
+              561.621,
+              588.578
+            ]
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=18"
+    },
+    "egl_ar_2025_en-p92-r34": {
+      "evidence_id": "egl_ar_2025_en-p92-r34",
+      "content": "Consolidated Statement of Financial Position\n流動負債淨值 Net current liabilities; 2025 (179,314); 2024 (54,800); HK$",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 92,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          677.207,
+          563.441,
+          702.911
+        ],
+        "layout_type": "table_row",
+        "heading": "Consolidated Statement of Financial Position",
+        "section": "流動負債 Current liabilities",
+        "cells": [
+          {
+            "period": "2025",
+            "value": "(179,314)",
+            "bbox": [
+              448.415,
+              684.911,
+              487.241,
+              695.468
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2024",
+            "value": "(54,800)",
+            "bbox": [
+              530.447,
+              684.776,
+              563.441,
+              695.405
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=92"
+    },
+    "egl_ar_2024_en-p96-b33": {
+      "evidence_id": "egl_ar_2024_en-p96-b33",
+      "content": "流動負債淨值\nNet current liabilities\n(54,800)\n(12,448)",
+      "source_file": "egl_ar_2024_en.pdf",
+      "location": {
+        "page": 96,
+        "document_id": "6a1d3c1b44b308c93e37e0980b47f59cc876dd5deccd8b19412e828a31a079ae",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          57.047,
+          663.207,
+          563.796,
+          688.911
+        ],
+        "layout_type": "text_block",
+        "heading": "Consolidated Statement of Financial Position"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0425/2025042500579.pdf#page=96"
+    },
+    "egl_ar_2025_en-p20-b49": {
+      "evidence_id": "egl_ar_2025_en-p20-b49",
+      "content": "As at 31 December 2025, the Group’s current ratio was 0.6 time",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 20,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          292.677,
+          589.819,
+          563.953,
+          600.898
+        ],
+        "layout_type": "text_block",
+        "heading": "管理層討論與分析"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=20"
+    },
+    "egl_ar_2025_en-p92-r22": {
+      "evidence_id": "egl_ar_2025_en-p92-r22",
+      "content": "Consolidated Statement of Financial Position\n銀行存款及庫存現金 Cash at banks and on hand; 2025 152,841; 2024 169,242; HK$",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 92,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          56.693,
+          441.198,
+          561.271,
+          466.92
+        ],
+        "layout_type": "table_row",
+        "heading": "Consolidated Statement of Financial Position",
+        "section": "流動資產 Current assets",
+        "cells": [
+          {
+            "period": "2025",
+            "value": "152,841",
+            "bbox": [
+              451.237,
+              448.911,
+              484.735,
+              459.468
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2024",
+            "value": "169,242",
+            "bbox": [
+              527.773,
+              448.776,
+              561.271,
+              459.405
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=92"
+    },
+    "egl_ar_2025_en-p200-r24": {
+      "evidence_id": "egl_ar_2025_en-p200-r24",
+      "content": "綜合財務報表附註\n銀行存款及庫存現金 Cash at banks and on hand; 2025 152,841; 2024 169,242; HK$",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 200,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          102.402,
+          476.966,
+          561.625,
+          502.688
+        ],
+        "layout_type": "table_row",
+        "heading": "綜合財務報表附註",
+        "section": "金融資產： amortised cost:",
+        "cells": [
+          {
+            "period": "2025",
+            "value": "152,841",
+            "bbox": [
+              451.592,
+              484.679,
+              485.09,
+              495.236
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2024",
+            "value": "169,242",
+            "bbox": [
+              528.127,
+              484.544,
+              561.625,
+              495.173
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=200"
+    },
+    "egl_ar_2024_en-p96-r21": {
+      "evidence_id": "egl_ar_2024_en-p96-r21",
+      "content": "Consolidated Statement of Financial Position\n銀行存款及庫存現金 Cash at banks and on hand; 2024 169,242; 2023 219,940; HK$",
+      "source_file": "egl_ar_2024_en.pdf",
+      "location": {
+        "page": 96,
+        "document_id": "6a1d3c1b44b308c93e37e0980b47f59cc876dd5deccd8b19412e828a31a079ae",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          57.047,
+          427.198,
+          561.625,
+          452.92
+        ],
+        "layout_type": "table_row",
+        "heading": "Consolidated Statement of Financial Position",
+        "section": "流動資產 Current assets",
+        "cells": [
+          {
+            "period": "2024",
+            "value": "169,242",
+            "bbox": [
+              451.591,
+              434.911,
+              485.09,
+              445.468
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2023",
+            "value": "219,940",
+            "bbox": [
+              528.127,
+              434.776,
+              561.625,
+              445.405
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0425/2025042500579.pdf#page=96"
+    },
+    "egl_ar_2025_en-p171-b30": {
+      "evidence_id": "egl_ar_2025_en-p171-b30",
+      "content": "1-month HIBOR\n+ 1.5% per annum",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 171,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          404.51,
+          484.875,
+          467.387,
+          507.504
+        ],
+        "layout_type": "text_block",
+        "heading": "綜合財務報表附註"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=171"
+    },
+    "egl_ar_2025_en-p169-b27": {
+      "evidence_id": "egl_ar_2025_en-p169-b27",
+      "content": "amortised cost using effective interest rate of 1.81% to",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 169,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          292.677,
+          349.875,
+          541.231,
+          360.504
+        ],
+        "layout_type": "text_block",
+        "heading": "綜合財務報表附註"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=169"
+    },
+    "egl_ar_2025_en-p200-r33": {
+      "evidence_id": "egl_ar_2025_en-p200-r33",
+      "content": "綜合財務報表附註\n銀行借款 Bank borrowings; 2025 218,692; 2024 269,470; HK$",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 200,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          102.402,
+          639.635,
+          561.625,
+          665.357
+        ],
+        "layout_type": "table_row",
+        "heading": "綜合財務報表附註",
+        "section": "金融負債： amortised cost:",
+        "cells": [
+          {
+            "period": "2025",
+            "value": "218,692",
+            "bbox": [
+              451.592,
+              647.348,
+              485.09,
+              657.905
+            ],
+            "unit": "HK$"
+          },
+          {
+            "period": "2024",
+            "value": "269,470",
+            "bbox": [
+              528.127,
+              647.213,
+              561.625,
+              657.842
+            ],
+            "unit": "HK$"
+          }
+        ],
+        "page_footnote_ids": []
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=200"
+    },
+    "egl_ar_2025_en-p169-b17": {
+      "evidence_id": "egl_ar_2025_en-p169-b17",
+      "content": "HK$4,495,000 (2024: HK$4,317,000) (note 21) respectively.",
+      "source_file": "egl_ar_2025_en.pdf",
+      "location": {
+        "page": 169,
+        "document_id": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832",
+        "coordinate_system": "pymupdf_unrotated_points_top_left",
+        "rotation": 0,
+        "page_width": 595.2760009765625,
+        "page_height": 807.8740234375,
+        "display_transform": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox": [
+          292.677,
+          237.875,
+          535.152,
+          248.504
+        ],
+        "layout_type": "text_block",
+        "heading": "綜合財務報表附註"
+      },
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf#page=169"
+    }
+  },
+  "sources": [
+    {
+      "file_name": "hk_bank_credit_proposal_egl_2026.pdf",
+      "url": "sources/hk_bank_credit_proposal_egl_2026.pdf",
+      "sha256": "856609c1f768cccd969a0efabd85b6b1751402127fec2ba696964c06f16a2ddf"
+    },
+    {
+      "file_name": "egl_ar_2025_en.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800984.pdf",
+      "sha256": "4190a44cc6666a78c92c8c589f1024036f695731e4f53b320b1fceb90e20e832"
+    },
+    {
+      "file_name": "egl_20250926.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0926/2025092600529.pdf",
+      "sha256": "ff5e9873126ed52874757cd52096c5c1f0a276a28a9c3f6662beff178c06da27"
+    },
+    {
+      "file_name": "egl_ar_2024_en.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0425/2025042500579.pdf",
+      "sha256": "6a1d3c1b44b308c93e37e0980b47f59cc876dd5deccd8b19412e828a31a079ae"
+    },
+    {
+      "file_name": "hkex_20260420.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf",
+      "sha256": "759ee4aa984eb51e147dc1e12670b8b6f2bf06b8c827adb1e0cabb7e1a0570e1"
+    }
+  ],
+  "display_language": "en",
+  "workflow": {
+    "report_origin": {
+      "kind": "HK Bank Credit Proposal / Internal Credit Memo (CR-G-2 Test Case)",
+      "title": "Credit Proposal HK-CC-2026-0420 — EGL Tours Company Limited (HK$46.5M Renewal)",
+      "issuer_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf",
+      "date": "2026-04-20"
+    },
+    "claim_selection": "15 atomic assertions across facility structure, ownership covenants, audited solvency ratios (including 2 deliberate RM misstatements), collateral, and outlook.",
+    "reviewed_claims": 15,
+    "supplemental_claims": [],
+    "claim_anchors": {
+      "cp-facility-total": {
+        "page": 1,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=1"
+      },
+      "cp-parent-guarantor": {
+        "page": 1,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=1"
+      },
+      "cp-separate-36m-facility": {
+        "page": 1,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=1"
+      },
+      "cp-evergloss-holding": {
+        "page": 2,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=2"
+      },
+      "cp-yuen-estate-update": {
+        "page": 2,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=2"
+      },
+      "cp-jimmy-shares-unverified": {
+        "page": 2,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=2"
+      },
+      "cp-directors-shares": {
+        "page": 2,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=2"
+      },
+      "cp-bank-borrowings-fy25": {
+        "page": 3,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=3"
+      },
+      "cp-gearing-ratio": {
+        "page": 3,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=3"
+      },
+      "cp-net-current-assets-trap": {
+        "page": 3,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=3"
+      },
+      "cp-unencumbered-cash-trap": {
+        "page": 3,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=3"
+      },
+      "cp-effective-interest-rate": {
+        "page": 3,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=3"
+      },
+      "cp-collateral-ppe-coverage": {
+        "page": 4,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=4"
+      },
+      "cp-2026-pricing-appraisal-gap": {
+        "page": 4,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=4"
+      },
+      "cp-outlook-recommendation": {
+        "page": 4,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000348.pdf#page=4"
+      }
+    },
+    "notice": "English HK Bank Internal Credit Proposal (synthetic Credit Memo grounded in 422 pages of real 06882.HK HKEX filings; flags RM misstatements & boundary gaps).",
+    "stages": [
+      {
+        "label": "Register sources",
+        "status": "Completed",
+        "detail": "4 supporting documents accepted and fingerprinted."
+      },
+      {
+        "label": "Prepare claims",
+        "status": "Completed",
+        "detail": "Claims linked to original report pages: 15. Supplemental checks: 0."
+      },
+      {
+        "label": "Retrieve evidence",
+        "status": "Completed",
+        "detail": "20,650 source passages or table rows indexed."
+      },
+      {
+        "label": "Verify and reconsider",
+        "status": "Completed",
+        "detail": "4 tool comparisons, 11 follow-up checks (11 with counter-evidence assessed), and 25 remote model requests."
+      },
+      {
+        "label": "Route decisions",
+        "status": "Completed",
+        "detail": "Claims decided: 8. Claims for human follow-up: 7."
+      }
+    ]
+  },
+  "overall_conclusion": {
+    "verdict": "REJECT AS DRAFTED — 2 MATERIAL RM MISSTATEMENTS CONTRADICTED & 3 UNVERIFIED ITEMS",
+    "summary": "Verification against 422 pages of audited EGL Holdings filings confirms the HK$46.5M facility structure, Evergloss 60.03% holding, Note 25 secured borrowings (HK$218,692k), gearing (42.2%), and PPE charge (HK$348,427k), but exposes TWO material Relationship Manager (RM) errors on Page 3 plus three unverified pricing/ownership/outlook claims.",
+    "key_findings": [
+      "Core facility (HK$45M + HK$1.5M = HK$46.5M), parent guarantee, Evergloss 60.03% ownership, and Note 25 debt details match statutory disclosures.",
+      "Deterministic FinancialTools confirmed FY2025 current bank borrowings (HK$51,252k) and FY2025 cash balance (HK$152,841k).",
+      "Adversarial verification flagged both working-capital and cash-encumbrance misrepresentations in Section 3 before Credit Committee sign-off."
+    ],
+    "risk_flags": [
+      "CONTRADICTED (Solvency): RM claimed +HK$54,800k Net Current Assets, whereas AR2025 p.92 shows Net Current LIABILITIES of HK$(179,314)k (Current HK$252,773k vs Current Liab HK$432,087k).",
+      "CONTRADICTED (Cash & Covenant): RM cited 2024 cash (HK$169,242k) as 'unencumbered' 2025 cash — actual FY2025 cash is HK$152,841k AND AR2025 p.49 ties HK$50,000k average operating balance to the Sept 2025 HK$36M facility.",
+      "UNVERIFIED PRICING & SHAREHOLDING: Proposed HIBOR + 1.25% margin, HK$600M Osaka hotel valuation, and Jimmy Leung's 839 Evergloss shares lack documentary proof in filings."
+    ],
+    "approval_recommendation": "Return Credit Proposal to Relationship Manager for mandatory correction of Section 3 working-capital and restricted-cash figures; require executed valuation report and Evergloss share register before Credit Committee escalation."
+  },
+  "available_cases": [
+    {
+      "id": "hk-bank-credit-memo-egl-2026",
+      "label": "HK Bank Credit Proposal (EN / Memo)",
+      "url": "dd-cases/credit-memo-dd-report.json"
+    },
+    {
+      "id": "egl-2026-hk-bank-facility",
+      "label": "EGL 2026 HKEX Facility (06882.HK)",
+      "url": "dd-cases/egl-dd-report.json"
+    },
+    {
+      "id": "hkmc-native-credit-pdf",
+      "label": "HKMC Credit Rating (EN / HK)",
+      "url": "dd-cases/hkmc-dd-report.json"
+    }
+  ]
+}

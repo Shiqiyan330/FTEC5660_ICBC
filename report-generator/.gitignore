@@ -11,6 +11,7 @@
 # production
 /build
 /public/verification-report.json
+/public/dd-cases/
 /public/sources/
 
 # misc

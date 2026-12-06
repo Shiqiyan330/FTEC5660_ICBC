@@ -3,19 +3,46 @@ const path = require('node:path');
 
 const project = path.resolve(__dirname, '..');
 const root = path.resolve(project, '..');
-const source = path.join(root, 'data', 'results', 'verification_web.json');
-if (!fs.existsSync(source)) {
-  throw new Error('缺少 verification_web.json。请先运行 scripts/export_verification_web.py。');
-}
-const payload = JSON.parse(fs.readFileSync(source, 'utf8'));
-if (payload.display_language !== 'en') {
-  throw new Error('请使用 --translations data/results/verification_translations.en.json 导出英文网页数据。');
-}
 const publicDir = path.join(project, 'public');
-fs.copyFileSync(source, path.join(publicDir, 'verification-report.json'));
-fs.mkdirSync(path.join(publicDir, 'sources'), { recursive: true });
-for (const item of payload.sources) {
-  if (path.basename(item.file_name) !== item.file_name) throw new Error('材料文件名不能包含路径');
-  fs.copyFileSync(path.join(root, 'data', item.file_name), path.join(publicDir, 'sources', item.file_name));
+const sourcesOut = path.join(publicDir, 'sources');
+const casesOut = path.join(publicDir, 'dd-cases');
+
+fs.mkdirSync(sourcesOut, { recursive: true });
+fs.mkdirSync(casesOut, { recursive: true });
+
+const demoCasesDir = path.join(root, 'data', 'demo-cases');
+const defaultV2 = path.join(demoCasesDir, 'credit-memo-dd-report.json');
+
+if (fs.existsSync(defaultV2)) {
+  fs.copyFileSync(defaultV2, path.join(publicDir, 'verification-report.json'));
+
+  const jsonFiles = fs.readdirSync(demoCasesDir).filter(name => name.endsWith('.json'));
+  for (const name of jsonFiles) {
+    fs.copyFileSync(path.join(demoCasesDir, name), path.join(casesOut, name));
+  }
+
+  const demoSourcesDir = path.join(demoCasesDir, 'sources');
+  if (fs.existsSync(demoSourcesDir)) {
+    for (const pdfName of fs.readdirSync(demoSourcesDir)) {
+      if (pdfName.endsWith('.pdf')) {
+        fs.copyFileSync(path.join(demoSourcesDir, pdfName), path.join(sourcesOut, pdfName));
+      }
+    }
+  }
+  console.log(`Synced v2 default case (credit-memo-dd-report.json) and ${jsonFiles.length} demo cases.`);
+} else {
+  const source = path.join(root, 'data', 'results', 'verification_web.json');
+  if (!fs.existsSync(source)) {
+    throw new Error('Missing verification_web.json or data/demo-cases/credit-memo-dd-report.json');
+  }
+  const payload = JSON.parse(fs.readFileSync(source, 'utf8'));
+  if (payload.display_language !== 'en') {
+    throw new Error('Expected English display_language in verification_web.json');
+  }
+  fs.copyFileSync(source, path.join(publicDir, 'verification-report.json'));
+  for (const item of payload.sources) {
+    if (path.basename(item.file_name) !== item.file_name) throw new Error('Invalid source filename');
+    fs.copyFileSync(path.join(root, 'data', item.file_name), path.join(sourcesOut, item.file_name));
+  }
+  console.log(`Synced v1 report with ${payload.claims.length} claims and ${payload.sources.length} sources.`);
 }
-console.log(`已同步 ${payload.claims.length} 条核验结果和 ${payload.sources.length} 份原始材料。`);
