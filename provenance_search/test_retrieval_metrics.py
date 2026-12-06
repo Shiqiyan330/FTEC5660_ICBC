@@ -98,5 +98,38 @@ def test_missing_counter_ranking_cannot_inherit_support_or_inflate_aggregate():
     assert result["counter_queries_with_explicit_ranking"] == 1
     assert result["mandatory_counter_evidence_recall_at_20"] is None
     assert result["mandatory_counter_evidence_complete_at_20"] is None
+    assert result["mandatory_counter_unassessed_at_20"] is None
     assert result["queries"][0]["mandatory_counter_evidence_complete_at_20"] is True
     assert result["queries"][1]["mandatory_counter_evidence_complete_at_20"] is None
+
+
+def test_retrieved_mandatory_counter_requires_its_own_assessment_record():
+    gold = {"queries": [
+        _query(key, {"counter": 3}, mandatory_counter_evidence=["counter"])
+        for key in ("assessed", "untouched", "empty", "skipped", "degraded")
+    ]}
+    cases = (
+        ("assessed", ["renamed-counter"], "complete", ["renamed-counter"]),
+        ("untouched", ["counter"], "complete", []),
+        ("empty", [], "complete", []),
+        ("skipped", [], "not_run", []),
+        ("degraded", ["counter"], "degraded", []),
+    )
+    run = {
+        "results": [{"query_id": key, "candidates": ["counter"], "counter_candidates": ranked}
+                    for key, ranked, _, _ in cases],
+        "counter_audit": {key: {"counter_search_status": status, "assessed_counter_ids": assessed}
+                          for key, _, status, assessed in cases},
+    }
+
+    result = evaluate_ablation(
+        gold, {"run": run}, exact_alignments={"run": {"renamed-counter": "counter"}},
+    )["runs"]["run"]
+    assert result["mandatory_counter_search_status_counts"] == {"complete": 3, "not_run": 1, "degraded": 1}
+    assert result["mandatory_counter_evidence_recall_at_20"] == 3 / 5
+    assert result["mandatory_counter_unassessed_at_20"] == 2
+    assert result["mandatory_counter_assessment_coverage_of_retrieved_at_20"] == 1 / 3
+
+    run["counter_audit"]["untouched"]["assessed_counter_ids"] = ["absent"]
+    with pytest.raises(ValueError, match="must come from the counter ranking"):
+        evaluate_ablation(gold, {"run": run})

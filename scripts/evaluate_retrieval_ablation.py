@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
 from statistics import mean
@@ -132,15 +133,45 @@ def _ranking_metrics(grades, ranked):
     return len(relevant), found / len(relevant), observed / ideal
 
 
-def _evaluate(row, ranked, exact_ranked, counter_ranked):
+def _counter_audits(run, counter_ranked, exact_aliases):
+    raw_audits = run.get("counter_audit", {})
+    if not isinstance(raw_audits, Mapping) or set(raw_audits) - set(counter_ranked):
+        raise ValueError("Counter audit must be keyed by ranked query IDs")
+    audits = dict.fromkeys(counter_ranked, (None, None))
+    if not raw_audits:
+        return audits
+    audit_rows = []
+    for query_id, audit in raw_audits.items():
+        if (not isinstance(audit, Mapping)
+                or audit.get("counter_search_status") not in ("not_run", "complete", "degraded")
+                or counter_ranked[query_id] is None):
+            raise ValueError(f"Incomplete counter-evidence audit: {query_id}")
+        audit_rows.append({"query_id": query_id, "assessed_counter_ids": audit.get("assessed_counter_ids")})
+    ranked = candidate_ranks(run, field="counter_candidates", optional=True)
+    assessed = candidate_ranks({"results": audit_rows}, field="assessed_counter_ids")
+    aliases = exact_aliases or {}
+    for query_id, identifiers in assessed.items():
+        status = raw_audits[query_id]["counter_search_status"]
+        if status == "not_run" and ranked[query_id]:
+            raise ValueError(f"Counter candidates require a search: {query_id}")
+        if not set(identifiers).issubset(ranked[query_id]):
+            raise ValueError(f"Assessed counter-evidence must come from the counter ranking: {query_id}")
+        audits[query_id] = (status, [aliases.get(identifier, identifier) for identifier in identifiers])
+    return audits
+
+
+def _evaluate(row, ranked, exact_ranked, counter_ranked, counter_audit):
     relevant_count, recall, ndcg = _ranking_metrics(row.relevance, ranked)
     exact_count, exact_recall, exact_ndcg = _ranking_metrics(row.exact_relevance, exact_ranked)
     actionable = row.actionable_ids
     groups = row.required_evidence_groups or []
     counter = set(row.mandatory_counter_evidence or [])
     exact_top = set(exact_ranked[:20])
-    counter_found = len(counter.intersection(counter_ranked[:20])) if counter_ranked is not None else None
+    found_ids = counter.intersection(counter_ranked[:20]) if counter_ranked is not None else None
+    counter_found = len(found_ids) if found_ids is not None else None
     counter_scorable = bool(counter) and counter_found is not None
+    counter_status, assessed_counter = counter_audit
+    assessed_found = len(found_ids.intersection(assessed_counter)) if counter and assessed_counter is not None else None
     return {
         "query_id": row.query_id,
         "relevant_count": relevant_count,
@@ -157,6 +188,9 @@ def _evaluate(row, ranked, exact_ranked, counter_ranked):
         "mandatory_counter_evidence_found_at_20": counter_found,
         "mandatory_counter_evidence_recall_at_20": counter_found / len(counter) if counter_scorable else None,
         "mandatory_counter_evidence_complete_at_20": counter_found == len(counter) if counter_scorable else None,
+        "counter_search_status": counter_status,
+        "mandatory_counter_assessed_at_20": assessed_found,
+        "mandatory_counter_unassessed_at_20": counter_found - assessed_found if assessed_found is not None else None,
     }
 
 
@@ -166,6 +200,7 @@ def evaluate_ablation(gold, runs, *, split="blind", alignments=None, exact_align
     Exact alignments only rename the same physical evidence location. Broad
     alignments can project different locations, such as mapping rows to pages.
     Mandatory counter coverage requires an explicit counter_candidates ranking.
+    Assessment coverage also requires a recorded counter audit.
     """
     gold_rows = validate_gold(gold)
     target = [row for row in gold_rows if row.split == split]
@@ -190,10 +225,12 @@ def evaluate_ablation(gold, runs, *, split="blind", alignments=None, exact_align
         counter_ranked = candidate_ranks(
             run, aliases=exact_aliases, exact=True, field="counter_candidates", optional=True,
         )
+        counter_audits = _counter_audits(run, counter_ranked, exact_aliases)
         if any(row.query_id not in ranked for row in target):
             raise ValueError(f"Run {label} did not return every query for split {split}")
         details = [
-            _evaluate(row, ranked[row.query_id], exact_ranked[row.query_id], counter_ranked[row.query_id])
+            _evaluate(row, ranked[row.query_id], exact_ranked[row.query_id], counter_ranked[row.query_id],
+                      counter_audits[row.query_id])
             for row in target
         ]
         scores = {}
@@ -218,8 +255,16 @@ def evaluate_ablation(gold, runs, *, split="blind", alignments=None, exact_align
                 mean(row[key] for row in details if row[key] is not None)
                 if counter_observed and counter_observed == counter_query_count else None
             )
+        audited = [row for row in details if row["mandatory_counter_assessed_at_20"] is not None]
+        assessed = sum(row["mandatory_counter_assessed_at_20"] for row in audited)
+        found = sum(row["mandatory_counter_evidence_found_at_20"] for row in audited)
+        all_audited = bool(audited) and len(audited) == counter_query_count
         results[label] = {
             **scores, **coverage, "counter_queries_with_explicit_ranking": counter_observed,
+            "counter_queries_with_assessment_audit": len(audited),
+            "mandatory_counter_search_status_counts": dict(Counter(row["counter_search_status"] for row in audited)),
+            "mandatory_counter_unassessed_at_20": found - assessed if all_audited else None,
+            "mandatory_counter_assessment_coverage_of_retrieved_at_20": assessed / found if all_audited and found else None,
             "delta_vs_first_run": delta, "aligned_ids": len(aliases or {}), "queries": details,
         }
     return {
