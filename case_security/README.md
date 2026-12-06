@@ -17,6 +17,8 @@ python -m case_security.model_budget_ledger status --path .local/atomic-evaluati
 
 账本只保存总额与已预留金额，精度为百万分之一元。`status` 只读显示总额、已预留额与剩余可预留额度。文本通过案件出站审核后，SQLite 串行提交预留，提交成功才发请求。供应商超时、返回错误或进程退出时保留已提交的预留。共享额度不足时，CLI 保留带 `complete: false` 的诊断并返回 `3`。账本缺失、不可用或总额不匹配时停止核验并返回 `2`。正式评测的所有组使用同一个本地账本文件。调用次数按单次核验计算。事务行为参见 [SQLite 事务](https://www.sqlite.org/lang_transaction.html)及[同步设置](https://www.sqlite.org/pragma.html#pragma_synchronous)。
 
+并发策略进程内，为使用同一账本的 `BudgetedModel` 传入同一个 `ModelBudgetLedger` 实例。预留调用依次进入 SQLite，应用等待和数据库锁等待共用五秒等待预算，超时返回 `budget_ledger_unavailable` 并停止发送。预留提交后即可释放顺序等待。独立实例和进程仍由 SQLite 检查和更新共同限额。
+
 ```powershell
 python -m pytest case_security/test_policy.py case_security/test_budgeted_model.py case_security/test_model_budget_ledger.py
 ```

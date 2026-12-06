@@ -1,12 +1,41 @@
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from decimal import Decimal
 import json
 import sqlite3
 import sys
+from threading import Barrier
 
 import pytest
 
 from case_security.model_budget_ledger import BudgetLedgerError, ModelBudgetLedger, main
+
+
+def test_parallel_threads_can_share_ledger_and_keep_committed_cap(tmp_path):
+    path = tmp_path / "shared.sqlite"
+    ledger = ModelBudgetLedger.initialize(path, cap_cny=Decimal("3"))
+    start = Barrier(8, timeout=10)
+
+    def reserve():
+        start.wait()
+        return ledger.reserve(Decimal("0.6"))
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        pending = [pool.submit(reserve) for _ in range(8)]
+        assert sum(future.result() for future in pending) == 5
+    reopened = ModelBudgetLedger(path, cap_cny=Decimal("3"))
+    assert reopened.status()["reserved_cny"] == "3.000000"
+    assert not reopened.reserve(Decimal("0.000001"))
+
+
+def test_busy_local_reservation_gate_leaves_balance_untouched(tmp_path, monkeypatch):
+    path = tmp_path / "shared.sqlite"
+    ledger = ModelBudgetLedger.initialize(path, cap_cny=Decimal("1"))
+    monkeypatch.setattr("case_security.model_budget_ledger.LOCK_TIMEOUT_SECONDS", 0.01)
+    with ledger._reservation_gate:
+        with pytest.raises(BudgetLedgerError, match="^budget_ledger_unavailable$"):
+            ledger.reserve(Decimal("0.5"))
+    assert ledger.status()["reserved_cny"] == "0.000000"
+    assert ledger.reserve(Decimal("0.5"))
 
 
 def _reserve_shared(path):

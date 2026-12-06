@@ -6,10 +6,13 @@ from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
 import sqlite3
+from threading import Lock
+from time import monotonic
 
 
 MAX_BUDGET_CNY = Decimal("15")
 MAX_BUDGET_MICROS = 15_000_000
+LOCK_TIMEOUT_SECONDS = 5
 
 
 class BudgetLedgerError(RuntimeError):
@@ -33,11 +36,11 @@ def _ledger_path(path: str | Path) -> Path:
 
 
 @contextmanager
-def _transaction(path: Path, *, write: bool):
+def _transaction(path: Path, *, write: bool, timeout: float = LOCK_TIMEOUT_SECONDS):
     try:
         mode = "rw" if write else "ro"
         uri = f"{path.as_uri()}?mode={mode}"
-        with closing(sqlite3.connect(uri, uri=True, timeout=5)) as database, database:
+        with closing(sqlite3.connect(uri, uri=True, timeout=timeout)) as database, database:
             if write:
                 database.execute("PRAGMA synchronous = EXTRA")
             database.execute("BEGIN IMMEDIATE" if write else "BEGIN")
@@ -52,6 +55,7 @@ class ModelBudgetLedger:
     def __init__(self, path: str | Path, *, cap_cny: Decimal):
         self._cap = _micro_cny(cap_cny, "invalid_budget_ledger_cap")
         self._path = _ledger_path(path)
+        self._reservation_gate = Lock()
         # Read-write open permits SQLite to roll back a hot journal after an interrupted run.
         with _transaction(self._path, write=True) as database:
             self._reserved(database)
@@ -97,11 +101,18 @@ class ModelBudgetLedger:
     def reserve(self, amount_cny: Decimal) -> bool:
         """Return True only after the debit is committed. A denial changes no totals."""
         amount = _micro_cny(amount_cny, "invalid_budget_reservation")
-        with _transaction(self._path, write=True) as database:
-            reserved = self._reserved(database)
-            if reserved + amount > self._cap:
-                return False
-            database.execute("UPDATE budget SET reserved_micros = ? WHERE singleton = 1", (reserved + amount,))
+        # Serialize callers sharing this instance before they enter SQLite's busy wait.
+        deadline = monotonic() + LOCK_TIMEOUT_SECONDS
+        if not self._reservation_gate.acquire(timeout=LOCK_TIMEOUT_SECONDS):
+            raise BudgetLedgerError("budget_ledger_unavailable")
+        try:
+            with _transaction(self._path, write=True, timeout=max(0, deadline - monotonic())) as database:
+                reserved = self._reserved(database)
+                if reserved + amount > self._cap:
+                    return False
+                database.execute("UPDATE budget SET reserved_micros = ? WHERE singleton = 1", (reserved + amount,))
+        finally:
+            self._reservation_gate.release()
         return True
 
     def status(self) -> dict[str, str]:
