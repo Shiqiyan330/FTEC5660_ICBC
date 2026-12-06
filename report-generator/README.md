@@ -26,6 +26,28 @@ npm run build
 
 生产构建输出到 `build/`。将整个目录交给静态服务器提供，包括 `sources/` 下的材料文件。
 
+## 英文真实报告本地预览
+
+HKMC 案例以 2025 年 10 月 17 日联合国际公开发行人评级报告为待核验材料，以 HKMC 2024 年报为证据。英文页面显示报告来源、发布日期、声明选择范围、核验阶段和实际裁决。高亮声明可打开原评级报告页与年报证据页。复算和反证明细随经审阅的实际结果展示。验收口径见[英文真实报告 Demo 验收](../research/Agent架构验收.md#英文真实报告-demo-验收)。
+
+当前开发样例包含三条评级报告摘录和一条补充股本检查。桌面和窄屏都可以从 `Reviewed claims` 列表直接打开裁决。政府持有的详情显示首判、反证复核及原件区域。股本详情显示数值换算和执行记录。注资和展望显示需要人工核对的下一项信息。
+
+1. 在 `.local/real-credit-demo/` 准备经审阅的英文复核稿、案件清单和年报，记录各文件指纹。为展示清单中的 `report_origin` 填写发布方链接、类型、标题和发布日期，为 `claim_pages` 填物理页码，为每份证据 PDF 配置 `publisher_sources`。使用原子核验运行器生成完整的 v2 结果。审阅结果和发布字段后，锁定预测 SHA-256。
+2. 从仓库根目录运行导出器，将结果写入本地案件目录。大写参数需替换为审阅确认的文件路径和指纹。
+
+   ```powershell
+   python scripts/export_atomic_verification_web.py CASE_MANIFEST ATOMIC_RESULT --prediction-sha256 APPROVED_PREDICTION_SHA256 --source-root APPROVED_SOURCE_DIR --presentation REVIEWED_PRESENTATION --output .local/real-credit-demo/verification-report.json
+   ```
+
+3. 在 `report-generator/` 构建应用并启动回环预览。命令加载指定的 `.local/` 英文 v2 数据，网页通过 `/verification-report.json` 读取该文件。报告和证据链接指向发布方，预览服务器仅提供所选 JSON 和应用构建资源。
+
+   ```powershell
+   npm run build
+   npm run preview:review -- ../.local/real-credit-demo/verification-report.json
+   ```
+
+4. 打开 `http://127.0.0.1:8765`，在浏览器 Network 面板确认 v2 数据。逐条试开证据及原报告页，检查桌面和窄屏的高亮、切换、复算、反证以及关闭行为。将浏览器记录和运行指标填入验收文档。可通过 `PORT` 指定预览端口。
+
 ## 阅读与核验
 
 - 点击正文的标记文字或段落下方的声明编号，打开证据气泡。相互重叠的声明各自保留编号。

@@ -90,8 +90,7 @@ def _case_evidence(sources, policy):
                           location=_review_location(entry.location, policy))
 
 
-def _review_handoff(result, located, candidate_ids, counter_candidate_ids, ranked_evidence):
-    by_id = {entry["evidence_id"]: entry for entry in located if _locatable(entry) and entry.get("content")}
+def human_review_next_check(reason_code):
     directions = {
         "numeric_binding_missing": "Check the original disclosure and confirm the entity, period, unit, and scope "
                                    "before approving a value binding.",
@@ -101,6 +100,14 @@ def _review_handoff(result, located, candidate_ids, counter_candidate_ids, ranke
                                            "recipient, currency, and transaction date.",
         "mandatory_review_unavailable": "Review the counter-evidence for this high-materiality claim before deciding.",
     }
+    if reason_code.startswith("note_issuance_"):
+        return ("Confirm the note class, amount header, currency, and actual issuance date in the report "
+                "and the independent issuer disclosure.")
+    return directions.get(reason_code, "Review the original claim, source material, and decision reason.")
+
+
+def _review_handoff(result, located, candidate_ids, counter_candidate_ids, ranked_evidence):
+    by_id = {entry["evidence_id"]: entry for entry in located if _locatable(entry) and entry.get("content")}
 
     def ranked(identifiers, *, records=by_id, probe_key=None, limit=3):
         candidates = []
@@ -135,10 +142,7 @@ def _review_handoff(result, located, candidate_ids, counter_candidate_ids, ranke
         "claim_anchor": result.anchor,
         "claim_text": result.quote,
         "reason_code": result.reason_code,
-        "next_check": ("Confirm the note class, amount header, currency, and actual issuance date in the report "
-                       "and the independent issuer disclosure." if result.reason_code.startswith("note_issuance_")
-                       else directions.get(result.reason_code,
-                                           "Review the original claim, source material, and decision reason.")),
+        "next_check": human_review_next_check(result.reason_code),
         "candidates_for_review": ranked(candidate_ids),
         "counter_query_candidates_for_review": ranked(counter_candidate_ids),
         **({"note_evidence_candidates_for_review": targeted} if targeted else {}),

@@ -18,6 +18,7 @@
   "scripts": {
     "start": "node scripts/start.cjs",
     "build": "react-scripts build",
+    "preview:review": "node scripts/preview-reviewed-report.cjs",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "prestart": "node scripts/sync-report-queries.cjs",

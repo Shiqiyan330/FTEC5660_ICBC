@@ -7,12 +7,12 @@ from io import BytesIO
 import json
 from pathlib import Path, PureWindowsPath
 import sys
-from typing import Literal
+from typing import Annotated, Literal
 from urllib.parse import quote
 
 from docx import Document
 from docx.table import Table
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -23,7 +23,7 @@ from claim_verification.atomic import Anchor, report_segments
 from claim_verification.atomic_pipeline import AtomicVerifier
 from claim_verification.calibration import _digest
 from claim_verification.financial_tools import FinancialTools, PdfValueRef
-from scripts.run_atomic_verification import CaseManifest, _case_evidence, _index_record
+from scripts.run_atomic_verification import CaseManifest, _case_evidence, _index_record, human_review_next_check
 
 
 class _ExportResult(BaseModel):
@@ -42,6 +42,45 @@ class _ExportResult(BaseModel):
     reflection: dict | None = None
     high_materiality: bool = False
     citation_quotes: dict[str, str] = Field(default_factory=dict)
+
+
+def _official_url(value: HttpUrl) -> HttpUrl:
+    if value.scheme != "https" or value.username or value.password or value.fragment:
+        raise ValueError("An HTTPS publisher URL without credentials or a fragment is required")
+    return value
+
+
+class ReportOrigin(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: str = Field(min_length=1, max_length=100)
+    title: str = Field(min_length=1, max_length=240)
+    issuer_url: HttpUrl
+    publisher_page: HttpUrl | None = None
+    date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+
+    _validate_url = field_validator("issuer_url")(_official_url)
+
+    @field_validator("publisher_page")
+    @classmethod
+    def validate_publisher_page(cls, url):
+        return _official_url(url) if url is not None else None
+
+
+class ReviewPresentation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    report_origin: ReportOrigin
+    claim_selection: str = Field(min_length=1, max_length=400)
+    claim_pages: dict[str, Annotated[int, Field(strict=True, ge=1)]]
+    supplemental_claims: set[str] = Field(default_factory=set)
+    publisher_sources: dict[str, HttpUrl]
+    notice: str | None = Field(default=None, max_length=400)
+
+    @field_validator("publisher_sources")
+    @classmethod
+    def validate_publisher_sources(cls, urls):
+        return {name: _official_url(url) for name, url in urls.items()}
 
 
 class _PublicExportPolicy(CasePolicy):
@@ -85,12 +124,55 @@ def _read_blocks(report, paragraphs, claim_ids_by_cell, policy):
     return blocks
 
 
-def _source_url(name, page=None):
-    url = "sources/" + quote(name, safe="")
+def _source_url(name, page=None, publisher_sources=None):
+    url = publisher_sources.get(name) if publisher_sources else None
+    if url is None:
+        url = "sources/" + quote(name, safe="")
     return url if page is None else f"{url}#page={page}"
 
 
-def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Path) -> dict:
+def _workflow(presentation, prediction, claims):
+    metrics = prediction["metrics"]
+    indexed = metrics["evidence_index_units"]
+    degraded = bool(metrics["index_channel_failures"])
+    decided = sum(claim["status"] != "Abstain" for claim in claims)
+    calculated = sum(claim["calculation"] is not None for claim in claims)
+    reconsidered = sum(claim["reflection"] is not None for claim in claims)
+    assessed = sum((claim["reflection"] or {}).get("review_status") == "assessed" for claim in claims)
+    calls = metrics["usage"]["calls"]
+    report_url = str(presentation.report_origin.issuer_url)
+    comparison_label = "comparison" if calculated == 1 else "comparisons"
+    check_label = "check" if reconsidered == 1 else "checks"
+    request_label = "request" if calls == 1 else "requests"
+    return {
+        "report_origin": presentation.report_origin.model_dump(mode="json", exclude_none=True),
+        "claim_selection": presentation.claim_selection,
+        "reviewed_claims": len(claims),
+        "supplemental_claims": sorted(presentation.supplemental_claims),
+        "claim_anchors": {
+            identifier: {"page": page, "url": f"{report_url}#page={page}"}
+            for identifier, page in presentation.claim_pages.items()
+        },
+        "notice": presentation.notice,
+        "stages": [
+            {"label": "Register sources", "status": "Completed",
+             "detail": f"{len(prediction['document_sha256']) - 1} supporting documents accepted and fingerprinted."},
+            {"label": "Prepare claims", "status": "Completed",
+             "detail": (f"Claims linked to original report pages: {len(presentation.claim_pages)}. "
+                        f"Supplemental checks: {len(presentation.supplemental_claims)}.")},
+            {"label": "Retrieve evidence", "status": "Degraded" if degraded else "Completed",
+             "detail": f"{indexed:,} source passages or table rows indexed."},
+            {"label": "Verify and reconsider", "status": "Completed",
+             "detail": (f"{calculated} tool {comparison_label}, {reconsidered} follow-up {check_label} "
+                        f"({assessed} with counter-evidence assessed), and {calls} remote model {request_label}.")},
+            {"label": "Route decisions", "status": "Completed",
+             "detail": f"Claims decided: {decided}. Claims for human follow-up: {len(claims) - decided}."},
+        ],
+    }
+
+
+def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Path,
+                      *, presentation: ReviewPresentation | None = None) -> dict:
     if manifest.data_classification != "public_or_synthetic":
         raise PolicyError("public_export_not_authorized")
     if PureWindowsPath(manifest.report).suffix.lower() == ".pdf":
@@ -128,6 +210,23 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
         raise ValueError("Unique atomic results are required")
     if manifest.claims and set(case_claims) != {item.atomic_claim_id for item in results}:
         raise ValueError("The results must cover the approved manifest claims")
+    publisher_sources = {}
+    if presentation is not None:
+        if set(presentation.publisher_sources) != set(manifest.sources) or any(
+            Path(name).suffix.lower() != ".pdf" for name in manifest.sources
+        ):
+            raise ValueError("Provide a publisher URL for every supporting PDF")
+        anchored = set(presentation.claim_pages)
+        supplemental = presentation.supplemental_claims
+        if (not anchored or anchored & supplemental
+                or anchored | supplemental != {result.atomic_claim_id for result in results}):
+            raise ValueError("Provide a publisher page for each selected claim or label it as supplemental")
+        policy.review_text(presentation.report_origin.title)
+        policy.review_text(presentation.report_origin.kind)
+        policy.review_text(presentation.claim_selection)
+        if presentation.notice:
+            policy.review_text(presentation.notice)
+        publisher_sources = {name: str(url) for name, url in presentation.publisher_sources.items()}
 
     original_evidence = {}
     for item in _case_evidence({name: inputs[name] for name in manifest.sources}, policy):
@@ -157,7 +256,7 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
             raise ValueError("An archived source citation changed")
         evidence[identifier] = {
             "evidence_id": identifier, "content": item.content, "source_file": item.source_file,
-            "location": item.location, "url": _source_url(item.source_file, item.location.get("page")),
+            "location": item.location, "url": _source_url(item.source_file, item.location.get("page"), publisher_sources),
         }
 
     claim_ids_by_cell = defaultdict(dict)
@@ -208,7 +307,12 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
         if reflection is not None:
             reflection = {key: value for key, value in reflection.items()
                           if key in {"round", "trigger", "tool_replay_matches", "counter_assessment",
-                                     "initial_relation", "review_relation"}}
+                                     "initial_relation", "review_relation", "review_status"}}
+            first_pass = result.reflection.get("first_pass", {})
+            if isinstance(first_pass, dict) and first_pass.get("decision") in {
+                "Verified", "Contradicted", "Abstain"
+            }:
+                reflection["first_pass"] = {"decision": first_pass["decision"]}
         claims.append({
             "claim_id": result.atomic_claim_id, "parent_claim_id": result.parent_claim_id,
             "content": result.quote, "status": result.decision, "reason_code": result.reason_code,
@@ -222,28 +326,42 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
                 }
                 for identifier in result.evidence_ids
             ],
-            "question_results": [], "review": {"reason": result.reason, "required": result.decision == "Abstain"},
+            "question_results": [], "review": {
+                "reason": result.reason, "required": result.decision == "Abstain",
+                **({"next_check": human_review_next_check(result.reason_code)}
+                   if presentation is not None and result.decision == "Abstain" else {}),
+            },
             "missing_information": [], "conflicts": [],
             "calculation": result.calculation, "calculation_trace_ids": result.calculation_trace_ids,
             "reflection": reflection,
         })
 
-    return {
+    payload = {
         "schema_version": "2.0", "case_id": manifest.case_id,
         "report": {
             "file_name": manifest.report,
             "title": next(iter(paragraphs.values()))["content"] if paragraphs else manifest.report,
-            "download_url": _source_url(manifest.report),
+            "download_url": (str(presentation.report_origin.issuer_url) if presentation
+                             else _source_url(manifest.report)),
         },
         "paragraphs": list(paragraphs.values()),
         "blocks": _read_blocks(report, paragraphs, claim_ids_by_cell, policy),
         "claims": claims,
         "evidence": evidence,
         "sources": [
-            {"file_name": name, "url": _source_url(name), "sha256": fingerprints[name]}
-            for name in files if name == manifest.report or any(item["source_file"] == name for item in evidence.values())
+            {"file_name": name, "url": _source_url(name, publisher_sources=publisher_sources),
+             "sha256": fingerprints[name]}
+            for name in files if (
+                presentation is None and name == manifest.report
+                or name in publisher_sources
+                or any(item["source_file"] == name for item in evidence.values())
+            )
         ],
     }
+    if presentation is not None:
+        payload["display_language"] = "en"
+        payload["workflow"] = _workflow(presentation, prediction, claims)
+    return payload
 
 
 def main():
@@ -252,11 +370,13 @@ def main():
     parser.add_argument("prediction", type=Path)
     parser.add_argument("--prediction-sha256", required=True, help="SHA-256 approved by the reviewer")
     parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--presentation", type=Path, help="reviewed publisher links and claim-page mapping")
     parser.add_argument("--output", type=Path, default=ROOT / ".local/atomic-verification-report.json")
     args = parser.parse_args()
     if args.output.resolve() == (ROOT / "data/results/verification_web.json").resolve():
         parser.error("The legacy report payload must remain intact")
-    if args.output.resolve() in {args.manifest.resolve(), args.prediction.resolve()}:
+    if any(path is not None and args.output.resolve() == path.resolve()
+           for path in (args.manifest, args.prediction, args.presentation)):
         parser.error("--output cannot overwrite an input")
     manifest = CaseManifest.model_validate_json(args.manifest.read_text(encoding="utf-8"))
     try:
@@ -265,7 +385,11 @@ def main():
         if sha256(data).hexdigest() != reviewed_digest:
             raise ValueError("The prediction file does not match the approved SHA-256")
         prediction = json.loads(data)
-        payload = build_web_payload(manifest, prediction, args.source_root)
+        if args.presentation is None:
+            payload = build_web_payload(manifest, prediction, args.source_root)
+        else:
+            presentation = ReviewPresentation.model_validate_json(args.presentation.read_bytes())
+            payload = build_web_payload(manifest, prediction, args.source_root, presentation=presentation)
     except PolicyError as exc:
         parser.exit(2, f"Case requires manual review ({exc.reason})\n")
     except ValueError as exc:

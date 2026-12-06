@@ -11,7 +11,7 @@ from claim_verification.atomic import AtomicClaim, report_segments
 from claim_verification.atomic_pipeline import NumericBinding
 from claim_verification.financial_tools import PdfTextAnchor, PdfValueRef
 from provenance_search import load_layout_file
-from scripts.export_atomic_verification_web import build_web_payload
+from scripts.export_atomic_verification_web import ReviewPresentation, build_web_payload
 from scripts.run_atomic_verification import CaseManifest, run
 
 
@@ -224,6 +224,36 @@ def test_static_export_replays_the_disclosed_value(pdf_case):
     prediction["results"][0]["calculation"]["comparison"]["observed_value"] = "1251"
     with pytest.raises(ValueError, match="PDF comparison must replay"):
         build_web_payload(manifest, prediction, root)
+
+
+def test_static_export_links_reviewed_claims_and_evidence_to_separate_originals(pdf_case):
+    root, ref = pdf_case
+    manifest = _manifest(root, ref).model_copy(update={"sources": [ref.document_id]})
+    prediction = run(manifest, root, approved_pdf_manifest_sha256=manifest.fingerprint())
+    rating_url = "https://rating.example/report.pdf"
+    issuer_url = "https://issuer.example/disclosures.pdf"
+    presentation = ReviewPresentation.model_validate({
+        "report_origin": {
+            "kind": "Issuer credit rating report", "title": "Example Holdings",
+            "issuer_url": rating_url, "date": "2025-10-17",
+        },
+        "claim_selection": "One selected statement",
+        "claim_pages": {"revenue": 2},
+        "publisher_sources": {ref.document_id: issuer_url},
+    })
+
+    exported = build_web_payload(manifest, prediction, root, presentation=presentation)
+
+    assert exported["display_language"] == "en"
+    assert exported["report"]["download_url"] == rating_url
+    assert exported["workflow"]["claim_anchors"] == {"revenue": {"page": 2, "url": rating_url + "#page=2"}}
+    assert exported["workflow"]["reviewed_claims"] == 1
+    assert exported["evidence"][ref.evidence_id]["url"] == issuer_url + "#page=1"
+    assert exported["sources"] == [{
+        "file_name": ref.document_id, "url": issuer_url, "sha256": ref.document_sha256,
+    }]
+    with pytest.raises(ValueError, match="publisher page for each selected claim"):
+        build_web_payload(manifest, prediction, root, presentation=presentation.model_copy(update={"claim_pages": {}}))
 
 
 def test_review_handoff_keeps_screened_candidates_out_of_citations(pdf_case):
