@@ -8,7 +8,7 @@ import 'react-pdf/dist/Page/AnnotationLayer.css';
 // PDF.js worker：放在 public/ 下由静态服务器提供（CRA 推荐做法）
 pdfjs.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL || ''}/pdf.worker.min.mjs`;
 
-// 原始报告：report-generator/03031-1-10.pdf 已复制到 public/ 由前端直接加载
+// 原始报告节选：public/03031-1-10.pdf 由前端直接加载
 const PDF_URL = `${process.env.PUBLIC_URL || ''}/03031-1-10.pdf`;
 const DOC_NAME = 'VTech Holdings Limited Annual Report 2026 (00303.HK · 10 pages)';
 

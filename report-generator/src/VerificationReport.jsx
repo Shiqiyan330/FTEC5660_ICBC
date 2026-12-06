@@ -351,25 +351,27 @@ export function ReportReader({ report }) {
   );
 }
 
-export default function VerificationReport({ onReplayLoaded }) {
+export default function VerificationReport({ onReplayLoaded, onReportData, reportUrl = '' }) {
   const [report, setReport] = useState(null);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
     setError('');
-    fetch(asset('verification-report.json'), { signal: controller.signal })
+    const target = reportUrl ? asset(reportUrl) : asset('verification-report.json');
+    fetch(target, { signal: controller.signal })
       .then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); })
       .then(data => {
         if (!['1.0', '2.0'].includes(data.schema_version) || !Array.isArray(data.claims) || !Array.isArray(data.paragraphs) || !data.evidence) throw new Error('Unsupported report data format');
         if (!controller.signal.aborted) {
           setReport(data);
           onReplayLoaded?.(Boolean(data.workflow));
+          onReportData?.(data);
         }
       })
       .catch(reason => { if (!controller.signal.aborted) setError(reason.message); });
     return () => controller.abort();
-  }, [attempt, onReplayLoaded]);
+  }, [attempt, onReplayLoaded, onReportData, reportUrl]);
   if (error) return <div className="report-load-state" role="alert"><h1>Unable to load verification results</h1><p>{error}</p><button className="tool-btn" onClick={() => setAttempt(value => value + 1)}>Retry</button></div>;
   if (!report) return <div className="report-load-state" role="status">Loading report and verification results…</div>;
   return <ReportReader report={report} />;
