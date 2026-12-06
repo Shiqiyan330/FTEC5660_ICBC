@@ -7,6 +7,7 @@ from math import isfinite
 from unicodedata import normalize
 
 from .financial_tools import FinancialToolError, PdfValueRef
+from .pdf_visibility import unpainted_pdf_text_boxes
 
 
 _EPSILON = 0.001
@@ -83,6 +84,62 @@ def _same_row(first, second):
     return overlap > min(first[3] - first[1], second[3] - second[1]) / 2
 
 
+def _monetary_unit(text):
+    text = _normalized(text).removeprefix("in ").replace("’", "'").replace(" ", "")
+    for currency, names in _CURRENCY_NAMES.items():
+        for name in names:
+            if text.startswith(name) and (scale := _SCALE_NAMES.get(text[len(name):])) is not None:
+                return currency, scale
+    return None
+
+
+def _check_unit_column(ref, words, own_unit):
+    unit, period, value, row = ref.unit_header.bbox, ref.period_header.bbox, ref.bbox, ref.row_label.bbox
+    siblings = [word[:4] for word in words if not _within(word[:4], period)
+                and _same_row(word[:4], period) and word[0] > row[2]
+                and _YEAR.fullmatch(_normalized(word[4]))]
+    distance = _column_distance(unit, period)
+    header_band = 3 * (period[3] - period[1])
+    nearby = abs(unit[1] - period[1]) <= header_band
+    column_unit = (nearby and distance <= _MINOR_COLUMN_SHIFT
+                   and _column_distance(unit, value) <= _MINOR_COLUMN_SHIFT
+                   and all(_column_distance(unit, other) > distance + _EPSILON for other in siblings))
+    # Shared units may sit by the row labels or centered above the period headings.
+    columns = [period, *siblings]
+    center = (min(box[0] for box in columns) + max(box[2] for box in columns)) / 2
+    shared_unit = (nearby and all(_column_distance(unit, box) > _MINOR_COLUMN_SHIFT for box in columns)
+                   and ((unit[0] >= row[0] - _MINOR_COLUMN_SHIFT and unit[2] <= row[2] + _MINOR_COLUMN_SHIFT)
+                        or (siblings and unit[3] <= period[1] + _EPSILON
+                            and abs((unit[0] + unit[2]) / 2 - center) <= _MINOR_COLUMN_SHIFT)))
+    if not (column_unit or shared_unit):
+        raise FinancialToolError("pdf_unit_column_mismatch", ref)
+
+    first_y = period[1] - header_band
+    last_y = min(value[1] + _EPSILON, period[3] + header_band)
+    header_words = [word for word in words if first_y <= word[1] and word[3] <= last_y]
+    for word in header_words:
+        other_unit = _monetary_unit(word[4])
+        if other_unit is None:
+            continue
+        box = word[:4]
+        # PyMuPDF may separate a currency name from its adjacent scale.
+        if other_unit[1] == 1:
+            for follower in header_words:
+                if 0 <= follower[0] - box[2] <= _SIGN_GAP and _same_row(follower[:4], box):
+                    compound = _monetary_unit(f"{word[4]} {follower[4]}")
+                    if compound is not None:
+                        other_unit = compound
+                        box = (box[0], box[1], follower[2], box[3])
+                        break
+        if _within(word[:4], unit):
+            if other_unit != own_unit and not _within(box, unit):
+                raise FinancialToolError("pdf_unit_column_ambiguous", ref)
+            continue
+        if (other_unit != own_unit and _column_distance(box, period) <= _MINOR_COLUMN_SHIFT
+                and _column_distance(box, value) <= _MINOR_COLUMN_SHIFT):
+            raise FinancialToolError("pdf_unit_column_ambiguous", ref)
+
+
 def _adjacent_sign(value, words):
     signs = {"-", "−", "–", "—", "+"}
     for x0, y0, x1, y1, text, *_ in words:
@@ -124,13 +181,11 @@ def _check_context(ref, words):
     )):
         raise FinancialToolError("pdf_scope_mismatch", ref)
 
-    units = _normalized(ref.unit_header.text).removeprefix("in ").replace("’", "'").replace(" ", "")
-    currency = ref.currency
-    if (currency not in _CURRENCY_NAMES
-            or _normalized(ref.unit) not in {"currency", "amount", "money", currency.casefold()}
-            or not any(units.startswith(prefix) and _SCALE_NAMES.get(units[len(prefix):]) == ref.scale
-                       for prefix in _CURRENCY_NAMES[currency])):
+    units = _monetary_unit(ref.unit_header.text)
+    if (units != (ref.currency, ref.scale)
+            or _normalized(ref.unit) not in {"currency", "amount", "money", ref.currency.casefold()}):
         raise FinancialToolError("pdf_unit_mismatch", ref)
+    _check_unit_column(ref, words, units)
 
 
 def read_pdf_value(ref: PdfValueRef, approved_bytes: bytes) -> Decimal:
@@ -149,9 +204,13 @@ def read_pdf_value(ref: PdfValueRef, approved_bytes: bytes) -> Decimal:
                 raise FinancialToolError("pdf_page_unavailable", ref)
             page = document[ref.page - 1]
             limits = (0, 0, page.cropbox.width, page.cropbox.height)
+            boxes = (ref.bbox, *(anchor.bbox for anchor in anchors))
             if any(not all(isfinite(x) for x in box) or not _within(box, limits)
-                   for box in (ref.bbox, *(anchor.bbox for anchor in anchors))):
+                   for box in boxes):
                 raise FinancialToolError("pdf_anchor_out_of_bounds", ref)
+            if any(pymupdf.Rect(box).intersects(unpainted)
+                   for unpainted in unpainted_pdf_text_boxes(page) for box in boxes):
+                raise FinancialToolError("pdf_anchor_text_not_visible", ref)
             words = page.get_text("words", sort=True)
     except FinancialToolError:
         raise

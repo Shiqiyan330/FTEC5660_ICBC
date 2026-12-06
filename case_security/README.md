@@ -23,6 +23,23 @@ python -m case_security.model_budget_ledger status --path .local/atomic-evaluati
 python -m pytest case_security/test_policy.py case_security/test_budgeted_model.py case_security/test_model_budget_ledger.py
 ```
 
+## 受限原生 PDF 的本地复核
+
+案件人员确认处理权限后，登记原生文字 PDF 的声明锚点、证据来源和清单指纹。把审阅后的清单、报告和支持文件挂载到隔离 Linux 工作进程，代码与案件只读。用 `--network none`、非 root 用户、`--cap-drop ALL` 和 `--security-opt no-new-privileges` 启动容器。准备独立于代码及案件的私有结果目录，由工作进程持有，权限为 `0700`。用工作进程内的绝对路径执行：
+
+```sh
+python /app-safe/scripts/run_atomic_verification.py /case/case.json \
+  --source-root /case \
+  --approved-pdf-manifest-sha256 APPROVED_MANIFEST_SHA256 \
+  --restricted-pdf-source-sha256 evidence.pdf APPROVED_EVIDENCE_SHA256 \
+  --restricted-pdf-output-root /private \
+  --output /private/result.json \
+  --retrieval-output /private/ranking.json \
+  --review-handoff-output /private/handoff.json
+```
+
+每个支持文件各传一次 `--restricted-pdf-source-sha256`。运行器检查清单与锚点、全部支持文件指纹、隔离进程状态和输出目录权限。受限路径执行本地词法检索及已登记的确定性工具。裁决、候选和人工交接仅以 `0600` 新文件写入批准目录。静态导出器拒绝受限案件。容器和挂载由受信运行方配置，运行方应避免挂载额外案件、凭据、套接字或其他写入目录。扫描件交人工。依据[Docker 无网络模式](https://docs.docker.com/engine/network/drivers/none/)保留回环接口并隔离外部网络，部署时同时应用[资源限制](https://docs.docker.com/engine/containers/resource_constraints/)。合成复验见[架构验收](../research/Agent架构验收.md#工程试跑记录)。
+
 ## Go 影子网关
 
 `gateway/` 使用 Go 标准库，监听 `127.0.0.1`，检查带案件权限的结构化请求。运行要求 Go 1.22 或以上。在 `case_security/gateway/` 执行 `go test ./...` 和 `go vet ./...`。

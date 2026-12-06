@@ -93,6 +93,10 @@ def _source_url(name, page=None):
 def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Path) -> dict:
     if manifest.data_classification != "public_or_synthetic":
         raise PolicyError("public_export_not_authorized")
+    if PureWindowsPath(manifest.report).suffix.lower() == ".pdf":
+        raise ValueError("Native PDF report export requires support for PDF claim anchors")
+    if manifest.transaction_approvals:
+        raise ValueError("Reviewed PDF transaction replay requires a local audit artifact")
     files = [manifest.report, *manifest.sources]
     if len(set(name.casefold() for name in files)) != len(files):
         raise ValueError("Duplicate source names")
@@ -111,8 +115,9 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
         raise ValueError("Case document fingerprints do not match the run")
 
     report = inputs[manifest.report]
-    segments = report_segments(report, manifest.report)
-    segment_text = {segment.anchor: policy.review_text(segment.text).text for segment in segments}
+    segments = [segment.model_copy(update={"text": policy.review_text(segment.text).text})
+                for segment in report_segments(report, manifest.report)]
+    segment_text = {segment.anchor: segment.text for segment in segments}
     paragraphs = {
         anchor.paragraph: {"paragraph": anchor.paragraph, "content": text, "claim_ids": []}
         for anchor, text in segment_text.items() if anchor.paragraph is not None
@@ -135,7 +140,7 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
         for ref in pdf_refs.values() if ref.evidence_id in original_evidence
     }
     pdf_verifier = AtomicVerifier(
-        None, bindings=manifest.bindings, approved_pdf_rows=approved_pdf_rows,
+        None, bindings=manifest.bindings, approved_pdf_rows=approved_pdf_rows, report_segments=segments,
         financial_tools=FinancialTools(manifest.case_id, [], pdf_refs, pdf_sources=inputs),
     ) if pdf_refs else None
     cited = {ref for item in results for ref in item.evidence_ids}

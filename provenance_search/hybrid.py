@@ -7,6 +7,8 @@ from concurrent.futures import ThreadPoolExecutor, wait
 import numpy as np
 from rank_bm25 import BM25Okapi
 
+from .guarantee_evidence import guarantee_page_key, supplement_guarantee_evidence
+from .note_evidence import supplement_note_evidence
 from .planner import QueryPlanner
 from .searcher import _tokens
 from .visual import VisualPageIndex
@@ -216,12 +218,32 @@ def _same_column(first, second):
     return abs(first[0] - second[0]) <= 45 and overlap >= 0.6 * min(first[2] - first[0], second[2] - second[0])
 
 
+def _workbook_row(candidate):
+    return (candidate["source_type"] == "table"
+            and candidate["source_file"].lower().endswith((".xlsx", ".xls")))
+
+
+def _preserve_workbook_ranks(baseline, selected, top_k):
+    slots = {index: item for index, item in enumerate(baseline) if _workbook_row(item)}
+    if not slots:
+        return selected
+    used = {item["evidence_id"] for item in slots.values()}
+    ordered = []
+    for item in (*selected, *baseline):
+        if not _workbook_row(item) and item["evidence_id"] not in used:
+            ordered.append(item)
+            used.add(item["evidence_id"])
+    remaining = iter(ordered)
+    count = min(top_k, len(slots) + len(ordered))
+    return [slots[rank] if rank in slots else next(remaining) for rank in range(count)]
+
+
 class LayoutEvidenceSearcher:
     """Fuse page ranks for PDFs and maintain a separate quota for spreadsheet rows."""
 
     def __init__(self, embedder=None, *, visual_encoder=None, utility_reranker=None,
                  planner=None, rrf_k=60, visual_cache=None, scope_key=None, channel_timeout=20,
-                 pdf_page_bm25=False, primary_statement=None):
+                 pdf_page_bm25=False, primary_statement=None, preserve_workbook_ranks=False):
         if rrf_k < 1 or channel_timeout <= 0:
             raise ValueError("rrf_k and channel_timeout must be positive")
         if primary_statement is not None and primary_statement.case_id != scope_key:
@@ -233,6 +255,7 @@ class LayoutEvidenceSearcher:
         self.channel_timeout = channel_timeout
         self.pdf_page_bm25 = pdf_page_bm25
         self.primary_statement = primary_statement
+        self.preserve_workbook_ranks = preserve_workbook_ranks
         self.visual = (
             VisualPageIndex(visual_encoder, cache_dir=visual_cache, scope_key=scope_key)
             if visual_encoder is not None else None
@@ -352,6 +375,18 @@ class LayoutEvidenceSearcher:
         }
         rows = self._results(other, row_ranks, lexical, dense, faults)
         pages = self._results(pdf, page_ranks, lexical, dense, faults)
+        selected = self._select(pages, rows, lexical, dense, query, query_type, top_k)
+        if self.preserve_workbook_ranks and page_ranks["visual"] and any(map(_workbook_row, rows)):
+            text_page_ranks = {**page_ranks, "visual": {}}
+            text_pages = self._results(pdf, text_page_ranks, lexical, dense, faults)
+            baseline = self._select(text_pages, rows, lexical, dense, query, query_type, top_k)
+            selected = _preserve_workbook_ranks(baseline, selected, top_k)
+        return {
+            "query": query, "query_type": query_type, "planned_queries": planned, "channel_failures": faults,
+            "supporting": [{**item, "rank": rank} for rank, item in enumerate(selected, 1)],
+        }
+
+    def _select(self, pages, rows, lexical, dense, query, query_type, top_k):
         if self.pdf_page_bm25 and pages and top_k > 1:
             row_quota = min(len(rows), max(1, top_k // 4))
             first = [item for item in pages if item["location"]["retrieval"].get("block_rank", 1) == 1]
@@ -378,10 +413,7 @@ class LayoutEvidenceSearcher:
                 selected = self._include_opinion_body(selected, top_k, lexical, dense)
         if self.primary_statement is not None and query_type == "supporting":
             selected = self.primary_statement.supplement(selected, self.evidence, query, top_k)
-        return {
-            "query": query, "query_type": query_type, "planned_queries": planned, "channel_failures": faults,
-            "supporting": [{**item, "rank": rank} for rank, item in enumerate(selected, 1)],
-        }
+        return selected
 
     def _include_opinion_body(self, selected, top_k, lexical, dense):
         matches = {}
@@ -481,3 +513,23 @@ class LayoutEvidenceSearcher:
         if self.utility_reranker is None:
             return candidates
         return self.utility_reranker.rerank(claim, question, candidates)
+
+    def recover_note_evidence(self, candidates, *, issuer, issue_date, note_class, top_k=20):
+        return supplement_note_evidence(candidates, self.evidence, issuer=issuer, issue_date=issue_date,
+                                        note_class=note_class, top_k=top_k)
+
+    def recover_guarantee_evidence(self, candidates, *, role, year, approved_document_ids, top_k=20):
+        approved = frozenset(document for document in (approved_document_ids or ())
+                             if isinstance(document, str) and re.fullmatch(r"[a-f0-9]{64}", document))
+        if not approved or not candidates or self.index_failures:
+            return candidates
+        keys = [guarantee_page_key(item.source_file, item.location) for item in self.evidence]
+        indices = [index for index, item in enumerate(self.evidence)
+                   if item.source_type == "pdf" and keys[index][1] in approved
+                   and type(keys[index][2]) is int and keys[index][2] > 0]
+        ranks = _ranking(self._lexical(["contingencies guarantees"]), indices, keys, 5)
+        pages = defaultdict(list)
+        for index in indices:
+            if keys[index] in ranks:
+                pages[keys[index]].append(self.evidence[index])
+        return supplement_guarantee_evidence(candidates, pages.values(), role=role, year=year, top_k=top_k)

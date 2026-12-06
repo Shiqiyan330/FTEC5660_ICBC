@@ -4,7 +4,7 @@ from dataclasses import asdict
 from hashlib import sha256
 
 from claim_verification.atomic import AtomicClaim
-from claim_verification.atomic_pipeline import AtomicVerifier
+from claim_verification.atomic_pipeline import AtomicVerifier, NumericBinding
 from scripts.evaluate_atomic_reflection import evaluate
 
 
@@ -105,6 +105,30 @@ class ReflectionEvaluationTests(unittest.TestCase):
         self.assertEqual(result.reflection["new_ids"], [])
         self.assertEqual(result.reflection["review_ids"], ["counter"])
         self.assertEqual(result.reflection["review_status"], "assessed")
+        self.assertEqual(result.reflection["assessed_counter_ids"], ["counter"])
+
+    def test_recorded_tool_replay_does_not_cover_a_different_table_row(self):
+        claim = AtomicClaim(atomic_claim_id="a1", parent_claim_id="p1", anchor=ANCHOR,
+                            quote="Revenue was HKD 1 million", claim_type="financial_history",
+                            question="Revenue", numeric_claim=True, operator="=", threshold=1,
+                            high_materiality=True)
+
+        class CounterTableSearch(_FixtureSearch):
+            def search(self, query, *, top_k, query_type):
+                response = super().search(query, top_k=top_k, query_type=query_type)
+                response[query_type][0]["source_type"] = "table"
+                return response
+
+        class ReplayVerifier(AtomicVerifier):
+            def compare_numeric_claim(self, claim, evidence):
+                return {"comparison": {"status": "pass", "tool_run_id": "fixture-comparison"}}, None
+
+        binding = NumericBinding(evidence_ids=["support"], unit="currency", currency="HKD")
+        result, _ = ReplayVerifier(CounterTableSearch(), bindings={"a1": binding}).verify(claim)
+        self.assertEqual(result.reflection["review_ids"], ["counter"])
+        self.assertEqual(result.reflection["review_status"], "tools_replayed")
+        self.assertTrue(result.reflection["tool_replay_matches"])
+        self.assertEqual(result.reflection["assessed_counter_ids"], [])
 
     def test_configured_channel_timeout_routes_material_claim_to_review(self):
         claim = AtomicClaim(atomic_claim_id="a1", parent_claim_id="p1", anchor=ANCHOR, quote="Synthetic claim",
@@ -122,6 +146,7 @@ class ReflectionEvaluationTests(unittest.TestCase):
         self.assertEqual(result.reflection["first_pass"]["decision"], "Verified")
         self.assertEqual(result.reflection["review_status"], "retrieval_degraded")
         self.assertEqual(result.reflection["retrieval_failures"]["counter"], {"visual": "timeout"})
+        self.assertEqual(result.reflection["assessed_counter_ids"], [])
 
     def _fixture(self):
         observations = [

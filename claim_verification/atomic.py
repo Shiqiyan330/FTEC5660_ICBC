@@ -5,11 +5,14 @@ import re
 import unicodedata
 from decimal import Decimal
 from io import BytesIO
+from math import isfinite
+from pathlib import PureWindowsPath
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .llm_utils import invoke_json
+from .pdf_visibility import unpainted_pdf_text_boxes
 
 
 CLAIM_TYPES = Literal[
@@ -33,7 +36,8 @@ _COMPARATORS = {
 _TRAILING_COMPARATORS = {">=": r"or (?:more|above)|或以上|以上", "<=": r"or (?:less|below)|或以下|以下"}
 _UNSUPPORTED_COMPARISON = re.compile(
     r"\b(?:not|never|no|or|between|approximately|about|around|roughly|nearly|estimated|"
-    r"expected|projected|forecast|target|minimum|maximum)\b|約|預計|預期|目標|並非|未達|不等於"
+    r"expected|projected|forecast|target|minimum|maximum|disput\w*|denied|denies|refut\w*|"
+    r"alleg\w*|incorrectly)\b|約|預計|預期|目標|並非|未達|不等於|否認|否认|質疑|质疑"
 )
 _CURRENCIES = {
     "HKD": r"\bhkd\b|\bhk\$|港元|港幣",
@@ -77,8 +81,25 @@ class Anchor(BaseModel):
         raise ValueError("Expected a paragraph or a complete table cell address")
 
 
+class PdfReportAnchor(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    filename: str
+    document_sha256: str
+    page: int = Field(ge=1)
+    block: int = Field(ge=1)
+    bbox: tuple[float, float, float, float]
+
+    @model_validator(mode="after")
+    def valid_geometry(self):
+        x0, y0, x1, y1 = self.bbox
+        if not all(isfinite(value) for value in self.bbox) or not (0 <= x0 < x1 and 0 <= y0 < y1):
+            raise ValueError("Expected a finite, positive PDF block within the page")
+        return self
+
+
 class ReportSegment(BaseModel):
-    anchor: Anchor
+    anchor: Anchor | PdfReportAnchor
     text: str = Field(min_length=1)
 
 
@@ -110,7 +131,7 @@ class ClaimDrafts(BaseModel):
 class AtomicClaim(ClaimDraft):
     atomic_claim_id: str
     parent_claim_id: str
-    anchor: Anchor
+    anchor: Anchor | PdfReportAnchor
 
 
 def numeric_literal_matches(claim: AtomicClaim, *, unit: str, currency: str | None, scale: Decimal) -> bool:
@@ -196,13 +217,18 @@ def numeric_literal_matches(claim: AtomicClaim, *, unit: str, currency: str | No
     if _UNSUPPORTED_COMPARISON.search(claim_context):
         return False
     if (leading is None and trailing is None and not before.endswith(":")
-            and (before or claim.anchor.table is None)):
+            and (before or not isinstance(claim.anchor, Anchor) or claim.anchor.table is None)):
         return False
     return claim.operator == (trailing or leading or "=")
 
 
 def report_segments(payload: bytes, filename: str) -> list[ReportSegment]:
-    """Read a previously approved DOCX from its exact validated bytes."""
+    """Read a reviewed DOCX or native text PDF from its exact bytes."""
+    suffix = PureWindowsPath(filename).suffix.lower()
+    if suffix == ".pdf":
+        return _pdf_report_segments(payload, filename)
+    if suffix != ".docx":
+        raise ValueError("Report must be a DOCX file or native text PDF")
     from docx import Document
     from docx.table import Table
     from docx.text.paragraph import Paragraph
@@ -235,6 +261,42 @@ def report_segments(payload: bytes, filename: str) -> list[ReportSegment]:
                                           table=table, row=row_number, column=column),
                             text=text,
                         ))
+    return segments
+
+
+def _pdf_report_segments(payload: bytes, filename: str) -> list[ReportSegment]:
+    import pymupdf
+
+    fingerprint = hashlib.sha256(payload).hexdigest()
+    # Older PyMuPDF 1.24 builds may omit the name for MuPDF's 128 flag.
+    unknown_cid = getattr(pymupdf, "TEXT_USE_CID_FOR_UNKNOWN_UNICODE", 128)
+    flags = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES & ~unknown_cid
+    segments = []
+    with pymupdf.open(stream=payload, filetype="pdf") as document:
+        if document.is_encrypted or document.is_repaired or document.page_count == 0:
+            raise ValueError("PDF report could not be reviewed from its native text")
+        for page in document:
+            blocks = page.get_text("dict", flags=flags, sort=True)["blocks"]
+            unpainted_text = unpainted_pdf_text_boxes(page)
+            width, height = page.cropbox.width, page.cropbox.height
+            text_found = False
+            for block_number, block in enumerate(blocks, 1):
+                text = "\n".join("".join(span["text"] for span in line["spans"]) for line in block.get("lines", []))
+                if not text.strip():
+                    continue
+                x0, y0, x1, y1 = block["bbox"]
+                if "\ufffd" in text or not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height):
+                    continue
+                if any(pymupdf.Rect(block["bbox"]).intersects(box) for box in unpainted_text):
+                    continue
+                text_found = True
+                segments.append(ReportSegment(
+                    anchor=PdfReportAnchor(filename=filename, document_sha256=fingerprint, page=page.number + 1,
+                                           block=block_number, bbox=tuple(round(value, 3) for value in block["bbox"])),
+                    text=text,
+                ))
+            if not text_found:
+                raise ValueError(f"PDF report page {page.number + 1} has no reviewable native text")
     return segments
 
 

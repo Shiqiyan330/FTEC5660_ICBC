@@ -111,6 +111,8 @@ conda run --no-capture-output -n FTEC5660_ICBC python scripts/run_verification_p
 
 v2 的 `--pdf-page-bm25` 启用整页原生文字 BM25，供消融使用。页内正文与脚注一起参与父页排名，正文未命中的页可由匹配块或表行补入。候选返回带坐标的原始块、表行或待查看的页锚点。每页先提交一个证据位置，未满时补同页证据，保留非 PDF 候选配额。设计沿用先检索父文档再定位局部证据的做法，另加精确财务表行验收，覆盖原论文实验排除的表格。开发回放中该模式改善了页级指标，太古收入行仍未命中。[DHR §3.5](https://aclanthology.org/2021.findings-emnlp.19.pdf#page=5)
 
+视觉融合消融可加 `--preserve-workbook-ranks`。使用同一组已算出的文本分数，保留 Excel 行在纯文本 Top20 的位置，其余位置按融合后的顺序填充。开发结果记录在[架构验收](../research/Agent架构验收.md)，运行此对照时关闭效用重排。
+
 对明确询问意见类型的查询，若候选命中独立核数师报告的意见标题，系统可在同一原件、页和栏内补入紧邻标题且唯一匹配的意见正文。保留原始块坐标、候选上限和 Excel 配额。该规则覆盖可识别的原生文本结构，跨页、分段或歧义版式仍按原检索路径处理。参见[架构验收](../research/Agent架构验收.md)中的开发样本测试。
 
 `--primary-statement-scope` 和 `--primary-statement-scope-sha256` 可一起启用合并损益表候选补位。运营方在查看系统排名之前批准本地 JSON，保存 `case_id` 及 `reports`。每份报告写入 `source_file`、`document_sha256`、`issuer_id`、`audited_name`、`issuer_aliases`、`fiscal_year`、`page`、`title_bbox` 和 `periods`，年度列分别记录 `year` 与 `bbox`。页码从 1 开始，坐标使用 PyMuPDF 原始点坐标并保留三位小数。范围清单只标记原件中的主表位置及年度列。

@@ -1,8 +1,46 @@
+from types import SimpleNamespace
+
 import pytest
 
 from provenance_search.hybrid import LayoutEvidenceSearcher
 from provenance_search.layout import load_layout_file
 from provenance_search.models import Evidence
+
+
+@pytest.mark.parametrize(("source", "expected"), [
+    ("audit.XLSX", "row"),
+    ("audit.xls", "row"),
+    ("audit.csv", "pdf"),
+])
+def test_visual_fusion_can_preserve_the_text_rank_of_a_workbook_row(source, expected):
+    class Dense:
+        def embed_documents(self, texts):
+            return [[0.0, 1.0], [1.0, 0.0]]
+
+        def embed_query(self, query):
+            return [1.0, 0.0]
+
+    pdf = Evidence("pdf", "facility", "annual.pdf", "pdf", {
+        "document_id": "annual", "page": 1, "layout_type": "text_block",
+    })
+    row = Evidence("row", "liquidity maturity facility", source, "table", {"sheet": "Debt", "row": 2})
+    searcher = LayoutEvidenceSearcher(embedder=Dense(), pdf_page_bm25=True, preserve_workbook_ranks=True)
+    searcher.add([pdf, row])
+    query = "liquidity maturity facility"
+    baseline, = searcher.search(query, top_k=1)["supporting"]
+    assert baseline["evidence_id"] == "row"
+
+    scores = {("annual", 1): 2.0}
+    searcher.visual = SimpleNamespace(pages=scores, scores=lambda _: scores)
+    guarded, = searcher.search(query, top_k=1)["supporting"]
+    assert guarded["evidence_id"] == expected
+    if expected == "row":
+        assert guarded == baseline
+
+    searcher.preserve_workbook_ranks = False
+    unguarded, = searcher.search(query, top_k=1)["supporting"]
+    assert unguarded["evidence_id"] == "pdf"
+    assert unguarded["location"]["retrieval"]["channel_ranks"]["visual"] == 1
 
 
 def test_pdf_page_context_orders_original_blocks_and_preserves_non_pdf_quota():

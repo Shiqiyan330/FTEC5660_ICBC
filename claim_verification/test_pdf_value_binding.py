@@ -103,6 +103,8 @@ def test_pdf_source_compares_report_amount_and_preserves_ranked_candidates(pdf_c
     assert ranked[0]["query_id"] == "revenue"
     assert ranked[0]["candidates"] == ["application-p1"]
     assert ranked[0]["counter_candidates"] == (result["reflection"] or {}).get("counter_evidence_ids", [])
+    if result["reflection"]:
+        assert result["reflection"]["assessed_counter_ids"] == []
 
 
 @pytest.mark.parametrize(("change", "reason"), [
@@ -142,6 +144,62 @@ def test_pdf_binding_requires_the_entity_in_the_report_quote(pdf_case):
 
     result, = payload["results"]
     assert (result["decision"], result["reason_code"]) == ("Abstain", "pdf_claim_scope_mismatch")
+    assert result["calculation"] is None
+
+
+@pytest.mark.parametrize(("source_text", "quote", "amount", "reason"), [
+    ("An associate of Example Holdings reported that its FY2024 consolidated Revenue was HKD 1,250 million.",
+     None, 1250, "numeric_quote_scope_mismatch"),
+    ("Example Holdings 的聯營公司於2024年綜合 Revenue 為 1,251 百萬港元。",
+     None, 1251, "numeric_quote_scope_mismatch"),
+    ("We dispute the assertion that Example Holdings' FY2024 consolidated Revenue was HKD 1,250 million.",
+     "Example Holdings' FY2024 consolidated Revenue was HKD 1,250 million.",
+     1250, "numeric_quote_context_incomplete"),
+])
+def test_native_pdf_binding_abstains_when_quote_misstates_the_context(pdf_case, source_text, quote, amount, reason):
+    pymupdf = pytest.importorskip("pymupdf")
+    root, ref = pdf_case
+    manifest = _manifest(root, ref, amount=amount)
+    filename = "report.pdf"
+    with pymupdf.open() as document:
+        page = document.new_page()
+        page.insert_text((40, 80), source_text, fontname="china-t" if "聯營" in source_text else "helv", fontsize=8)
+        document.save(root / filename)
+    segment, = report_segments((root / filename).read_bytes(), filename)
+    claim, = manifest.claims
+    claim = claim.model_copy(update={"anchor": segment.anchor, "quote": quote or segment.text})
+    manifest = manifest.model_copy(update={"report": filename, "claims": [claim]})
+
+    result, = run(manifest, root, approved_pdf_manifest_sha256=manifest.fingerprint())["results"]
+
+    assert (result["decision"], result["reason_code"]) == ("Abstain", reason)
+    assert result["calculation"] is None
+
+
+def test_pdf_source_binding_abstains_when_value_is_unpainted(pdf_case):
+    pymupdf = pytest.importorskip("pymupdf")
+    root, ref = pdf_case
+    path = root / ref.document_id
+    with pymupdf.open(path) as document:
+        page = document[0]
+        raster = page.get_pixmap()
+    with pymupdf.open() as document:
+        page = document.new_page()
+        page.insert_image(page.rect, pixmap=raster)
+        page.insert_text((55, 45), ref.scope_header.text, fontsize=14)
+        page.insert_text((55, 130), "Revenue", fontsize=10)
+        for x, year, amount in ((300, "2024", "1,250"), (390, "2023", "1,100")):
+            for y, text in ((95, year), (110, "HK$M"), (130, amount)):
+                width = pymupdf.get_text_length(text, fontsize=10)
+                page.insert_text((x - width, y), text, fontsize=10, render_mode=3 if text == "1,250" else 0)
+        payload = document.tobytes()
+    path.write_bytes(payload)
+    ref = ref.model_copy(update={"document_sha256": sha256(payload).hexdigest()})
+    manifest = _manifest(root, ref)
+
+    result, = run(manifest, root, approved_pdf_manifest_sha256=manifest.fingerprint())["results"]
+
+    assert (result["decision"], result["reason_code"]) == ("Abstain", "pdf_anchor_text_not_visible")
     assert result["calculation"] is None
 
 

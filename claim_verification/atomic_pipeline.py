@@ -6,15 +6,19 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from time import perf_counter_ns
 from typing import Literal
+from unicodedata import normalize
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from case_security import PolicyError
 from case_security.budgeted_model import BudgetError, ModelRequestError
+from provenance_search.guarantee_evidence import guarantee_evidence_role
 
-from .atomic import AtomicClaim, numeric_literal_matches
+from .atomic import AtomicClaim, ReportSegment, numeric_literal_matches
 from .financial_tools import FinancialToolError, FinancialTools, PdfValueRef
 from .llm_utils import EmptyModelOutput, invoke_json
+from .pdf_note_issuance import PdfNoteIssuanceApproval, compare_note_issuance, note_evidence_query
+from .pdf_transactions import PdfTransactionApproval, compare_transaction
 
 
 class EvidenceJudgement(BaseModel):
@@ -31,6 +35,7 @@ class EvidenceJudgement(BaseModel):
 class Judgement:
     assessment: EvidenceJudgement
     error: str | None = None
+    assessed_ids: tuple[str, ...] = ()
 
 
 class CitationError(ValueError):
@@ -51,31 +56,69 @@ class NumericBinding(BaseModel):
     tolerance: Decimal = Field(default=Decimal(0), ge=0, allow_inf_nan=False)
 
 
-_CONSOLIDATED = re.compile(r"\b(?:consolidated|group)\b|綜合|合併|集團", re.I)
-_STANDALONE = re.compile(r"\b(?:standalone|separate|company[- ]only)\b|本公司|個別", re.I)
+_CONSOLIDATED = re.compile(r"\b(?:consolidated|group)\b|綜合|综合|合併|合并|集團|集团", re.I)
+_STANDALONE = re.compile(r"\b(?:standalone|separate|company[- ]only)\b|本公司|個別|个别|單體|单体", re.I)
 _PDF_VERSION_CHANGE = re.compile(r"\b(?:restat\w*|reclassif\w*|revis\w*)\b|重列|重分類|經修訂", re.I)
-_PDF_PERIOD = re.compile(
-    r"\bfy\s*((?:19|20)\d{2})(?!\d)|(?<!\d)((?:19|20)\d{2})年"
-    r"|\b(?:for|in|ended)\s+((?:19|20)\d{2})(?!\d)", re.I,
+_EXPLICIT_PERIOD = re.compile(
+    r"\b(?:fy|cy|for|in|ended)\s*((?:19|20)\d{2})(?!\d)"
+    r"|(?<!\d)((?:19|20)\d{2})(?=年|-\d\d-\d\d)", re.I,
+)
+_RELATED_PARTY = re.compile(
+    r"\b(?:associates?|associated compan(?:y|ies)|subsidiar(?:y|ies)|joint ventures?)\b"
+    r"|聯營公司|联营公司|合營公司|合营公司|合資公司|合资公司|子公司|附屬公司|附属公司",
+    re.I,
 )
 
 
+def _scope_text(text):
+    return " ".join(normalize("NFKC", text).casefold().split())
+
+
+def _explicit_years(text):
+    return {value for matches in _EXPLICIT_PERIOD.findall(text) for value in matches if value}
+
+
+def _numeric_quote_has_complete_context(quote, segment):
+    quote = " ".join(quote.split())
+    segment = " ".join(segment.split())
+    before, found, after = segment.partition(quote)
+    punctuation = ".!?。！？"
+    return bool(found and (not before.strip() or before.rstrip()[-1] in punctuation)
+                and (not after.strip() or quote[-1] in punctuation or after.lstrip()[0] in punctuation))
+
+
+def _direct_scope_conflicts(claim, references):
+    scope = _scope_text(claim.quote).replace(_scope_text(claim.entity), " ")
+    for ref in references:
+        if ref.metric:
+            scope = scope.replace(_scope_text(ref.metric), " ")
+    years = _explicit_years(scope)
+    year = re.fullmatch(r"(?:fy\s*)?((?:19|20)\d{2})(?:年|-\d\d-\d\d)?", _scope_text(claim.period))
+    if years and year and years != {year[1]}:
+        return True
+    basis = _scope_text(claim.reporting_basis)
+    if (basis == "consolidated" and _STANDALONE.search(scope)
+            or basis == "standalone" and _CONSOLIDATED.search(scope)):
+        return True
+    return bool(_RELATED_PARTY.search(scope))
+
+
 def _pdf_scope_matches(claim: AtomicClaim, ref: PdfValueRef) -> bool:
-    quote = " ".join(claim.quote.casefold().split())
-    metric = " ".join(ref.metric.casefold().split())
-    entity = " ".join(ref.entity.casefold().split())
+    quote = _scope_text(claim.quote)
+    metric = _scope_text(ref.metric)
+    entity = _scope_text(ref.entity)
     if (claim.claim_type not in {"financial_history", "cash_flow"} or claim.absence_claim
             or ref.statement_version != "as_reported" or _PDF_VERSION_CHANGE.search(quote)
-            or metric != " ".join(ref.row_label.text.casefold().split())
+            or metric != _scope_text(ref.row_label.text)
             or not all(re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", quote)
                        for term in (entity, metric))):
         return False
     year = re.fullmatch(r"(?:FY\s*)?((?:19|20)\d{2})(?:年)?", ref.period, re.I)
-    explicit_years = {value for matches in _PDF_PERIOD.findall(quote) for value in matches if value}
+    scope = quote.replace(entity, " ").replace(metric, " ")
     basis = ref.reporting_basis.casefold()
-    return year is not None and explicit_years == {year[1]} and (
-        (basis == "consolidated" and _CONSOLIDATED.search(quote) and not _STANDALONE.search(quote))
-        or (basis == "standalone" and _STANDALONE.search(quote) and not _CONSOLIDATED.search(quote))
+    return year is not None and _explicit_years(scope) == {year[1]} and (
+        (basis == "consolidated" and _CONSOLIDATED.search(scope) and not _STANDALONE.search(scope))
+        or (basis == "standalone" and _STANDALONE.search(scope) and not _CONSOLIDATED.search(scope))
     )
 
 
@@ -201,7 +244,7 @@ def _quoted_judgement(model, claim: AtomicClaim, evidence: list[dict], *, review
             }.get(type(exc), "model_output_invalid")
         return Judgement(EvidenceJudgement(relation="insufficient", reason="Semantic assessment needs human review"), code)
     verdict.citations = {usable[identifier]["evidence_id"]: quote for identifier, quote in verdict.citations.items()}
-    return Judgement(verdict)
+    return Judgement(verdict, assessed_ids=tuple(item["evidence_id"] for item in usable.values()))
 
 
 def _targeted_query(claim: AtomicClaim) -> str:
@@ -217,13 +260,26 @@ def _targeted_query(claim: AtomicClaim) -> str:
 class AtomicVerifier:
     def __init__(self, searcher, *, judge=None, critic=None, financial_tools: FinancialTools | None = None,
                  bindings: dict[str, NumericBinding] | None = None, reflection: bool = True,
-                 approved_pdf_rows: dict[str, dict] | None = None):
+                 approved_pdf_rows: dict[str, dict] | None = None,
+                 approved_transactions: dict[str, PdfTransactionApproval] | None = None,
+                 approved_note_issuances: dict[str, PdfNoteIssuanceApproval] | None = None,
+                 report_segments: list[ReportSegment] | None = None,
+                 report_bytes: bytes = b"", pdf_sources: dict[str, bytes] | None = None,
+                 note_evidence_probes: bool = False, guarantee_evidence_scope: tuple[str, str] | None = None):
         self.searcher = searcher
         self.judge = judge
         self.critic = critic
         self.financial_tools = financial_tools
         self.bindings = bindings or {}
         self.approved_pdf_rows = approved_pdf_rows or {}
+        self.approved_transactions = approved_transactions or {}
+        self.approved_note_issuances = approved_note_issuances or {}
+        self.report_segments = report_segments or []
+        self.report_text_by_anchor = {segment.anchor: segment.text for segment in self.report_segments}
+        self.report_bytes = report_bytes
+        self.pdf_sources = pdf_sources or {}
+        self.note_evidence_probes = note_evidence_probes
+        self.guarantee_evidence_scope = guarantee_evidence_scope
         self.reflection = reflection
 
     def _retrieve(self, claim: AtomicClaim, query: str, query_type: str) -> tuple[list[dict], dict]:
@@ -231,14 +287,38 @@ class AtomicVerifier:
         candidates = result.get(query_type, result.get("supporting", []))
         if hasattr(self.searcher, "rerank"):
             candidates = self.searcher.rerank(claim.quote, query, candidates)
+        if self.note_evidence_probes and query_type == "supporting":
+            if note_query := note_evidence_query(claim):
+                candidates = self.searcher.recover_note_evidence(candidates[:20], **note_query, top_k=20)
+        if self.guarantee_evidence_scope and claim.entity:
+            entity, document_sha256 = self.guarantee_evidence_scope
+            if " ".join(claim.entity.split()).casefold() == entity:
+                role = guarantee_evidence_role(
+                    term_id=claim.term_id, quote=claim.quote, question=claim.question,
+                    reporting_basis=claim.reporting_basis, period=claim.period,
+                    numeric_claim=claim.numeric_claim, absence_claim=claim.absence_claim,
+                )
+                year = re.fullmatch(r"(?:FY\s*)?((?:19|20)\d{2})", (claim.period or "").strip(), re.I)
+                if role and year and (query_type == "refuting" or role == "amount"):
+                    candidates = self.searcher.recover_guarantee_evidence(
+                        candidates[:20], role=role, year=year[1], approved_document_ids=(document_sha256,), top_k=20,
+                    )
         return candidates[:20], result.get("channel_failures", {})
 
     def compare_numeric_claim(self, claim: AtomicClaim, evidence: dict[str, dict]):
+        if transaction := self.approved_transactions.get(claim.atomic_claim_id):
+            return compare_transaction(claim, transaction, evidence)
+        if note := self.approved_note_issuances.get(claim.atomic_claim_id):
+            return compare_note_issuance(claim, note, self.report_segments, evidence,
+                                         report_bytes=self.report_bytes, pdf_sources=self.pdf_sources)
         binding = self.bindings.get(claim.atomic_claim_id)
         if not binding or not self.financial_tools:
             return None, "numeric_binding_missing"
         if not claim.operator or claim.threshold is None or not claim.entity or not claim.period or not claim.reporting_basis:
             return None, "claim_numeric_scope_missing"
+        segment = self.report_text_by_anchor.get(claim.anchor)
+        if segment is not None and not _numeric_quote_has_complete_context(claim.quote, segment):
+            return None, "numeric_quote_context_incomplete"
         if not numeric_literal_matches(claim, unit=binding.unit, currency=binding.currency, scale=binding.scale):
             return None, "numeric_claim_literal_mismatch"
         if any(identifier not in evidence or not _locatable(evidence[identifier]) for identifier in binding.evidence_ids):
@@ -257,6 +337,8 @@ class AtomicVerifier:
             if not source_refs or any((ref.entity, ref.period, ref.reporting_basis) !=
                                       (claim.entity, claim.period, claim.reporting_basis) for ref in source_refs):
                 return None, "numeric_scope_mismatch"
+            if _direct_scope_conflicts(claim, source_refs):
+                return None, "numeric_quote_scope_mismatch"
             if isinstance(observed.locator, PdfValueRef):
                 ref = observed.locator
                 if binding.evidence_ids != [ref.evidence_id] or ref.evidence_id not in self.approved_pdf_rows:
@@ -277,13 +359,24 @@ class AtomicVerifier:
             "comparison": comparison.model_dump(mode="json"),
         }, None
 
-    def verify(self, claim: AtomicClaim, *, on_retrieved=None, on_counter_retrieved=None) -> tuple[AtomicResult, list[dict]]:
+    def verify(self, claim: AtomicClaim, *, on_retrieved=None, on_counter_retrieved=None,
+               on_ranked_evidence=None) -> tuple[AtomicResult, list[dict]]:
         started = perf_counter_ns()
         reflection_started = None
+        transaction = self.approved_transactions.get(claim.atomic_claim_id)
+        note = self.approved_note_issuances.get(claim.atomic_claim_id)
+        reviewed_passages = ()
+        if transaction is not None:
+            reviewed_passages = tuple(passage for passage in (
+                transaction, transaction.company_definition, transaction.issuer_identity,
+            ) if passage is not None)
+        elif note is not None:
+            reviewed_passages = note.source_passages
 
         def result(decision, code, reason, ids=(), calculation=None, reflection=None):
             traces = () if calculation is None else tuple(
-                record["tool_run_id"] for record in calculation.values() if record.get("tool_run_id")
+                record["tool_run_id"] for record in calculation.values()
+                if isinstance(record, dict) and record.get("tool_run_id")
             )
             if reflection is not None and reflection_started is not None:
                 reflection["reflection_elapsed_ns"] = perf_counter_ns() - reflection_started
@@ -298,6 +391,25 @@ class AtomicVerifier:
                 if calculation is None:
                     return result("Abstain", error, "A replayable comparison is required", reflection=reflection)
                 passed = calculation["comparison"]["status"] == "pass"
+                if transaction is not None:
+                    if not passed:
+                        return result("Abstain", "transaction_amount_needs_review",
+                                      "Confirm that the compared amounts relate to the same transaction",
+                                      calculation=calculation, reflection=reflection)
+                    support = {passage.evidence_id: passage.source_quote for passage in reviewed_passages}
+                    return result("Verified", "transaction_comparison",
+                                  "Compared against an independently reviewed issuer transaction",
+                                  support, calculation, reflection)
+                if note is not None:
+                    support = {}
+                    for passage in reviewed_passages:
+                        identifier = passage.evidence_id
+                        support[identifier] = (
+                            evidence[identifier]["content"] if identifier in support else passage.source_quote
+                        )
+                    return result("Verified" if passed else "Contradicted", "note_issuance_comparison",
+                                  "Compared against reviewed issuer disclosures for the same issuance",
+                                  support, calculation, reflection)
                 ids = self.bindings[claim.atomic_claim_id].evidence_ids
                 return result("Verified" if passed else "Contradicted", "tool_comparison",
                               "Compared against case-scoped source cells", ids, calculation, reflection)
@@ -320,13 +432,20 @@ class AtomicVerifier:
         candidates, supporting_faults = self._retrieve(claim, query, "supporting")
         if on_retrieved is not None:
             on_retrieved([item["evidence_id"] for item in candidates])
+        if on_ranked_evidence is not None:
+            on_ranked_evidence("supporting", candidates)
         evidence = {item["evidence_id"]: item for item in candidates}
+        for passage in reviewed_passages:
+            identifier = passage.evidence_id
+            if identifier in self.approved_pdf_rows:
+                evidence.setdefault(identifier, self.approved_pdf_rows[identifier])
         binding = self.bindings.get(claim.atomic_claim_id)
         if binding and len(binding.evidence_ids) == 1:
             identifier = binding.evidence_ids[0]
             if identifier in self.approved_pdf_rows:
                 evidence[identifier] = self.approved_pdf_rows[identifier]
-        numeric = (claim.numeric_claim or claim.operator is not None or claim.threshold is not None
+        numeric = (transaction is not None or note is not None or claim.numeric_claim
+                   or claim.operator is not None or claim.threshold is not None
                    or claim.claim_type == "derived_ratio" or bool(re.search(r"\d", claim.quote)
                    and claim.claim_type in {"financial_history", "cash_flow", "customer_concentration"}))
         calculation = error = None
@@ -348,10 +467,14 @@ class AtomicVerifier:
             counter, counter_faults = self._retrieve(claim, _targeted_query(claim), "refuting")
             if on_counter_retrieved is not None:
                 on_counter_retrieved([item["evidence_id"] for item in counter])
+            if on_ranked_evidence is not None:
+                on_ranked_evidence("refuting", counter)
             new_ids = [item["evidence_id"] for item in counter if item["evidence_id"] not in evidence]
             for item in counter:
                 evidence.setdefault(item["evidence_id"], item)
-            comparison_ids = self.bindings[claim.atomic_claim_id].evidence_ids if calculation is not None else ()
+            comparison_ids = first.evidence_ids if calculation is not None else ()
+            if calculation is not None and reviewed_passages:
+                comparison_ids = tuple(passage.evidence_id for passage in reviewed_passages)
             reviewed_ids = set(comparison_ids if numeric else initial.citations)
             review_ids = [item["evidence_id"] for item in counter
                           if item["evidence_id"] not in reviewed_ids and _locatable(item) and item.get("content")]
@@ -362,6 +485,7 @@ class AtomicVerifier:
                 "counter_evidence_ids": [item["evidence_id"] for item in counter],
                 "new_ids": new_ids,
                 "review_ids": review_ids,
+                "assessed_counter_ids": [],
                 "retrieval_failures": {"supporting": supporting_faults, "counter": counter_faults},
                 "pair_version": 1,
                 "first_pass": {
@@ -389,14 +513,16 @@ class AtomicVerifier:
                     objection = counter_check.assessment
                     reflection["counter_assessment"] = objection.relation
                     reflection["review_status"] = "assessment_failed" if counter_check.error else "assessed"
+                    reflection["assessed_counter_ids"] = list(counter_check.assessed_ids)
                     if counter_check.error:
                         return result("Abstain", counter_check.error, objection.reason,
                                       calculation=calculation, reflection=reflection), list(evidence.values())
                     if objection.relation in {"refutes", "conflicts"}:
                         return result("Abstain", "numeric_counter_evidence", objection.reason,
                                       objection.citations, calculation, reflection), list(evidence.values())
-                elif calculation is not None and claim.high_materiality and review_model is None and any(
-                    evidence[key].get("source_type") != "table" for key in review_ids
+                elif calculation is not None and claim.high_materiality and review_model is None and (
+                    (note is not None and bool(review_ids))
+                    or any(evidence[key].get("source_type") != "table" for key in review_ids)
                 ):
                     return result("Abstain", "mandatory_review_unavailable", "Additional evidence needs review",
                                   calculation=calculation, reflection=reflection), list(evidence.values())
@@ -408,6 +534,10 @@ class AtomicVerifier:
                 reflection["initial_relation"] = initial.relation
                 reflection["review_relation"] = reconsidered.relation
                 reflection["review_status"] = "assessment_failed" if recheck.error else "assessed"
+                assessed = set(recheck.assessed_ids)
+                reflection["assessed_counter_ids"] = [
+                    identifier for identifier in reflection["counter_evidence_ids"] if identifier in assessed
+                ]
                 if recheck.error:
                     judgement_error = recheck.error
                     final = reconsidered
