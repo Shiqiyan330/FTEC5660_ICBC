@@ -8,16 +8,30 @@ from .loaders import load_file
 from .models import Evidence
 
 
-_YEAR = re.compile(r"(?:FY\s*)?(?:19|20)\d{2}(?:年)?", re.I)
+_YEAR = re.compile(r"(?:FY\s*)?(?:19|20)\d{2}(?:年(?:半年度|度|1[-—~至]6月|6月30日|12月31日)?)?", re.I)
 _NUMBER = re.compile(r"(?:[−-]?\(?\d[\d,]*(?:\.\d+)?\)?%?|[—–-])")
 _UNIT = re.compile(
-    r"(?:US\$|HK\$|RMB|USD|HKD|CNY|人民幣|港元|美元)\s*(?:millions?|billions?|thousands?|m\b|bn\b|百萬|千|億)?",
+    r"(?:US\$|HK\$|RMB|USD|HKD|CNY|人民幣|人民币|港元|美元)\s*(?:millions?|billions?|thousands?|m\b|bn\b|百萬|百万|千|萬|万|億|亿)?|(?:单位[:：]\s*(?:万元|元|亿元))",
     re.I,
 )
-_NOTE = re.compile(r"^(?:notes?\s*[：:]|\*\s*|附註[：:]|\(?\d+\)?[.、]\s+)", re.I)
+_NOTE = re.compile(r"^(?:notes?\s*[：:]|\*\s*|附註[：:]|附注[：:]|\(?\d+\)?[.、]\s+)", re.I)
 _NUMBERED_HEADING = re.compile(r"^\d{1,3}\.\s+\S")
-_CONTINUED = re.compile(r"(?:continued|cont[’']?d|續)[.)）]?$", re.I)
-_SCOPE = re.compile(r"(?:consolidated|group|company|合併|集團|本公司)", re.I)
+_CONTINUED = re.compile(r"(?:continued|cont[’']?d|續|续)[.)）]?$", re.I)
+_SCOPE = re.compile(r"(?:consolidated|group|company|合併|集團|本公司|合并|集团|母公司)", re.I)
+
+
+def has_unreadable_font_encoding(text: str) -> bool:
+    """Detect broken ToUnicode CMap pages dominated by control glyphs, Jamo, or rare Ext-A characters."""
+    if not text or not text.strip():
+        return False
+    chars = [ch for ch in text if not ch.isspace()]
+    if len(chars) < 20:
+        return False
+    suspect = sum(
+        1 for ch in chars
+        if ord(ch) < 32 or "\u1100" <= ch <= "\u11ff" or "\u3400" <= ch <= "\u4dbf" or "\ue000" <= ch <= "\uf8ff"
+    )
+    return suspect / len(chars) >= 0.15
 
 
 def document_fingerprint(path: str | Path) -> str:
@@ -132,11 +146,37 @@ def _grid_rows(words):
     return [sorted(row, key=lambda item: item[0]) for _, row in rows]
 
 
+def _merge_period_words(row):
+    """Merge split Chinese date-header tokens like '2026' + '年半年度' or '2026' + '年6' + '月30' + '日'."""
+    merged = []
+    i = 0
+    while i < len(row):
+        word = row[i]
+        if re.fullmatch(r"(?:FY\s*)?(?:19|20)\d{2}", word[4], re.I) and i + 1 < len(row):
+            x0, y0, x1, y1, text = word[0], word[1], word[2], word[3], word[4]
+            j = i + 1
+            while j < len(row) and row[j][0] - x1 <= 8.0 and re.fullmatch(r"(?:年(?:半年度|度|\d{1,2})?|月\d{1,2}|日|半年度|1[-—~至到]6月|年1[-—~至到]6|月)", row[j][4]):
+                nxt = row[j]
+                x1 = max(x1, nxt[2])
+                y0 = min(y0, nxt[1])
+                y1 = max(y1, nxt[3])
+                text += nxt[4]
+                j += 1
+            if j > i + 1 and _YEAR.fullmatch(text):
+                merged.append((x0, y0, x1, y1, text, *word[5:]))
+                i = j
+                continue
+        merged.append(word)
+        i += 1
+    return merged
+
+
 def _table_rows(rows, previous_table, continued):
     """Read year-aligned tables with conservative matching of numeric columns."""
     result = []
     header, active_unit, section, scopes, column_units = previous_table if continued else ([], "", "", [], {})
     for row_number, row in enumerate(rows):
+        row = _merge_period_words(row)
         text = " ".join(word[4] for word in row)
         year_words = [word for word in row if _YEAR.fullmatch(word[4])]
         if len(year_words) >= 2 and len(year_words) >= len(row) - 2:
@@ -260,11 +300,14 @@ def _load_pdf(path, fingerprint, approved_bytes):
             )
             footnotes = []
             first_bbox = None
+            page_unreadable = False
             for index, block in enumerate(blocks, 1):
                 text = "\n".join(" ".join(span["text"].strip() for span in line["spans"])
                                  for line in block.get("lines", [])).strip()
                 if not text:
                     continue
+                if not page_unreadable and has_unreadable_font_encoding(text):
+                    page_unreadable = True
                 bbox = _box([block["bbox"]])
                 block_type = "footnote" if _NOTE.match(text) and bbox[1] > page.cropbox.height * 0.62 else "text_block"
                 evidence_id = f"{path.stem}-p{page_number}-b{index}"
@@ -291,7 +334,8 @@ def _load_pdf(path, fingerprint, approved_bytes):
             evidence.append(Evidence(
                 f"{path.stem}-p{page_number}-image", "", path.name, "pdf",
                 {**location, "bbox": _box([(0, 0, page.cropbox.width, page.cropbox.height)]),
-                 "layout_type": "page_image", "requires_visual_review": True},
+                 "layout_type": "page_image", "requires_visual_review": True,
+                 **({"unreadable_encoding": True} if page_unreadable else {})},
             ))
             previous_page = page_number
             previous_bbox = first_bbox

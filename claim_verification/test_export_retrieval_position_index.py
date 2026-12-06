@@ -4,11 +4,14 @@ from dataclasses import replace
 from hashlib import sha256
 import json
 from pathlib import Path
-from unittest import TestCase
+from unittest import TestCase, skipIf
 from unittest.mock import patch
 from uuid import uuid4
 
-import pymupdf
+try:
+    import pymupdf
+except ModuleNotFoundError:  # pragma: no cover - optional layout dependency
+    pymupdf = None
 
 from provenance_search.layout import load_layout_file
 from scripts.check_paired_retrieval_gold import check_gold
@@ -22,9 +25,10 @@ def _pinned(value):
     return data, sha256(data).hexdigest()
 
 
+@skipIf(pymupdf is None, "pymupdf is not installed")
 class RetrievalPositionIndexTests(TestCase):
     def setUp(self):
-        self.directory = Path(".local") / f"position-index-test-{uuid4().hex}"
+        self.directory = Path(".pytest-tmp") / f"position-index-test-{uuid4().hex}"
         self.directory.mkdir(parents=True)
         self.addCleanup(self.directory.rmdir)
         self.filename = "example-disclosure.pdf"

@@ -19,7 +19,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from case_security import CasePolicy, PolicyError
-from claim_verification.atomic import Anchor, report_segments
+from claim_verification.atomic import Anchor, PdfReportAnchor, report_segments
 from claim_verification.atomic_pipeline import AtomicVerifier
 from claim_verification.calibration import _digest
 from claim_verification.financial_tools import FinancialTools, PdfValueRef
@@ -32,7 +32,7 @@ class _ExportResult(BaseModel):
     atomic_claim_id: str = Field(min_length=1)
     parent_claim_id: str = Field(min_length=1)
     quote: str = Field(min_length=1)
-    anchor: Anchor
+    anchor: Anchor | PdfReportAnchor
     decision: Literal["Verified", "Contradicted", "Abstain"]
     reason_code: str
     reason: str
@@ -67,6 +67,16 @@ class ReportOrigin(BaseModel):
         return _official_url(url) if url is not None else None
 
 
+class OverallConclusion(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    verdict: str = Field(min_length=1, max_length=120)
+    summary: str = Field(min_length=1, max_length=1200)
+    key_findings: list[str] = Field(default_factory=list, max_length=12)
+    risk_flags: list[str] = Field(default_factory=list, max_length=12)
+    approval_recommendation: str = Field(min_length=1, max_length=600)
+
+
 class ReviewPresentation(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -76,6 +86,8 @@ class ReviewPresentation(BaseModel):
     supplemental_claims: set[str] = Field(default_factory=set)
     publisher_sources: dict[str, HttpUrl]
     notice: str | None = Field(default=None, max_length=400)
+    overall_conclusion: OverallConclusion | None = None
+    display_language: Literal["en", "zh"] = "en"
 
     @field_validator("publisher_sources")
     @classmethod
@@ -171,12 +183,53 @@ def _workflow(presentation, prediction, claims):
     }
 
 
+def _pdf_report_layout(report_bytes: bytes, segments, claims, policy):
+    import pymupdf
+
+    page_sizes = {}
+    quote_rects = {}
+    with pymupdf.open(stream=report_bytes, filetype="pdf") as document:
+        for page in document:
+            page_sizes[str(page.number + 1)] = {
+                "width": round(page.cropbox.width, 3),
+                "height": round(page.cropbox.height, 3),
+            }
+        for result in claims:
+            anchor = result.anchor
+            if not isinstance(anchor, PdfReportAnchor):
+                continue
+            page = document[anchor.page - 1]
+            block_rect = pymupdf.Rect(anchor.bbox)
+            hits = []
+            for probe in (result.quote, " ".join(result.quote.split())):
+                if not probe:
+                    continue
+                for rect in page.search_for(probe, clip=block_rect + (-2, -2, 2, 2)):
+                    if rect.intersects(block_rect):
+                        hits.append([round(v, 3) for v in (rect.x0, rect.y0, rect.x1, rect.y1)])
+                if hits:
+                    break
+            quote_rects[result.atomic_claim_id] = hits or [list(anchor.bbox)]
+    paragraphs = {}
+    for idx, segment in enumerate(segments, 1):
+        anchor = segment.anchor
+        if isinstance(anchor, PdfReportAnchor):
+            paragraphs[idx] = {
+                "paragraph": idx,
+                "page": anchor.page,
+                "block": anchor.block,
+                "bbox": list(anchor.bbox),
+                "content": segment.text,
+                "claim_ids": [],
+            }
+    return page_sizes, quote_rects, paragraphs
+
+
 def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Path,
                       *, presentation: ReviewPresentation | None = None) -> dict:
     if manifest.data_classification != "public_or_synthetic":
         raise PolicyError("public_export_not_authorized")
-    if PureWindowsPath(manifest.report).suffix.lower() == ".pdf":
-        raise ValueError("Native PDF report export requires support for PDF claim anchors")
+    is_pdf_report = PureWindowsPath(manifest.report).suffix.lower() == ".pdf"
     if manifest.transaction_approvals:
         raise ValueError("Reviewed PDF transaction replay requires a local audit artifact")
     files = [manifest.report, *manifest.sources]
@@ -197,19 +250,38 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
         raise ValueError("Case document fingerprints do not match the run")
 
     report = inputs[manifest.report]
-    segments = [segment.model_copy(update={"text": policy.review_text(segment.text).text})
-                for segment in report_segments(report, manifest.report)]
+    claim_anchors = {claim.anchor for claim in manifest.claims}
+    segments = [
+        segment.model_copy(
+            update={
+                "text": (
+                    policy.review_text(segment.text).text
+                    if (not is_pdf_report or segment.anchor in claim_anchors)
+                    else CasePolicy.review_text(policy, segment.text).text
+                )
+            }
+        )
+        for segment in report_segments(report, manifest.report)
+    ]
     segment_text = {segment.anchor: segment.text for segment in segments}
-    paragraphs = {
-        anchor.paragraph: {"paragraph": anchor.paragraph, "content": text, "claim_ids": []}
-        for anchor, text in segment_text.items() if anchor.paragraph is not None
-    }
     case_claims = {claim.atomic_claim_id: claim for claim in manifest.claims}
     results = [_ExportResult.model_validate(item) for item in prediction["results"]]
     if not results or len({item.atomic_claim_id for item in results}) != len(results):
         raise ValueError("Unique atomic results are required")
     if manifest.claims and set(case_claims) != {item.atomic_claim_id for item in results}:
         raise ValueError("The results must cover the approved manifest claims")
+    report_page_sizes = {}
+    quote_rects = {}
+    anchor_to_paragraph = {}
+    if is_pdf_report:
+        report_page_sizes, quote_rects, paragraphs = _pdf_report_layout(report, segments, results, policy)
+        for idx, segment in enumerate(segments, 1):
+            anchor_to_paragraph[segment.anchor] = idx
+    else:
+        paragraphs = {
+            anchor.paragraph: {"paragraph": anchor.paragraph, "content": text, "claim_ids": []}
+            for anchor, text in segment_text.items() if anchor.paragraph is not None
+        }
     publisher_sources = {}
     if presentation is not None:
         if set(presentation.publisher_sources) != set(manifest.sources) or any(
@@ -226,10 +298,13 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
         policy.review_text(presentation.claim_selection)
         if presentation.notice:
             policy.review_text(presentation.notice)
+        if presentation.overall_conclusion is not None:
+            _review_result_strings(presentation.overall_conclusion.model_dump(mode="json"), policy)
         publisher_sources = {name: str(url) for name, url in presentation.publisher_sources.items()}
 
     original_evidence = {}
-    for item in _case_evidence({name: inputs[name] for name in manifest.sources}, policy):
+    ev_policy = CasePolicy(manifest.case_id, source_root, files) if is_pdf_report else policy
+    for item in _case_evidence({name: inputs[name] for name in manifest.sources}, ev_policy):
         if item.evidence_id in original_evidence:
             raise ValueError("Duplicate source evidence ID")
         original_evidence[item.evidence_id] = item
@@ -297,7 +372,9 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
                or excerpt not in evidence[identifier]["content"]
                for identifier, excerpt in result.citation_quotes.items()):
             raise ValueError("A claim quotation must exist in its recorded evidence")
-        if anchor.paragraph is not None:
+        if isinstance(anchor, PdfReportAnchor):
+            paragraphs[anchor_to_paragraph[anchor]]["claim_ids"].append(result.atomic_claim_id)
+        elif anchor.paragraph is not None:
             paragraphs[anchor.paragraph]["claim_ids"].append(result.atomic_claim_id)
         else:
             cell_key = f"{anchor.row}:{anchor.column}"
@@ -316,6 +393,11 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
         claims.append({
             "claim_id": result.atomic_claim_id, "parent_claim_id": result.parent_claim_id,
             "content": result.quote, "status": result.decision, "reason_code": result.reason_code,
+            **({"report_anchor": {
+                "page": anchor.page, "block": anchor.block,
+                "bbox": list(anchor.bbox),
+                "rects": quote_rects.get(result.atomic_claim_id, [list(anchor.bbox)]),
+            }} if isinstance(anchor, PdfReportAnchor) else {}),
             "evidence": [
                 {
                     "evidence_id": identifier, "support_relation":
@@ -343,24 +425,29 @@ def build_web_payload(manifest: CaseManifest, prediction: dict, source_root: Pat
             "title": next(iter(paragraphs.values()))["content"] if paragraphs else manifest.report,
             "download_url": (str(presentation.report_origin.issuer_url) if presentation
                              else _source_url(manifest.report)),
+            **({"file_type": "pdf", "pdf_url": _source_url(manifest.report), "page_sizes": report_page_sizes}
+               if is_pdf_report else {}),
         },
         "paragraphs": list(paragraphs.values()),
-        "blocks": _read_blocks(report, paragraphs, claim_ids_by_cell, policy),
+        "blocks": ([{"type": "paragraph", "paragraph": p["paragraph"]} for p in paragraphs.values()]
+                   if is_pdf_report else _read_blocks(report, paragraphs, claim_ids_by_cell, policy)),
         "claims": claims,
         "evidence": evidence,
         "sources": [
             {"file_name": name, "url": _source_url(name, publisher_sources=publisher_sources),
              "sha256": fingerprints[name]}
             for name in files if (
-                presentation is None and name == manifest.report
+                (presentation is None or is_pdf_report) and name == manifest.report
                 or name in publisher_sources
                 or any(item["source_file"] == name for item in evidence.values())
             )
         ],
     }
     if presentation is not None:
-        payload["display_language"] = "en"
+        payload["display_language"] = presentation.display_language
         payload["workflow"] = _workflow(presentation, prediction, claims)
+        if presentation.overall_conclusion is not None:
+            payload["overall_conclusion"] = presentation.overall_conclusion.model_dump(mode="json")
     return payload
 
 

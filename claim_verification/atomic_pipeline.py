@@ -93,7 +93,7 @@ def _direct_scope_conflicts(claim, references):
         if ref.metric:
             scope = scope.replace(_scope_text(ref.metric), " ")
     years = _explicit_years(scope)
-    year = re.fullmatch(r"(?:fy\s*)?((?:19|20)\d{2})(?:年|-\d\d-\d\d)?", _scope_text(claim.period))
+    year = re.fullmatch(r"(?:fy\s*)?((?:19|20)\d{2})(?:年(?:半年度|度|1[-—~至到]6月|6月30日|12月31日)?|-\d\d-\d\d)?", _scope_text(claim.period))
     if years and year and years != {year[1]}:
         return True
     basis = _scope_text(claim.reporting_basis)
@@ -113,7 +113,7 @@ def _pdf_scope_matches(claim: AtomicClaim, ref: PdfValueRef) -> bool:
             or not all(re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", quote)
                        for term in (entity, metric))):
         return False
-    year = re.fullmatch(r"(?:FY\s*)?((?:19|20)\d{2})(?:年)?", ref.period, re.I)
+    year = re.fullmatch(r"(?:FY\s*)?((?:19|20)\d{2})(?:年(?:半年度|度|1[-—~至到]6月|6月30日|12月31日)?|-\d\d-\d\d)?", ref.period, re.I)
     scope = quote.replace(entity, " ").replace(metric, " ")
     basis = ref.reporting_basis.casefold()
     return year is not None and _explicit_years(scope) == {year[1]} and (
@@ -343,7 +343,8 @@ class AtomicVerifier:
                 ref = observed.locator
                 if binding.evidence_ids != [ref.evidence_id] or ref.evidence_id not in self.approved_pdf_rows:
                     return None, "pdf_binding_unapproved"
-                if binding.tolerance != 0 or binding.currency != ref.currency or not _pdf_scope_matches(claim, ref):
+                rounding_allowed = binding.scale > ref.scale and binding.tolerance <= Decimal("0.005")
+                if (binding.tolerance != 0 and not rounding_allowed) or binding.currency != ref.currency or not _pdf_scope_matches(claim, ref):
                     return None, "pdf_claim_scope_mismatch"
             for ref in source_refs:
                 if not any(_numeric_locator_matches(ref, evidence[identifier]) for identifier in binding.evidence_ids):

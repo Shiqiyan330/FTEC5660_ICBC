@@ -18,7 +18,8 @@ from scripts.run_atomic_verification import CaseManifest, run
 @pytest.fixture
 def pdf_case():
     pymupdf = pytest.importorskip("pymupdf")
-    with TemporaryDirectory(dir=Path.cwd()) as directory:
+    Path(".pytest-tmp").mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=Path(".pytest-tmp")) as directory:
         root = Path(directory)
         filename = "year-end.pdf"
         scope = "CONSOLIDATED STATEMENT OF PROFIT OR LOSS"

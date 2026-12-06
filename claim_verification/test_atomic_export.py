@@ -13,7 +13,8 @@ from scripts.run_atomic_verification import CaseManifest, run
 
 
 def test_export_cli_consumes_the_reviewed_prediction_bytes(monkeypatch, capsys):
-    with TemporaryDirectory(dir=Path.cwd()) as directory:
+    Path(".pytest-tmp").mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=Path(".pytest-tmp")) as directory:
         root = Path(directory)
         manifest_path = root / "case.json"
         prediction_path = root / "prediction.json"
@@ -51,7 +52,8 @@ def test_export_cli_consumes_the_reviewed_prediction_bytes(monkeypatch, capsys):
 
 
 def test_reviewed_export_keeps_each_grounded_quote_with_its_claim():
-    with TemporaryDirectory(dir=Path.cwd()) as directory:
+    Path(".pytest-tmp").mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=Path(".pytest-tmp")) as directory:
         root = Path(directory)
         report = Document()
         report.add_paragraph("Example Limited was incorporated in Hong Kong.")

@@ -63,7 +63,8 @@ def transaction_case():
         return CaseManifest(case_id="synthetic", report="review.docx", sources=sources, claims=[claim],
                             transaction_approvals={"injection": approval})
 
-    with TemporaryDirectory(dir=Path.cwd()) as directory:
+    Path(".pytest-tmp").mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=Path(".pytest-tmp")) as directory:
         root = Path(directory)
         yield root, make
 

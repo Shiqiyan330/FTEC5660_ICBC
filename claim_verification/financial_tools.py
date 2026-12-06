@@ -33,7 +33,13 @@ _MAX_CELLS = 1024
 _MAX_DEPTH = 32
 _MAX_FORMULA_LENGTH = 4096
 _MAX_FORMULA_TOKENS = 512
-_METRICS = {"current_ratio@1": ("current_assets", "current_liabilities")}
+_METRICS = {
+    "current_ratio@1": {"roles": ("current_assets", "current_liabilities"), "op": "ratio", "unit": "ratio", "same_period": True},
+    "debt_to_asset_ratio@1": {"roles": ("total_liabilities", "total_assets"), "op": "ratio", "unit": "ratio", "same_period": True},
+    "gross_profit@1": {"roles": ("revenue", "cost_of_sales"), "op": "diff", "unit": "amount", "same_period": True},
+    "available_cash@1": {"roles": ("total_cash", "restricted_cash"), "op": "diff", "unit": "amount", "same_period": True},
+    "yoy_change_pct@1": {"roles": ("current_value", "prior_value"), "op": "yoy_pct", "unit": "percent", "same_period": False},
+}
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 Fingerprint = Annotated[str, StringConstraints(pattern=r"^[a-f0-9]{64}$")]
@@ -602,23 +608,26 @@ class FinancialTools:
         return record.model_copy(update={"tool_run_id": _trace_id(record)})
 
     def calculate_metric(self, formula_id: str, inputs: Mapping[str, str]) -> CalculationTrace:
-        roles = _METRICS.get(formula_id)
-        if roles is None:
+        spec = _METRICS.get(formula_id)
+        if spec is None:
             raise FinancialToolError("unknown_metric_formula")
+        roles = spec["roles"]
         if inputs.keys() != set(roles) or len(set(inputs.values())) != len(roles):
             raise FinancialToolError("invalid_metric_inputs")
         sources = {role: self._read_value(inputs[role]) for role in roles}
         if any(isinstance(source.locator, PdfValueRef) for source in sources.values()):
             raise FinancialToolError("pdf_disclosure_only")
-        numerator, denominator = (source.locator for source in sources.values())
+        first, second = (source.locator for source in sources.values())
         for role, source in sources.items():
             if source.locator.metric not in {None, role}:
                 raise FinancialToolError("wrong_input_metric", source.locator)
-        scope = ("entity", "period", "reporting_basis", "statement_version", "unit", "currency")
-        if numerator.currency is None or any(getattr(numerator, key) != getattr(denominator, key) for key in scope):
+        scope = ("entity", "reporting_basis", "statement_version", "unit", "currency")
+        if spec["same_period"]:
+            scope = ("entity", "period", "reporting_basis", "statement_version", "unit", "currency")
+        if first.currency is None or any(getattr(first, key) != getattr(second, key) for key in scope):
             raise FinancialToolError("incompatible_metric_inputs")
-        if (numerator.document_id, numerator.sheet, numerator.cell) == (denominator.document_id, denominator.sheet, denominator.cell):
-            raise FinancialToolError("duplicate_metric_operand", denominator)
+        if (first.document_id, first.sheet, first.cell) == (second.document_id, second.sheet, second.cell):
+            raise FinancialToolError("duplicate_metric_operand", second)
         calculations = {
             role: self.calculate_workbook_formula(inputs[role])
             for role, source in sources.items() if source.origin == "workbook_formula"
@@ -629,15 +638,31 @@ class FinancialTools:
                     (calculations[role].recomputed_value if role in calculations else source.value) * source.locator.scale
                     for role, source in sources.items()
                 ]
-                if amounts[1].is_zero():
-                    raise FinancialToolError("zero_denominator", denominator)
-                result = amounts[0] / amounts[1]
+                if spec["op"] == "ratio":
+                    if amounts[1].is_zero():
+                        raise FinancialToolError("zero_denominator", second)
+                    result = amounts[0] / amounts[1]
+                    expression = " / ".join(roles)
+                    currency = None
+                elif spec["op"] == "diff":
+                    result = amounts[0] - amounts[1]
+                    expression = " - ".join(roles)
+                    currency = first.currency
+                elif spec["op"] == "yoy_pct":
+                    if amounts[1].is_zero():
+                        raise FinancialToolError("zero_denominator", second)
+                    result = (amounts[0] - amounts[1]) / abs(amounts[1]) * Decimal("100")
+                    expression = f"({roles[0]} - {roles[1]}) / abs({roles[1]}) * 100"
+                    currency = None
+                else:
+                    raise FinancialToolError("unknown_metric_formula")
         except DecimalException as exc:
             raise FinancialToolError("invalid_calculation") from exc
         record = CalculationTrace(
             tool_run_id="0" * 64, case_id=self.case_id, origin="approved_metric_formula",
-            formula_id=formula_id, expression=" / ".join(roles), inputs=sources,
-            input_calculations=calculations, recomputed_value=result, unit="ratio",
+            formula_id=formula_id, expression=expression, inputs=sources,
+            input_calculations=calculations, recomputed_value=result,
+            unit=spec["unit"], currency=currency,
         )
         return record.model_copy(update={"tool_run_id": _trace_id(record)})
 

@@ -154,7 +154,7 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
         limit=None, retrieval_results=None, review_handoffs=None, calibration_artifact=None, calibration_sha256=None,
         approved_pdf_manifest_sha256=None, pdf_page_bm25=False, statement_scope_bytes=None,
         approved_statement_scope_sha256=None, note_evidence_probes=False, guarantee_evidence_scope=None,
-        preserve_workbook_ranks=False, restricted_pdf_access=None):
+        preserve_workbook_ranks=False, restricted_pdf_access=None, allow_native_pdf_model=False):
     manifest_sha256 = manifest.fingerprint()
     pdf_refs = [ref for ref in manifest.value_refs.values() if isinstance(ref, PdfValueRef)]
     transactions = manifest.transaction_approvals
@@ -176,7 +176,8 @@ def run(manifest, source_root, *, model_for=None, visual=None, dense=None, reran
             raise PolicyError("restricted_pdf_requires_lexical_retrieval")
         restricted_pdf_access.validate_inputs(source_root, manifest.report, manifest.sources)
     elif native_pdf_report and (manifest.data_classification != "public_or_synthetic"
-                                or model_for is not None or visual is not None or calibration_artifact is not None):
+                                or (model_for is not None and not allow_native_pdf_model)
+                                or visual is not None or calibration_artifact is not None):
         raise CaseReplayError("Native PDF report replay requires an approved public or synthetic local text case")
     if preserve_workbook_ranks and rerank:
         raise CaseReplayError("Workbook rank preservation requires the original fusion ordering")

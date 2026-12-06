@@ -19,6 +19,14 @@ from claim_verification.atomic import AtomicClaim, report_segments
 from scripts import run_atomic_verification as runner
 
 
+_TMP_ROOT = Path(".pytest-tmp")
+
+
+def _temp_dir() -> TemporaryDirectory:
+    _TMP_ROOT.mkdir(exist_ok=True)
+    return TemporaryDirectory(dir=_TMP_ROOT)
+
+
 class BudgetedModelTests(unittest.TestCase):
     def setup_model(self, *, policy=None, max_calls=2, fail=False, finish="stop", ledger=None):
         self.calls = []
@@ -92,7 +100,7 @@ class BudgetedModelTests(unittest.TestCase):
         self.assertEqual(usage["completion_tokens"], 5)
 
     def test_shared_ledger_debit_survives_failed_request_and_blocks_next_model(self):
-        with TemporaryDirectory(dir=Path.cwd()) as directory:
+        with _temp_dir() as directory:
             path = Path(directory) / "budget.sqlite"
             cap = Decimal("0.009")
             ledger = ModelBudgetLedger.initialize(path, cap_cny=cap)
@@ -113,7 +121,7 @@ class BudgetedModelTests(unittest.TestCase):
             self.assertEqual(self.calls, [])
 
     def test_denied_claim_budget_marks_cli_artifacts_incomplete(self):
-        with TemporaryDirectory(dir=Path.cwd()) as directory:
+        with _temp_dir() as directory:
             root = Path(directory)
             report_path, source_path = root / "report.docx", root / "register.docx"
             text = "Example Limited operates a warehouse."

@@ -50,7 +50,8 @@ def test_native_pdf_preserves_exact_rows_units_and_unrotated_page_anchors(rating
 
 def test_native_pdf_requires_a_pinned_manifest_and_a_matching_exact_anchor(rating_pdf):
     units, first, second, _ = report_segments(rating_pdf, "rating.pdf")
-    with TemporaryDirectory(dir=Path.cwd()) as directory:
+    Path(".pytest-tmp").mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=Path(".pytest-tmp")) as directory:
         root = Path(directory)
         (root / "rating.pdf").write_bytes(rating_pdf)
         source = Document()

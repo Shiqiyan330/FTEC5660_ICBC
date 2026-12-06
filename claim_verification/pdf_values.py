@@ -15,23 +15,27 @@ _MINOR_COLUMN_SHIFT = 13
 _SIGN_GAP = 4
 _NUMBER = r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?"
 _MONEY = re.compile(rf"(?:[-−+]?{_NUMBER}|\({_NUMBER}\))")
-_YEAR = re.compile(r"(?:fy\s*)?((?:19|20)[0-9]{2})年?")
+_YEAR = re.compile(
+    r"(?:fy\s*)?((?:19|20)[0-9]{2})(?:\s*年\s*(?:半年度|度|(1\s*[-—~至到]\s*6\s*月|6\s*月\s*30\s*日)|12\s*月\s*31\s*日)?)?"
+)
 _CURRENCY_NAMES = {
     "HKD": ("hk$", "hkd", "港元", "港幣"),
     "USD": ("us$", "usd", "美元", "美金"),
-    "CNY": ("rmb", "cny", "人民幣"),
-    "EUR": ("eur", "€", "歐元"),
-    "GBP": ("gbp", "£", "英鎊"),
+    "CNY": ("rmb", "cny", "人民幣", "人民币", "元"),
+    "EUR": ("eur", "€", "歐元", "欧元"),
+    "GBP": ("gbp", "£", "英鎊", "英镑"),
 }
 _SCALE_NAMES = {
     "": 1, "k": 1000, "'000": 1000, "thousand": 1000, "thousands": 1000, "千": 1000, "千元": 1000,
-    "m": 1000000, "mn": 1000000, "million": 1000000, "millions": 1000000, "百萬": 1000000, "百萬元": 1000000,
-    "b": 1000000000, "bn": 1000000000, "billion": 1000000000, "billions": 1000000000, "十億": 1000000000,
-    "萬": 10000, "萬元": 10000, "億": 100000000, "億元": 100000000,
+    "m": 1000000, "mn": 1000000, "million": 1000000, "millions": 1000000,
+    "百萬": 1000000, "百萬元": 1000000, "百万": 1000000, "百万元": 1000000,
+    "b": 1000000000, "bn": 1000000000, "billion": 1000000000, "billions": 1000000000, "十億": 1000000000, "十亿": 1000000000,
+    "萬": 10000, "萬元": 10000, "万": 10000, "万元": 10000,
+    "億": 100000000, "億元": 100000000, "亿": 100000000, "亿元": 100000000,
 }
 _SCOPE_LABELS = {
-    "consolidated": {"consolidated", "group", "綜合", "合併", "集團"},
-    "standalone": {"standalone", "separate", "company", "the company", "本公司", "公司", "單獨"},
+    "consolidated": {"consolidated", "group", "綜合", "合併", "集團", "综合", "合并", "集团"},
+    "standalone": {"standalone", "separate", "company", "the company", "本公司", "公司", "單獨", "母公司", "单独"},
 }
 _STATEMENTS = (
     r"(?:statement of (?:profit or loss(?: and other comprehensive income)?|financial position|cash flows|"
@@ -39,10 +43,10 @@ _STATEMENTS = (
 )
 _SCOPE_CAPTIONS = {
     "consolidated": re.compile(
-        rf"(?:consolidated|group) {_STATEMENTS}|(?:綜合|合併|集團)(?:損益表|財務狀況表|資產負債表|現金流量表|權益變動表|全面收益表)"
+        rf"(?:consolidated|group) {_STATEMENTS}|(?:綜合|合併|集團|综合|合并|集团)(?:損益表|財務狀況表|資產負債表|現金流量表|權益變動表|全面收益表|利润表|资产负债表|现金流量表|所有者权益变动表|股东权益变动表)"
     ),
     "standalone": re.compile(
-        rf"(?:company|separate|standalone) {_STATEMENTS}|(?:本公司|公司|單獨)(?:損益表|財務狀況表|資產負債表|現金流量表|權益變動表|全面收益表)"
+        rf"(?:company|separate|standalone) {_STATEMENTS}|(?:本公司|公司|單獨|母公司|单独)(?:損益表|財務狀況表|資產負債表|現金流量表|權益變動表|全面收益表|利润表|资产负债表|现金流量表|所有者权益变动表|股东权益变动表)"
     ),
 }
 
@@ -86,8 +90,20 @@ def _same_row(first, second):
 
 def _monetary_unit(text):
     text = _normalized(text).removeprefix("in ").replace("’", "'").replace(" ", "")
+    for prefix in ("单位:", "單位:", "单位：", "單位："):
+        text = text.removeprefix(prefix)
+    for suffix in ("币种:人民币", "幣種:人民幣", "币种：人民币"):
+        text = text.removesuffix(suffix)
+    if text in {"万元", "萬元"}:
+        return "CNY", 10000
+    if text in {"亿元", "億元"}:
+        return "CNY", 100000000
+    if text in {"元"}:
+        return "CNY", 1
     for currency, names in _CURRENCY_NAMES.items():
         for name in names:
+            if name == "元":
+                continue
             if text.startswith(name) and (scale := _SCALE_NAMES.get(text[len(name):])) is not None:
                 return currency, scale
     return None
@@ -104,13 +120,24 @@ def _check_unit_column(ref, words, own_unit):
     column_unit = (nearby and distance <= _MINOR_COLUMN_SHIFT
                    and _column_distance(unit, value) <= _MINOR_COLUMN_SHIFT
                    and all(_column_distance(unit, other) > distance + _EPSILON for other in siblings))
-    # Shared units may sit by the row labels or centered above the period headings.
+    # Shared units may sit by the row labels, centered above the period headings, or right-aligned above the columns.
     columns = [period, *siblings]
     center = (min(box[0] for box in columns) + max(box[2] for box in columns)) / 2
-    shared_unit = (nearby and all(_column_distance(unit, box) > _MINOR_COLUMN_SHIFT for box in columns)
-                   and ((unit[0] >= row[0] - _MINOR_COLUMN_SHIFT and unit[2] <= row[2] + _MINOR_COLUMN_SHIFT)
-                        or (siblings and unit[3] <= period[1] + _EPSILON
-                            and abs((unit[0] + unit[2]) / 2 - center) <= _MINOR_COLUMN_SHIFT)))
+    right_aligned_table_unit = (
+        siblings and unit[3] <= period[1] + _EPSILON
+        and unit[0] >= min(box[0] for box in columns) - _MINOR_COLUMN_SHIFT
+        and unit[2] <= max(box[2] for box in columns) + 70
+        and any(marker in _normalized(ref.unit_header.text) for marker in ("单位", "單位"))
+    )
+    shared_unit = nearby and (
+        right_aligned_table_unit
+        or (
+            all(_column_distance(unit, box) > _MINOR_COLUMN_SHIFT for box in columns)
+            and ((unit[0] >= row[0] - _MINOR_COLUMN_SHIFT and unit[2] <= row[2] + _MINOR_COLUMN_SHIFT)
+                 or (siblings and unit[3] <= period[1] + _EPSILON
+                     and abs((unit[0] + unit[2]) / 2 - center) <= _MINOR_COLUMN_SHIFT))
+        )
+    )
     if not (column_unit or shared_unit):
         raise FinancialToolError("pdf_unit_column_mismatch", ref)
 
@@ -170,7 +197,7 @@ def _check_context(ref, words):
 
     declared_year = _YEAR.fullmatch(_normalized(ref.period))
     observed_year = _YEAR.fullmatch(_normalized(ref.period_header.text))
-    if not declared_year or not observed_year or declared_year[1] != observed_year[1]:
+    if not declared_year or not observed_year or declared_year[1] != observed_year[1] or bool(declared_year[2]) != bool(observed_year[2]):
         raise FinancialToolError("pdf_period_mismatch", ref)
 
     basis = _normalized(ref.reporting_basis)

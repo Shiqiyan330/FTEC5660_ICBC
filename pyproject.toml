@@ -27,7 +27,10 @@ visual = ["PyMuPDF>=1.24", "Pillow>=10", "sentence-transformers[image]>=6,<7"]
 visual-peft = ["PyMuPDF>=1.24", "Pillow>=10", "colpali-engine>=0.3.13,<0.4", "peft"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["case_security", "claim_verification", "provenance_search", "tests"]
+norecursedirs = [".git", ".local", ".pytest-tmp", "node_modules", "report-generator", "data", "research"]
+cache_dir = ".pytest-tmp/pytest_cache"
+addopts = "--basetemp=.pytest-tmp/basetemp"
 
 [tool.setuptools.packages.find]
 include = ["provenance_search*", "query_extraction*", "claim_verification*", "case_security*"]

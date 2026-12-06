@@ -23,15 +23,15 @@ OPERATORS = Literal["=", ">", ">=", "<", "<="]
 
 _REPORT_PERIOD = re.compile(
     r"(?<![a-z0-9])(?:(?:(?:in|for)\s+)?(?:fy|cy)\s*\d{4}|(?:in|for)\s+\d{4}|\d{4}-\d\d-\d\d)(?![a-z0-9])"
-    r"|(?<!\d)\d{4}年(?:\d{1,2}月(?:\d{1,2}日)?)?"
+    r"|(?<!\d)\d{4}年(?:\d{1,2}\s*[-—~至到]\s*\d{1,2}月|\d{1,2}月(?:\d{1,2}日)?)?"
 )
 _NUMBER = re.compile(r"(?<![\d.,])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d|[.,]\d)", re.ASCII)
 _COMPARATORS = {
-    ">=": r">=|at least|not less than|不少於|不低於|至少",
-    "<=": r"<=|at most|no more than|not more than|up to|不超過|不高於|至多",
-    ">": r">|more than|greater than|above|exceed(?:s|ed)?|超過|高於|大於",
-    "<": r"<|less than|below|under|低於|小於|少於",
-    "=": r"=|was|is|were|are|had|has|equals?|amounted to|stood at|total(?:l)?ed|等於|為",
+    ">=": r">=|at least|not less than|不少於|不低於|至少|不少于|不低于",
+    "<=": r"<=|at most|no more than|not more than|up to|不超過|不高於|至多|不超过|不高于",
+    ">": r">|more than|greater than|above|exceed(?:s|ed)?|超過|高於|大於|超过|高于|大于",
+    "<": r"<|less than|below|under|低於|小於|少於|低于|小于|少于",
+    "=": r"=|was|is|were|are|had|has|equals?|amounted to|stood at|total(?:l)?ed|等於|為|等于|为|达到|实现",
 }
 _TRAILING_COMPARATORS = {">=": r"or (?:more|above)|或以上|以上", "<=": r"or (?:less|below)|或以下|以下"}
 _UNSUPPORTED_COMPARISON = re.compile(
@@ -42,15 +42,15 @@ _UNSUPPORTED_COMPARISON = re.compile(
 _CURRENCIES = {
     "HKD": r"\bhkd\b|\bhk\$|港元|港幣",
     "USD": r"\busd\b|\bus\$|美元|美金",
-    "CNY": r"\b(?:cny|rmb)\b|人民幣",
-    "EUR": r"\beur\b|€|歐元",
-    "GBP": r"\bgbp\b|£|英鎊",
+    "CNY": r"\b(?:cny|rmb)\b|人民幣|人民币",
+    "EUR": r"\beur\b|€|歐元|欧元",
+    "GBP": r"\bgbp\b|£|英鎊|英镑",
 }
 _SCALES = (
-    (1_000_000_000, r"billions?\b|bn\b|十億"),
-    (100_000_000, r"億"),
-    (1_000_000, r"millions?\b|m\b|百萬"),
-    (10_000, r"萬"),
+    (1_000_000_000, r"billions?\b|bn\b|十億|十亿"),
+    (100_000_000, r"億|亿"),
+    (1_000_000, r"millions?\b|m\b|百萬|百万"),
+    (10_000, r"萬|万"),
     (1_000, r"thousands?\b|k\b|千"),
 )
 _COUNTS = {
@@ -173,6 +173,8 @@ def numeric_literal_matches(claim: AtomicClaim, *, unit: str, currency: str | No
                 return False
             after, literal_currency = after[marker.end():].lstrip(), code
             break
+    if literal_currency is None and after.startswith("元"):
+        literal_currency = "CNY"
 
     normalized_unit = unit.strip().casefold()
     if literal_currency:
